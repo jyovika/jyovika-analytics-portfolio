@@ -11,6 +11,14 @@ execute:
   warning: false
 ---
 
+```{=html}
+<style>
+/* Match the kableExtra tables in the other posts: slate header, striped rows. */
+main .table thead th { background-color: #4F6D7A; color: #ffffff; font-weight: 700; }
+main .table > tbody > tr:nth-of-type(odd) > * { --bs-table-bg-type: rgba(0, 0, 0, 0.05); }
+</style>
+```
+
 ## Background
 
 In March 2020, as COVID-19 lockdowns shut businesses across the United States, Congress created the Paycheck Protection Program (PPP) under the CARES Act. The idea was simple: give small businesses low-interest loans to keep paying their staff, and forgive the loan entirely if the money went to payroll and other eligible costs. The program eventually grew to around [\$800 billion](https://files.gao.gov/reports/GAO-25-107267/index.html).
@@ -202,15 +210,21 @@ bands = per_job.groupby("band", observed=True).agg(
     charge_off_rate=("charged_off", "mean"),
 )
 
+# Styled like ggplot's theme_minimal, which the site's R posts use.
+plt.rcParams["font.family"] = "Arial"
 fig, ax = plt.subplots(figsize=(7, 4.5))
-bars = ax.bar(bands.index.astype(str), bands["charge_off_rate"], color="#444444")
-ax.bar_label(bars, labels=[f"{n:,}" for n in bands["loans"]], padding=3)
+bars = ax.bar(bands.index.astype(str), bands["charge_off_rate"], color="#4F6D7A")
+ax.bar_label(bars, labels=[f"{n:,}" for n in bands["loans"]], padding=3, color="#4D4D4D")
 ax.yaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=0))
 ax.margins(y=0.1)
+ax.spines[:].set_visible(False)
+ax.grid(axis="y", color="#EBEBEB")
+ax.set_axisbelow(True)
+ax.tick_params(length=0, labelcolor="#4D4D4D")
 ax.set_xlabel("Loan amount per job, relative to benchmark")
 ax.set_ylabel("Charge-off rate")
 ax.set_title("Labels show the number of loans in each band. Excludes Exemption 4 loans.",
-             loc="right", fontsize=8, color="gray")
+             loc="left", fontsize=9, color="#4D4D4D")
 plt.show()
 ```
 

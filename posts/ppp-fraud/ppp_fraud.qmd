@@ -381,3 +381,19 @@ Kabbage, Celtic Bank and Cross River Bank sit far above everyone else, and their
 All three have been looked at before. Kabbage was an online lender, and in December 2022 the House Select Subcommittee on the Coronavirus Crisis published a [staff report on online lenders and PPP fraud](https://coronavirus-democrats-oversight.house.gov/news/press-releases/clyburn-fintech-fraud-ppp-doj-sba) that drew on documents from Kabbage, Celtic and Cross River among others. It found that Kabbage cut its risk and account review teams by about half in mid-2020, while PPP loans were still going out. Its findings on Celtic were mixed: the bank pushed its online-lending partner Bluevine to tighten fraud controls, but filed suspicious activity reports late. In May 2024, Kabbage's successor company [settled two False Claims Act cases for up to \$120 million](https://fdicoig.gov/news/investigations-press-releases/kabbage-agrees-pay-120-million-resolve-allegations-it-defrauded) and admitted that Kabbage had double-counted state and local taxes when working out borrowers' payroll. Inflated payroll gives a loan that is too large for the jobs reported, which is what the primary flag looks for.
 
 None of this shows that any particular borrower committed fraud. Kabbage's figure is also the least certain in the table: `{python} f"{kabbage_withheld:,}"` of its `{python} f"{kabbage_loans.sum():,}"` loans in this file have a withheld status, so its Tier 1 rate rests on `{python} f"{kabbage_tier1_known}"` loans with a known outcome. For an investigator working through Tier 1, the practical rule is to start with loans from lenders whose whole portfolio performed badly.
+
+## Conclusion
+
+Out of `{python} f"{len(ppp):,}"` loans, the screen puts `{python} f"{tier_counts['Tier 1']:,}"` at the top of the list. Those loans were charged off at `{python} f"{tiers.loc['Tier 1', 'charge_off_rate']:.1%}"`, against `{python} f"{tiers.loc['Not flagged', 'charge_off_rate']:.1%}"` for unflagged loans. Tier 1 rests on a single rule: a loan too large for the number of jobs reported. Business age added a little. Shared addresses, repeated borrower names and the 500-job limit, which all look suspicious on paper, did not predict charge-offs in this data. The lender also matters. Tier 1 loans from Kabbage, Celtic Bank and Cross River Bank were charged off far more often than Tier 1 loans from the largest banks, and Kabbage's successor has since admitted, in a federal settlement, to payroll errors that inflated loans.
+
+### Limitations
+
+- **Charge-offs stand in for fraud.** A fraudulent loan that was forgiven never shows up as charged off, and an honest business that failed does. The test can only show that flagged loans went bad more often, not that they were fraudulent.
+- **The rules were tuned on the same data they were tested on.** I picked the 2× threshold and the supporting flags after looking at charge-off rates in this file, so the Tier 1 rate is probably a little flattering.
+- **The inputs are self-reported.** Job counts and business age come from the application, so a typing error can look the same as a lie.
+- **Address matching is basic.** It removes punctuation and spacing but does not standardise abbreviations, so "Suite 100" and "Ste 100" count as different addresses.
+- **Only large loans are covered.** The file holds loans of \$150,000 and over. The flags may behave differently for smaller loans.
+
+### What I'd do next
+
+The SBA publishes loans under \$150,000 in twelve [separate files](https://data.sba.gov/dataset/ppp-foia). None of the rules here were built on them, which makes them a fair test: if Tier 1 loans in those files are also charged off at several times the normal rate, the screen holds up on data it hasn't seen.

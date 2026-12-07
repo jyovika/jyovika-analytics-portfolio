@@ -27,7 +27,6 @@ Loan-level data comes from the U.S. Small Business Administration's [PPP FOIA da
 
 ```{python}
 #| label: libraries
-import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -38,9 +37,10 @@ from matplotlib.ticker import PercentFormatter
 
 ```{python}
 #| label: load-data
-# Quarto runs the post from its own folder; QUARTO_PROJECT_DIR points to the repo root.
-# In an interactive console the working directory is already the repo root.
-project_dir = Path(os.environ.get("QUARTO_PROJECT_DIR", "."))
+# Render, preview and the console each start in a different folder,
+# so walk up until we find the repo root (the folder holding _quarto.yml).
+cwd = Path.cwd().resolve()
+project_dir = next(p for p in [cwd, *cwd.parents] if (p / "_quarto.yml").exists())
 
 ppp = pd.read_csv(
     project_dir / "data" / "ppp" / "public_150k_plus_240930.csv",
@@ -278,3 +278,51 @@ Three other patterns were checked and left out:
 - **Exactly 500 jobs** (the eligibility limit): charged off at about the same rate as other loans.
 - **Several loans under the same borrower name:** names with three or more loans were charged off *less* often (1.0%) than names with one (2.3%). Common names such as churches and dioceses also make name matching unreliable.
 - **"Startup, Loan Funds will Open Business":** suspicious on paper, but only 286 loans with 5 charge-offs, too few to score reliably.
+
+## Scoring the loans
+
+```{python}
+#| label: flags
+# Same per-job rule as above, applied to every loan (including Exemption 4 loans, which still need screening).
+naics72_all = ppp["NAICSCode"].astype(str).str.startswith("72")
+benchmark_all = pd.Series(20833, index=ppp.index)
+benchmark_all[(ppp["ProcessingMethod"] == "PPS") & naics72_all] = 29167
+has_jobs_all = ppp["JobsReported"] > 0
+
+ppp["flag_per_job"] = has_jobs_all & (
+    ppp["CurrentApprovalAmount"] / ppp["JobsReported"] / benchmark_all > 2
+)
+ppp["flag_new_business"] = ppp["BusinessAgeDescription"] == "New Business or 2 years or less"
+ppp["flag_age_unanswered"] = ppp["BusinessAgeDescription"] == "Unanswered"
+ppp["flag_shared_address"] = ppp["address_key"].map(borrowers_per_address) >= 5
+
+supporting = ["flag_new_business", "flag_age_unanswered", "flag_shared_address"]
+ppp["supporting_flags"] = ppp[supporting].sum(axis=1)
+
+ppp["tier"] = "Not flagged"
+ppp.loc[ppp["supporting_flags"] >= 2, "tier"] = "Tier 2"
+ppp.loc[ppp["flag_per_job"], "tier"] = "Tier 1"
+
+known = ppp[ppp["LoanStatus"] != "Exemption 4"]
+tiers = (
+    known.assign(charged_off=known["LoanStatus"] == "Charged Off")
+    .groupby("tier")
+    .agg(loans=("charged_off", "size"), charge_off_rate=("charged_off", "mean"))
+    .reindex(["Tier 1", "Tier 2", "Not flagged"])
+)
+tier_counts = ppp["tier"].value_counts()
+tier1_share_of_loans = (ppp["tier"] == "Tier 1").mean()
+charged = known[known["LoanStatus"] == "Charged Off"]
+tier1_share_of_chargeoffs = (charged["tier"] == "Tier 1").mean()
+tier1_unknown_outcome = tier_counts["Tier 1"] - tiers.loc["Tier 1", "loans"]
+
+table = tiers.reset_index()
+table.insert(1, "All loans", table["tier"].map(tier_counts))
+table["charge_off_rate"] = table["charge_off_rate"].map("{:.1%}".format)
+table.columns = ["Tier", "All loans", "Loans with known outcome", "Charge-off rate"]
+Markdown(table.to_markdown(index=False, intfmt=","))
+```
+
+Tier 1 holds `{python} f"{tier1_share_of_loans:.1%}"` of all loans, and those with a known outcome were charged off at `{python} f"{tiers.loc['Tier 1', 'charge_off_rate']:.1%}"`, roughly eight times the rate for unflagged loans. Tier 2 sits only slightly above unflagged loans, at `{python} f"{tiers.loc['Tier 2', 'charge_off_rate']:.1%}"` against `{python} f"{tiers.loc['Not flagged', 'charge_off_rate']:.1%}"`, which fits what the exploratory analysis found: the supporting flags are weak signals, even in combination.
+
+The screen is narrow by design. Tier 1 contains only `{python} f"{tier1_share_of_chargeoffs:.1%}"` of all charge-offs, because charge-offs have many causes besides fraud, including genuine businesses that failed, and no red flag should catch those. The aim is a short list where investigators' time is well spent, not a net that catches every bad loan. `{python} f"{tier1_unknown_outcome:,}"` Tier 1 loans have a withheld status (Exemption 4). Their outcome is unknown, but the screen still flags them for review.

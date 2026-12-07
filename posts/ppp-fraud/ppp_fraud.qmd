@@ -30,8 +30,10 @@ Loan-level data comes from the U.S. Small Business Administration's [PPP FOIA da
 import os
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import pandas as pd
 from IPython.display import Markdown
+from matplotlib.ticker import PercentFormatter
 ```
 
 ```{python}
@@ -105,7 +107,7 @@ Markdown(status.to_markdown(index=False, intfmt=","))
 
 Almost all loans were paid in full, which for PPP mostly means forgiven: `{python} f"{forgiven_share:.1%}"` of paid-in-full loans have a forgiveness amount recorded. A small share were charged off, meaning the lender gave up on recovering the money. A charge-off does not prove fraud, since a genuine business can fail, but fraudulent loans are far more likely to end this way because the borrower never intended to repay or apply for forgiveness. I use charge-offs as a stand-in outcome to test whether the red flags carry real signal.
 
-The third status, "Exemption 4", refers to the Freedom of Information Act exemption for confidential commercial or financial information. The SBA withheld these loans' status under it, a decision [upheld in court](https://infobytes.orrick.com/2021-12-17/district-court-grants-sbas-summary-judgment-covid-19-relief-disclosure-case/) after lenders said they treat loan status as confidential.
+The third status, "Exemption 4", refers to the Freedom of Information Act exemption for confidential commercial or financial information. The SBA withheld these loans' status under it, a decision [upheld in court](https://infobytes.orrick.com/2021-12-17/district-court-grants-sbas-summary-judgment-covid-19-relief-disclosure-case/) after lenders said they treat loan status as confidential. These loans are not known to be clean, just unknown, so I leave them out when comparing flagged and unflagged loans.
 
 ### Business age
 
@@ -173,27 +175,40 @@ The job count becomes far more useful when compared with the loan amount. A firs
 
 The benchmark is not a hard ceiling. Health insurance, retirement contributions and state payroll taxes were added on top of capped pay, and some borrowers rolled an earlier disaster loan into their PPP loan. A loan slightly above the benchmark is unremarkable. A loan several times above it implies an average salary far beyond what the program allowed.
 
-```{r per-job}
-per_job <- outcome_loans |>
-  filter(JobsReported > 0) |>
-  mutate(
-    naics72   = str_starts(as.character(NAICSCode), "72") %in% TRUE,
-    benchmark = if_else(ProcessingMethod == "PPS" & naics72, 29167, 20833),
-    ratio     = (CurrentApprovalAmount / JobsReported) / benchmark,
-    band      = cut(ratio, c(0, 1, 1.5, 2, Inf),
-                    labels = c("At or below benchmark", "1 to 1.5x", "1.5 to 2x", "More than 2x"))
-  )
+```{python}
+#| label: per-job
+per_job = outcome_loans[outcome_loans["JobsReported"] > 0].copy()
 
-per_job |>
-  group_by(band) |>
-  summarise(Loans = n(), `Charge-off rate` = mean(LoanStatus == "Charged Off")) |>
-  ggplot(aes(band, `Charge-off rate`)) +
-  geom_col() +
-  geom_text(aes(label = scales::comma(Loans)), vjust = -0.4, size = 3.5) +
-  scale_y_continuous(labels = scales::percent) +
-  labs(x = "Loan amount per job, relative to benchmark",
-       y = "Charge-off rate",
-       caption = "Labels show the number of loans in each band. Excludes Exemption 4 loans.")
+# Second-draw (PPS) loans to hotels and restaurants (NAICS 72...) could borrow 3.5x payroll.
+naics72 = per_job["NAICSCode"].astype(str).str.startswith("72")
+per_job["benchmark"] = 20833
+per_job.loc[(per_job["ProcessingMethod"] == "PPS") & naics72, "benchmark"] = 29167
+
+per_job["ratio"] = (per_job["CurrentApprovalAmount"] / per_job["JobsReported"]) / per_job["benchmark"]
+per_job["band"] = pd.cut(
+    per_job["ratio"],
+    bins=[0, 1, 1.5, 2, float("inf")],
+    labels=["At or below benchmark", "1 to 1.5x", "1.5 to 2x", "More than 2x"],
+)
+
+rate_above_2x = per_job.loc[per_job["ratio"] > 2, "charged_off"].mean()
+rate_at_or_below = per_job.loc[per_job["ratio"] <= 1, "charged_off"].mean()
+
+bands = per_job.groupby("band", observed=True).agg(
+    loans=("charged_off", "size"),
+    charge_off_rate=("charged_off", "mean"),
+)
+
+fig, ax = plt.subplots(figsize=(7, 4.5))
+bars = ax.bar(bands.index.astype(str), bands["charge_off_rate"], color="#444444")
+ax.bar_label(bars, labels=[f"{n:,}" for n in bands["loans"]], padding=3)
+ax.yaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=0))
+ax.margins(y=0.1)
+ax.set_xlabel("Loan amount per job, relative to benchmark")
+ax.set_ylabel("Charge-off rate")
+ax.set_title("Labels show the number of loans in each band. Excludes Exemption 4 loans.",
+             loc="right", fontsize=8, color="gray")
+plt.show()
 ```
 
-This is the clearest signal so far. The charge-off rate rises steadily as the amount per job moves further above the benchmark, and loans at more than double the benchmark were charged off at `r pct(mean(per_job$LoanStatus[per_job$ratio > 2] == "Charged Off"))`, compared with `r pct(mean(per_job$LoanStatus[per_job$ratio <= 1] == "Charged Off"))` for loans at or below it. Overstating payroll or understating headcount are both ways to get more money than a business qualifies for, and this ratio catches either. These loans are not known to be clean, just unknown, so I leave them out when comparing flagged and unflagged loans.
+This is the clearest signal so far. The charge-off rate rises steadily as the amount per job moves further above the benchmark, and loans at more than double the benchmark were charged off at `{python} f"{rate_above_2x:.1%}"`, compared with `{python} f"{rate_at_or_below:.1%}"` for loans at or below it. Overstating payroll or understating headcount are both ways to get more money than a business qualifies for, and this ratio catches either.

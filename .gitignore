@@ -59,3 +59,9 @@ data/ppp/
 
 # Editor settings (machine-specific paths)
 .vscode/
+
+**/*.quarto_ipynb
+
+# Preview output Positron writes next to the post (the real site is in docs/)
+posts/**/*.html
+posts/**/*_files/

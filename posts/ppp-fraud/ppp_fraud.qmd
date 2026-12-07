@@ -149,22 +149,23 @@ The most striking category is "Startup, Loan Funds will Open Business". Taken li
 
 Borrowers reported how many jobs the loan would support. Most businesses in this file are small to mid-sized.
 
-```{r jobs}
-outcome_loans <- ppp |> filter(LoanStatus != "Exemption 4")
+```{python}
+#| label: jobs
+n_at_500 = (ppp["JobsReported"] == 500).sum()
 
-quantile(ppp$JobsReported, c(.5, .9, .99), na.rm = TRUE) |>
-  enframe(name = "Percentile", value = "Jobs reported") |>
-  kable()
+# Charge-off rate at exactly 500 jobs vs everyone else (loans with a job count and known outcome).
+has_jobs = outcome_loans[outcome_loans["JobsReported"].notna()]
+at_500 = has_jobs["JobsReported"] == 500
+rate_at_500 = has_jobs.loc[at_500, "charged_off"].mean()
+rate_below_500 = has_jobs.loc[~at_500, "charged_off"].mean()
 
-at_cap <- outcome_loans |>
-  mutate(group = if_else(JobsReported == 500, "Exactly 500 jobs", "Fewer than 500 jobs")) |>
-  filter(!is.na(group)) |>
-  group_by(group) |>
-  summarise(loans = n(), rate = mean(LoanStatus == "Charged Off"))
-pct <- function(x) scales::percent(x, accuracy = 0.1)
+percentiles = ppp["JobsReported"].quantile([0.5, 0.9, 0.99])
+table = percentiles.rename_axis("Percentile").reset_index(name="Jobs reported")
+table["Percentile"] = table["Percentile"].map("{:.0%}".format)
+Markdown(table.to_markdown(index=False, floatfmt=",.0f"))
 ```
 
-Businesses generally needed [500 or fewer employees](https://www.govinfo.gov/content/pkg/FR-2020-04-15/html/2020-07672.htm) to qualify, and no loan in the file reports more than 500 jobs. `r format(sum(ppp$JobsReported == 500, na.rm = TRUE), big.mark = ",")` loans report exactly 500, which could suggest borrowers rounding to the limit. The outcomes do not support that worry: loans at exactly 500 jobs were charged off at `r pct(at_cap$rate[at_cap$group == "Exactly 500 jobs"])`, against `r pct(at_cap$rate[at_cap$group == "Fewer than 500 jobs"])` for everyone else. I do not use it as a red flag.
+Businesses generally needed [500 or fewer employees](https://www.govinfo.gov/content/pkg/FR-2020-04-15/html/2020-07672.htm) to qualify, and no loan in the file reports more than 500 jobs. `{python} f"{n_at_500:,}"` loans report exactly 500, which could suggest borrowers rounding to the limit. The outcomes do not support that worry: loans at exactly 500 jobs were charged off at `{python} f"{rate_at_500:.1%}"`, against `{python} f"{rate_below_500:.1%}"` for everyone else. I do not use it as a red flag.
 
 ### Loan amount per job
 

@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jyovika Aswale">
+<meta name="dcterms.date" content="2026-12-07">
+<meta name="description" content="A triage analysis of 968,524 US Paycheck Protection Program loans over $150k">
+
+<title>Screening PPP Loans for Fraud Red Flags – Jyovika Aswale</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9d96f532d65220ca877c0304385df42f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="google-site-verification" content="b537a678c2d1ca85">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Screening PPP Loans for Fraud Red Flags – Jyovika Aswale">
+<meta property="og:description" content="A triage analysis of 968,524 US Paycheck Protection Program loans over $150k">
+<meta property="og:image" content="https://jyovika.github.io/jyovika-analytics-portfolio/posts/ppp-fraud/ppp_fraud_files/figure-html/per-job-output-1.png">
+<meta property="og:site_name" content="Jyovika Aswale">
+<meta property="og:image:height" content="805">
+<meta property="og:image:width" content="1177">
+<meta name="twitter:title" content="Screening PPP Loans for Fraud Red Flags – Jyovika Aswale">
+<meta name="twitter:description" content="A triage analysis of 968,524 US Paycheck Protection Program loans over $150k">
+<meta name="twitter:image" content="https://jyovika.github.io/jyovika-analytics-portfolio/posts/ppp-fraud/ppp_fraud_files/figure-html/per-job-output-1.png">
+<meta name="twitter:image-height" content="805">
+<meta name="twitter:image-width" content="1177">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Jyovika Aswale</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Blogs</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/jyovika"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Screening PPP Loans for Fraud Red Flags</h1>
+                  <div>
+        <div class="description">
+          A triage analysis of 968,524 US Paycheck Protection Program loans over $150k
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Python</div>
+                <div class="quarto-category">fraud analytics</div>
+                <div class="quarto-category">financial crime</div>
+                <div class="quarto-category">EDA</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Jyovika Aswale </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 7, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background">Background</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory data analysis</a>
+  <ul class="collapse">
+  <li><a href="#data-quality" id="toc-data-quality" class="nav-link" data-scroll-target="#data-quality">Data quality</a></li>
+  <li><a href="#loan-outcomes" id="toc-loan-outcomes" class="nav-link" data-scroll-target="#loan-outcomes">Loan outcomes</a></li>
+  <li><a href="#business-age" id="toc-business-age" class="nav-link" data-scroll-target="#business-age">Business age</a></li>
+  <li><a href="#jobs-reported" id="toc-jobs-reported" class="nav-link" data-scroll-target="#jobs-reported">Jobs reported</a></li>
+  <li><a href="#loan-amount-per-job" id="toc-loan-amount-per-job" class="nav-link" data-scroll-target="#loan-amount-per-job">Loan amount per job</a></li>
+  <li><a href="#borrowers-sharing-an-address" id="toc-borrowers-sharing-an-address" class="nav-link" data-scroll-target="#borrowers-sharing-an-address">Borrowers sharing an address</a></li>
+  </ul></li>
+  <li><a href="#red-flags" id="toc-red-flags" class="nav-link" data-scroll-target="#red-flags">Red flags</a></li>
+  <li><a href="#scoring-the-loans" id="toc-scoring-the-loans" class="nav-link" data-scroll-target="#scoring-the-loans">Scoring the loans</a></li>
+  <li><a href="#case-study-the-lenders-behind-tier-1" id="toc-case-study-the-lenders-behind-tier-1" class="nav-link" data-scroll-target="#case-study-the-lenders-behind-tier-1">Case study: the lenders behind Tier 1</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a>
+  <ul class="collapse">
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#what-id-do-next" id="toc-what-id-do-next" class="nav-link" data-scroll-target="#what-id-do-next">What I’d do next</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<style>
+/* Match the kableExtra tables in the other posts: slate header, striped rows. */
+main .table thead th { background-color: #4F6D7A; color: #ffffff; font-weight: 700; }
+main .table > tbody > tr:nth-of-type(odd) > * { --bs-table-bg-type: rgba(0, 0, 0, 0.05); }
+</style>
+<section id="background" class="level2">
+<h2 class="anchored" data-anchor-id="background">Background</h2>
+<p>In March 2020, as COVID-19 lockdowns shut businesses across the United States, Congress created the Paycheck Protection Program (PPP) under the CARES Act. The idea was simple: give small businesses low-interest loans to keep paying their staff, and forgive the loan entirely if the money went to payroll and other eligible costs. The program eventually grew to around <a href="https://files.gao.gov/reports/GAO-25-107267/index.html">$800 billion</a>.</p>
+<p>Speed was the priority. Loans were processed by private lenders, often within days, and borrowers largely self-certified their eligibility, payroll and number of employees. That design got money out quickly, but it also made the program an easy target. In June 2023, the SBA’s Office of Inspector General <a href="https://www.hsgac.senate.gov/subcommittees/etso/hearings/examining-federal-covid-era-spending-and-preventing-future-fraud/ware-testimony">estimated</a> that more than $64 billion in PPP funds went to potentially fraudulent actors. The SBA <a href="https://meritalk.com/articles/sba-oig-potentially-fraudulent-covid-loans-topped-200b/">disputed</a> the size of that estimate, but even its own figures pointed to tens of billions of dollars needing investigation.</p>
+<p>With hundreds of thousands of loans and limited investigators, the practical question is not “which loans are fraudulent?” but “which loans should be looked at first?”. A spreadsheet cannot prove fraud. What it can do is surface patterns that fraud tends to leave behind, known as red flags, so investigators spend their time on the most suspicious cases.</p>
+<p>That is what this analysis does. I take the SBA’s public data on every PPP loan over $150,000, define a set of red flags grounded in the program’s rules, score each loan against them, and test whether flagged loans were more likely to end up charged off. The aim is triage, not accusation: a flag means a loan deserves a closer look, not that the borrower did anything wrong.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>Loan-level data comes from the U.S. Small Business Administration’s <a href="https://data.sba.gov/dataset/ppp-foia">PPP FOIA dataset</a> (public domain). This analysis uses the file of loans of $150,000 and over (<code>public_150k_plus_240930.csv</code>).</p>
+<p>The file contains 968,524 loans and 53 columns, approved between 03 April 2020 and 19 July 2021.</p>
+</section>
+<section id="exploratory-data-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory data analysis</h2>
+<section id="data-quality" class="level3">
+<h3 class="anchored" data-anchor-id="data-quality">Data quality</h3>
+<p>Before defining any red flags, I checked the fields the flags will depend on: where the borrower is located and how many jobs they reported.</p>
+<div id="cell-missing-values" class="cell" data-execution_count="3">
+<div id="missing-values" class="cell-output cell-output-display cell-output-markdown" data-execution_count="3">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: right;">Loans</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Borrower state missing</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Project state missing</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Both missing</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jobs zero or missing</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The data is close to complete on these fields. Only a handful of loans are missing a state or a job count, out of almost a million, too few to affect the results, so I leave them as missing rather than trying to fill the gaps. One cleaning step mattered more: some missing values are stored as the text “N/A” rather than left blank. Left as-is, every loan with an “N/A” address would look like it shared one address, creating a fake cluster of borrowers.</p>
+</section>
+<section id="loan-outcomes" class="level3">
+<h3 class="anchored" data-anchor-id="loan-outcomes">Loan outcomes</h3>
+<p>The data has no column that says “this loan was fraud”. The closest thing is the loan’s final status.</p>
+<div id="cell-loan-status" class="cell" data-execution_count="4">
+<div id="loan-status" class="cell-output cell-output-display cell-output-markdown" data-execution_count="4">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Loan status</th>
+<th style="text-align: right;">Loans</th>
+<th style="text-align: left;">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Paid in Full</td>
+<td style="text-align: right;">940,091</td>
+<td style="text-align: left;">97.1%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Charged Off</td>
+<td style="text-align: right;">17,105</td>
+<td style="text-align: left;">1.8%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Exemption 4</td>
+<td style="text-align: right;">11,328</td>
+<td style="text-align: left;">1.2%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Almost all loans were paid in full, which for PPP mostly means forgiven: 99.2% of paid-in-full loans have a forgiveness amount recorded. A small share were charged off, meaning the lender gave up on recovering the money. A charge-off does not prove fraud, since a genuine business can fail, but fraudulent loans are far more likely to end this way because the borrower never intended to repay or apply for forgiveness. I use charge-offs as a stand-in outcome to test whether the red flags carry real signal.</p>
+<p>The third status, “Exemption 4”, refers to the Freedom of Information Act exemption for confidential commercial or financial information. The SBA withheld these loans’ status under it, a decision <a href="https://infobytes.orrick.com/2021-12-17/district-court-grants-sbas-summary-judgment-covid-19-relief-disclosure-case/">upheld in court</a> after lenders said they treat loan status as confidential. These loans are not known to be clean, just unknown, so I leave them out when comparing flagged and unflagged loans.</p>
+</section>
+<section id="business-age" class="level3">
+<h3 class="anchored" data-anchor-id="business-age">Business age</h3>
+<p>To be eligible, a business had to be <a href="https://www.govinfo.gov/content/pkg/FR-2020-04-15/html/2020-07672.htm">in operation on 15 February 2020</a>. Borrowers described their business age on the application, so this field is a natural place to look for ineligible loans.</p>
+<div id="cell-business-age" class="cell" data-execution_count="5">
+<div id="business-age" class="cell-output cell-output-display cell-output-markdown" data-execution_count="5">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 48%">
+<col style="width: 10%">
+<col style="width: 18%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Business age</th>
+<th style="text-align: right;">Loans</th>
+<th style="text-align: right;">Charged off</th>
+<th style="text-align: left;">Charge-off rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Existing or more than 2 years old</td>
+<td style="text-align: right;">852,600</td>
+<td style="text-align: right;">13,679</td>
+<td style="text-align: left;">1.6%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">New Business or 2 years or less</td>
+<td style="text-align: right;">53,814</td>
+<td style="text-align: right;">1,963</td>
+<td style="text-align: left;">3.6%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unanswered</td>
+<td style="text-align: right;">50,075</td>
+<td style="text-align: right;">1,456</td>
+<td style="text-align: left;">2.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Change of Ownership</td>
+<td style="text-align: right;">420</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">0.5%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Startup, Loan Funds will Open Business</td>
+<td style="text-align: right;">286</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">1.7%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>New businesses (two years old or less) were charged off at 3.6%, more than double the 1.6% rate for established businesses. That makes sense: a young business has less trading history for a lender to check. Still, more than 96% of new-business loans ended paid in full, so on its own this is a weak signal. It is more useful combined with other flags.</p>
+<p>Borrowers who left the question unanswered were also charged off more often than established businesses, at 2.9%.</p>
+<p>The most striking category is “Startup, Loan Funds will Open Business”. Taken literally, a business that will open with the loan money was not operating on 15 February 2020 and should not have qualified. But only 286 loans fall in this group, and 5 of them were charged off, a rate close to established businesses. With so few loans the rate is unreliable, and the label may not mean what it says for every borrower. I treat it as a flag worth checking by hand rather than proof of ineligibility.</p>
+</section>
+<section id="jobs-reported" class="level3">
+<h3 class="anchored" data-anchor-id="jobs-reported">Jobs reported</h3>
+<p>Borrowers reported how many jobs the loan would support. Most businesses in this file are small to mid-sized.</p>
+<div id="cell-jobs" class="cell" data-execution_count="6">
+<div id="jobs" class="cell-output cell-output-display cell-output-markdown" data-execution_count="6">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Percentile</th>
+<th style="text-align: right;">Jobs reported</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">50%</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">90%</td>
+<td style="text-align: right;">110</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">99%</td>
+<td style="text-align: right;">395</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Businesses generally needed <a href="https://www.govinfo.gov/content/pkg/FR-2020-04-15/html/2020-07672.htm">500 or fewer employees</a> to qualify, and no loan in the file reports more than 500 jobs. 4,352 loans report exactly 500, which could suggest borrowers rounding to the limit. The outcomes do not support that worry: loans at exactly 500 jobs were charged off at 1.7%, against 1.8% for everyone else. I do not use it as a red flag.</p>
+</section>
+<section id="loan-amount-per-job" class="level3">
+<h3 class="anchored" data-anchor-id="loan-amount-per-job">Loan amount per job</h3>
+<p>The job count becomes far more useful when compared with the loan amount. A first-draw loan was capped at 2.5 times average monthly payroll, and pay above $100,000 per employee per year was <a href="https://www.govinfo.gov/content/pkg/FR-2020-04-15/html/2020-07672.htm">excluded from payroll</a>. That gives a benchmark of about $20,833 per job ($100,000 ÷ 12 × 2.5). Hotels and restaurants (industry codes starting with 72) could borrow <a href="https://www.sba.gov/funding-programs/loans/covid-19-relief-options/paycheck-protection-program/second-draw-ppp-loan">3.5 times payroll</a> on second-draw loans, a benchmark of about $29,167.</p>
+<p>The benchmark is not a hard ceiling. Health insurance, retirement contributions and state payroll taxes were added on top of capped pay, and some borrowers rolled an earlier disaster loan into their PPP loan. A loan slightly above the benchmark is unremarkable. A loan several times above it implies an average salary far beyond what the program allowed.</p>
+<div id="cell-per-job" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ppp_fraud_files/figure-html/per-job-output-1.png" id="per-job" width="589" height="403" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This is the clearest signal so far. The charge-off rate rises steadily as the amount per job moves further above the benchmark, and loans at more than double the benchmark were charged off at 13.4%, compared with 1.6% for loans at or below it. Overstating payroll or understating headcount are both ways to get more money than a business qualifies for, and this ratio catches either.</p>
+</section>
+<section id="borrowers-sharing-an-address" class="level3">
+<h3 class="anchored" data-anchor-id="borrowers-sharing-an-address">Borrowers sharing an address</h3>
+<p>If one person applied under several business names, the loans would likely share an address, so many separate borrowers at one address is worth checking. Before counting, I standardised the addresses (upper case, no punctuation, single spaces, 5-digit ZIP), so that “123 Main St.” and “123 MAIN ST” count as the same place.</p>
+<div id="cell-shared-address" class="cell" data-execution_count="8">
+<div id="shared-address" class="cell-output cell-output-display cell-output-markdown" data-execution_count="8">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Borrowers at the address</th>
+<th style="text-align: right;">Loans</th>
+<th style="text-align: left;">Charge-off rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1 (not shared)</td>
+<td style="text-align: right;">738,562</td>
+<td style="text-align: left;">1.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">168,438</td>
+<td style="text-align: left;">1.2%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3 to 4</td>
+<td style="text-align: right;">32,360</td>
+<td style="text-align: left;">1.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5 to 9</td>
+<td style="text-align: right;">12,004</td>
+<td style="text-align: left;">1.5%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10 or more</td>
+<td style="text-align: right;">5,815</td>
+<td style="text-align: left;">1.3%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>2,313 addresses are shared by five or more different borrowers, and the busiest has 48. But the outcomes cut against the obvious story: loans at shared addresses were charged off no more often than loans at addresses with a single borrower. Many shared addresses have innocent explanations, such as franchise groups, related companies under common ownership, and accountants’ or registered agents’ offices that many businesses list as their address.</p>
+<p>Charge-offs may also simply miss this kind of fraud. A borrower who used several fake businesses and then had every loan forgiven never shows up as charged off. So a shared address is not a useful flag on its own in this data. I use it only alongside other flags, and as a way to pick clusters worth checking by hand.</p>
+</section>
+</section>
+<section id="red-flags" class="level2">
+<h2 class="anchored" data-anchor-id="red-flags">Red flags</h2>
+<p>The exploratory analysis tested each candidate pattern against charge-offs. Only patterns with a clear rule behind them, and either a measurable link to charge-offs or a practical use in finding clusters, made it into the screen.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Flag</th>
+<th>Rule</th>
+<th>Type</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Loan amount per job</td>
+<td>More than 2 times the per-job benchmark</td>
+<td>Primary</td>
+<td>Implies pay far above what the program allowed; 13.4% of these loans were charged off against 1.6% at or below the benchmark</td>
+</tr>
+<tr class="even">
+<td>New business</td>
+<td>Business age “New Business or 2 years or less”</td>
+<td>Supporting</td>
+<td>Less trading history for a lender to check; charged off at more than double the rate of established businesses</td>
+</tr>
+<tr class="odd">
+<td>Business age unanswered</td>
+<td>Business age “Unanswered”</td>
+<td>Supporting</td>
+<td>Charged off more often than established businesses</td>
+</tr>
+<tr class="even">
+<td>Shared address</td>
+<td>Five or more different borrowers at the same standardised address</td>
+<td>Supporting</td>
+<td>No higher charge-off rate on its own, but the most direct way to spot several businesses run from one place</td>
+</tr>
+</tbody>
+</table>
+<p>Loans are then sorted into tiers, so investigators know where to start:</p>
+<ul>
+<li><strong>Tier 1:</strong> the primary flag. These loans go to the top of the list, ordered by how many supporting flags they also carry.</li>
+<li><strong>Tier 2:</strong> no primary flag, but two supporting flags. Business age has only one answer per loan, so in practice this means a shared address combined with either a new business or an unanswered business age.</li>
+<li><strong>Not flagged:</strong> everything else.</li>
+</ul>
+<p>Three other patterns were checked and left out:</p>
+<ul>
+<li><strong>Exactly 500 jobs</strong> (the eligibility limit): charged off at about the same rate as other loans.</li>
+<li><strong>Several loans under the same borrower name:</strong> names with three or more loans were charged off <em>less</em> often (1.0%) than names with one (2.3%). Common names such as churches and dioceses also make name matching unreliable.</li>
+<li><strong>“Startup, Loan Funds will Open Business”:</strong> suspicious on paper, but only 286 loans with 5 charge-offs, too few to score reliably.</li>
+</ul>
+</section>
+<section id="scoring-the-loans" class="level2">
+<h2 class="anchored" data-anchor-id="scoring-the-loans">Scoring the loans</h2>
+<div id="cell-flags" class="cell" data-execution_count="10">
+<div id="flags" class="cell-output cell-output-display cell-output-markdown" data-execution_count="10">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 38%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tier</th>
+<th style="text-align: right;">All loans</th>
+<th style="text-align: right;">Loans with known outcome</th>
+<th style="text-align: left;">Charge-off rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Tier 1</td>
+<td style="text-align: right;">6,228</td>
+<td style="text-align: right;">5,552</td>
+<td style="text-align: left;">13.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tier 2</td>
+<td style="text-align: right;">1,934</td>
+<td style="text-align: right;">1,890</td>
+<td style="text-align: left;">2.6%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Not flagged</td>
+<td style="text-align: right;">960,362</td>
+<td style="text-align: right;">949,754</td>
+<td style="text-align: left;">1.7%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Tier 1 holds 0.6% of all loans, and those with a known outcome were charged off at 13.4%, roughly eight times the rate for unflagged loans. Tier 2 sits only slightly above unflagged loans, at 2.6% against 1.7%, which fits what the exploratory analysis found: the supporting flags are weak signals, even in combination.</p>
+<p>The screen is narrow by design. Tier 1 contains only 4.4% of all charge-offs, because charge-offs have many causes besides fraud, including genuine businesses that failed, and no red flag should catch those. The aim is a short list where investigators’ time is well spent, not a net that catches every bad loan. 676 Tier 1 loans have a withheld status (Exemption 4). Their outcome is unknown, but the screen still flags them for review.</p>
+</section>
+<section id="case-study-the-lenders-behind-tier-1" class="level2">
+<h2 class="anchored" data-anchor-id="case-study-the-lenders-behind-tier-1">Case study: the lenders behind Tier 1</h2>
+<div id="cell-lenders" class="cell" data-execution_count="11">
+<div id="lenders" class="cell-output cell-output-display cell-output-markdown" data-execution_count="11">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 15%">
+<col style="width: 25%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lender</th>
+<th style="text-align: right;">Tier 1 loans</th>
+<th style="text-align: left;">Charge-off rate, Tier 1</th>
+<th style="text-align: left;">Charge-off rate, other loans</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Kabbage</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: left;">83.0%</td>
+<td style="text-align: left;">36.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Celtic Bank Corporation</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: left;">64.2%</td>
+<td style="text-align: left;">23.5%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cross River Bank</td>
+<td style="text-align: right;">202</td>
+<td style="text-align: left;">61.5%</td>
+<td style="text-align: left;">18.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wells Fargo Bank</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: left;">31.0%</td>
+<td style="text-align: left;">3.7%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bank of America</td>
+<td style="text-align: right;">509</td>
+<td style="text-align: left;">23.9%</td>
+<td style="text-align: left;">2.5%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PNC Bank</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: left;">18.9%</td>
+<td style="text-align: left;">0.8%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Citibank</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: left;">15.9%</td>
+<td style="text-align: left;">2.1%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">JPMorgan Chase Bank</td>
+<td style="text-align: right;">348</td>
+<td style="text-align: left;">14.3%</td>
+<td style="text-align: left;">3.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TD Bank</td>
+<td style="text-align: right;">274</td>
+<td style="text-align: left;">12.2%</td>
+<td style="text-align: left;">3.6%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Truist Bank</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: left;">5.3%</td>
+<td style="text-align: left;">1.1%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">City National Bank</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: left;">5.1%</td>
+<td style="text-align: left;">0.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The Huntington National Bank</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: left;">3.9%</td>
+<td style="text-align: left;">1.3%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Tier 1 loans came from 901 lenders. The table covers the 12 that made at least 100 of them and compares each lender’s Tier 1 loans with the rest of its book. Charge-off rates use loans with a known outcome.</p>
+<p>At every one of these lenders, Tier 1 loans were charged off more often than the lender’s other loans, so the per-job flag holds up inside a single lender’s portfolio as well as across the whole dataset. At Bank of America, for example, Tier 1 loans were charged off at 23.9% and its other loans at 2.5%.</p>
+<p>Kabbage, Celtic Bank and Cross River Bank sit far above everyone else, and their other loans did badly too: 36.3%, 23.5% and 18.0% charged off, against 1.8% across all loans. The lender predicts charge-offs on its own, and the per-job flag adds to that. Cross River’s Tier 1 loans produced 96 charge-offs, more than Bank of America’s 91, though Bank of America made more than twice as many Tier 1 loans.</p>
+<p>All three have been looked at before. Kabbage was an online lender, and in December 2022 the House Select Subcommittee on the Coronavirus Crisis published a <a href="https://coronavirus-democrats-oversight.house.gov/news/press-releases/clyburn-fintech-fraud-ppp-doj-sba">staff report on online lenders and PPP fraud</a> that drew on documents from Kabbage, Celtic and Cross River among others. It found that Kabbage cut its risk and account review teams by about half in mid-2020, while PPP loans were still going out. Its findings on Celtic were mixed: the bank pushed its online-lending partner Bluevine to tighten fraud controls, but filed suspicious activity reports late. In May 2024, Kabbage’s successor company <a href="https://fdicoig.gov/news/investigations-press-releases/kabbage-agrees-pay-120-million-resolve-allegations-it-defrauded">settled two False Claims Act cases for up to $120 million</a> and admitted that Kabbage had double-counted state and local taxes when working out borrowers’ payroll. Inflated payroll gives a loan that is too large for the jobs reported, which is what the primary flag looks for.</p>
+<p>None of this shows that any particular borrower committed fraud. Kabbage’s figure is also the least certain in the table: 460 of its 1,764 loans in this file have a withheld status, so its Tier 1 rate rests on 47 loans with a known outcome. For an investigator working through Tier 1, the practical rule is to start with loans from lenders whose whole portfolio performed badly.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>Out of 968,524 loans, the screen puts 6,228 at the top of the list. Those loans were charged off at 13.4%, against 1.7% for unflagged loans. Tier 1 rests on a single rule: a loan too large for the number of jobs reported. Business age added a little. Shared addresses, repeated borrower names and the 500-job limit, which all look suspicious on paper, did not predict charge-offs in this data. The lender also matters. Tier 1 loans from Kabbage, Celtic Bank and Cross River Bank were charged off far more often than Tier 1 loans from the largest banks, and Kabbage’s successor has since admitted, in a federal settlement, to payroll errors that inflated loans.</p>
+<section id="limitations" class="level3">
+<h3 class="anchored" data-anchor-id="limitations">Limitations</h3>
+<ul>
+<li><strong>Charge-offs stand in for fraud.</strong> A fraudulent loan that was forgiven never shows up as charged off, and an honest business that failed does. The test can only show that flagged loans went bad more often, not that they were fraudulent.</li>
+<li><strong>The rules were tuned on the same data they were tested on.</strong> I picked the 2× threshold and the supporting flags after looking at charge-off rates in this file, so the Tier 1 rate is probably a little flattering.</li>
+<li><strong>The inputs are self-reported.</strong> Job counts and business age come from the application, so a typing error can look the same as a lie.</li>
+<li><strong>Address matching is basic.</strong> It removes punctuation and spacing but does not standardise abbreviations, so “Suite 100” and “Ste 100” count as different addresses.</li>
+<li><strong>Only large loans are covered.</strong> The file holds loans of $150,000 and over. The flags may behave differently for smaller loans.</li>
+</ul>
+</section>
+<section id="what-id-do-next" class="level3">
+<h3 class="anchored" data-anchor-id="what-id-do-next">What I’d do next</h3>
+<p>The SBA publishes loans under $150,000 in twelve <a href="https://data.sba.gov/dataset/ppp-foia">separate files</a>. None of the rules here were built on them, which makes them a fair test: if Tier 1 loans in those files are also charged off at several times the normal rate, the screen holds up on data it hasn’t seen.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jyovika\.github\.io\/jyovika-analytics-portfolio\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2025 Jyovika Aswale</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with Quarto</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

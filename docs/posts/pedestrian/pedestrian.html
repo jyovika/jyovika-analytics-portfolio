@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,16 @@
 
 <title>How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive – Jyovika Aswale</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -39,10 +45,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6bdd2aebeb936dcddaa5f935a5de481c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-9d96f532d65220ca877c0304385df42f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -203,12 +209,12 @@ background-size: cover;
 
 
 <div class="callout callout-style-default callout-note callout-titled" title="Collaboration &amp; Original Assignment">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Collaboration &amp; Original Assignment
+<span class="screen-reader-only">Note</span>Collaboration &amp; Original Assignment
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -274,7 +280,7 @@ Table&nbsp;1: Descriptive statistics for pedestrian counts at each crossing.
 <div aria-describedby="tbl-crossing-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <div class="table-responsive">
-<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small" data-quarto-postprocess="true">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: rgba(255, 255, 255, 255) !important; background-color: rgba(89, 131, 146, 255) !important;">Crossing</th>
@@ -340,7 +346,7 @@ Table&nbsp;2: Maximum-likelihood estimates for Normal, Lognormal and Gamma model
 <div aria-describedby="tbl-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <div class="table-responsive">
-<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small" data-quarto-postprocess="true">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: rgba(255, 255, 255, 255) !important; background-color: rgba(89, 131, 146, 255) !important;">Crossing</th>
@@ -468,7 +474,7 @@ Table&nbsp;3: Empirical 90th percentile estimates and 95% bootstrap confidence i
 <div aria-describedby="tbl-q90-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <div class="table-responsive">
-<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small" data-quarto-postprocess="true">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: rgba(255, 255, 255, 255) !important; background-color: rgba(89, 131, 146, 255) !important;">crossing</th>
@@ -506,7 +512,7 @@ Table&nbsp;4: Comparison of empirical and model-based 90th percentile estimates 
 <div aria-describedby="tbl-q90-final-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <div class="table-responsive">
-<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small" data-quarto-postprocess="true">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: rgba(255, 255, 255, 255) !important; background-color: rgba(89, 131, 146, 255) !important;">crossing</th>
@@ -573,7 +579,7 @@ Table&nbsp;5: Paired t-test results comparing Southern Cross and Flinders Street
 <div aria-describedby="tbl-t-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <div class="table-responsive">
-<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small" data-quarto-postprocess="true">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: rgba(255, 255, 255, 255) !important; background-color: rgba(89, 131, 146, 255) !important;">Comparison</th>
@@ -647,7 +653,7 @@ Table&nbsp;6: Mean pedestrian counts and 95% confidence intervals for each cross
 <div aria-describedby="tbl-task4-ttest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <div class="table-responsive">
-<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small" data-quarto-postprocess="true">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: rgba(255, 255, 255, 255) !important; background-color: rgba(89, 131, 146, 255) !important;">Location</th>
@@ -713,7 +719,7 @@ Table&nbsp;7: Estimated expected revenue and 95% confidence intervals for each c
 <div aria-describedby="tbl-task5-revenue-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <div class="table-responsive">
-<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small" data-quarto-postprocess="true">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th" style="text-align: center; font-weight: bold; color: rgba(255, 255, 255, 255) !important; background-color: rgba(89, 131, 146, 255) !important;">Crossing</th>
@@ -793,12 +799,12 @@ Figure&nbsp;7: Expected billboard revenue with 95% confidence intervals at each 
 <section id="code-and-reproducibility" class="level3">
 <h3 class="anchored" data-anchor-id="code-and-reproducibility">Code and Reproducibility</h3>
 <div class="callout callout-style-default callout-tip callout-titled" title="Click to View Full Code and Data">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Click to View Full Code and Data
+<span class="screen-reader-only">Tip</span>Click to View Full Code and Data
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -870,13 +876,14 @@ Click to View Full Code and Data
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -11,10 +11,16 @@
 
 <title>Do Fast Pit Stops Win F1 Races - or Is It Just Hype? – Jyovika Aswale</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -38,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6bdd2aebeb936dcddaa5f935a5de481c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-9d96f532d65220ca877c0304385df42f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -204,7 +210,7 @@ background-size: cover;
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Data Source
+<span class="screen-reader-only">Note</span>Data Source
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -234,7 +240,7 @@ More info: <a href="http://ergast.com/mrd/terms/" class="uri">http://ergast.com/
 <h2 class="anchored" data-anchor-id="regression-how-much-does-a-second-cost">Regression: How much does a second cost?</h2>
 <div class="cell">
 <div class="cell-output-display">
-<table class="table table-condensed table-striped caption-top table-sm small" data-quarto-postprocess="true">
+<table class="table table-condensed table-striped caption-top table-sm small">
 <caption>Regression coefficients for pit time and grid position (base model)</caption>
 <thead>
 <tr class="header">
@@ -281,7 +287,7 @@ More info: <a href="http://ergast.com/mrd/terms/" class="uri">http://ergast.com/
 <h2 class="anchored" data-anchor-id="bootstrapping-to-verify-the-trend">Bootstrapping to verify the trend</h2>
 <div class="cell">
 <div class="cell-output-display">
-<table class="table table-condensed table-striped caption-top table-sm small" data-quarto-postprocess="true">
+<table class="table table-condensed table-striped caption-top table-sm small">
 <caption>Bootstrap estimate for pit time effect with 95 percent interval</caption>
 <thead>
 <tr class="header">
@@ -315,7 +321,7 @@ More info: <a href="http://ergast.com/mrd/terms/" class="uri">http://ergast.com/
 <h2 class="anchored" data-anchor-id="does-the-effect-change-over-time">Does the effect change over time?</h2>
 <div class="cell">
 <div class="cell-output-display">
-<table class="table table-condensed table-striped caption-top table-sm small" data-quarto-postprocess="true">
+<table class="table table-condensed table-striped caption-top table-sm small">
 <caption>Regression coefficients by season for pit stop time and grid position</caption>
 <thead>
 <tr class="header">
@@ -365,7 +371,7 @@ More info: <a href="http://ergast.com/mrd/terms/" class="uri">http://ergast.com/
 <div class="cell">
 <div class="cell-output-display">
 <div style="border: 1px solid #ddd; padding: 0px; overflow-y: scroll; height:300px; ">
-<table class="table table-condensed table-striped caption-top table-sm small" data-quarto-postprocess="true">
+<table class="table table-condensed table-striped caption-top table-sm small">
 <caption>Correlation between pit stop time and finishing position by team</caption>
 <thead>
 <tr class="header">
@@ -450,12 +456,12 @@ More info: <a href="http://ergast.com/mrd/terms/" class="uri">http://ergast.com/
 <p>Top teams like Red Bull, Ferrari and Mercedes are more resilient. A slow stop hurts, but strong race pace lets them fight back. A delay becomes a setback, not a death sentence.</p>
 <p>Slow stops do not destroy the fast. They destroy the fragile.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Reproducibility and code access
+<span class="screen-reader-only">Note</span>Reproducibility and code access
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -536,13 +542,14 @@ All scripts for data loading, cleaning, joining, modelling and visualisation are
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

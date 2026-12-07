@@ -254,3 +254,27 @@ Markdown(table.to_markdown(index=False, intfmt=","))
 `{python} f"{addresses_5_plus:,}"` addresses are shared by five or more different borrowers, and the busiest has `{python} f"{most_at_one_address:,}"`. But the outcomes cut against the obvious story: loans at shared addresses were charged off no more often than loans at addresses with a single borrower. Many shared addresses have innocent explanations, such as franchise groups, related companies under common ownership, and accountants' or registered agents' offices that many businesses list as their address.
 
 Charge-offs may also simply miss this kind of fraud. A borrower who used several fake businesses and then had every loan forgiven never shows up as charged off. So a shared address is not a useful flag on its own in this data. I use it only alongside other flags, and as a way to pick clusters worth checking by hand.
+
+
+## Red flags
+
+The exploratory analysis tested each candidate pattern against charge-offs. Only patterns with a clear rule behind them, and either a measurable link to charge-offs or a practical use in finding clusters, made it into the screen.
+
+| Flag | Rule | Type | Why |
+|---|---|---|---|
+| Loan amount per job | More than 2 times the per-job benchmark | Primary | Implies pay far above what the program allowed; 13.4% of these loans were charged off against 1.6% at or below the benchmark |
+| New business | Business age "New Business or 2 years or less" | Supporting | Less trading history for a lender to check; charged off at more than double the rate of established businesses |
+| Business age unanswered | Business age "Unanswered" | Supporting | Charged off more often than established businesses |
+| Shared address | Five or more different borrowers at the same standardised address | Supporting | No higher charge-off rate on its own, but the most direct way to spot several businesses run from one place |
+
+Loans are then sorted into tiers, so investigators know where to start:
+
+- **Tier 1:** the primary flag. These loans go to the top of the list, ordered by how many supporting flags they also carry.
+- **Tier 2:** no primary flag, but two supporting flags. Business age has only one answer per loan, so in practice this means a shared address combined with either a new business or an unanswered business age.
+- **Not flagged:** everything else.
+
+Three other patterns were checked and left out:
+
+- **Exactly 500 jobs** (the eligibility limit): charged off at about the same rate as other loans.
+- **Several loans under the same borrower name:** names with three or more loans were charged off *less* often (1.0%) than names with one (2.3%). Common names such as churches and dioceses also make name matching unreliable.
+- **"Startup, Loan Funds will Open Business":** suspicious on paper, but only 286 loans with 5 charge-offs, too few to score reliably.

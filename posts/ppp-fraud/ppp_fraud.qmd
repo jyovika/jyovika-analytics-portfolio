@@ -326,3 +326,58 @@ Markdown(table.to_markdown(index=False, intfmt=","))
 Tier 1 holds `{python} f"{tier1_share_of_loans:.1%}"` of all loans, and those with a known outcome were charged off at `{python} f"{tiers.loc['Tier 1', 'charge_off_rate']:.1%}"`, roughly eight times the rate for unflagged loans. Tier 2 sits only slightly above unflagged loans, at `{python} f"{tiers.loc['Tier 2', 'charge_off_rate']:.1%}"` against `{python} f"{tiers.loc['Not flagged', 'charge_off_rate']:.1%}"`, which fits what the exploratory analysis found: the supporting flags are weak signals, even in combination.
 
 The screen is narrow by design. Tier 1 contains only `{python} f"{tier1_share_of_chargeoffs:.1%}"` of all charge-offs, because charge-offs have many causes besides fraud, including genuine businesses that failed, and no red flag should catch those. The aim is a short list where investigators' time is well spent, not a net that catches every bad loan. `{python} f"{tier1_unknown_outcome:,}"` Tier 1 loans have a withheld status (Exemption 4). Their outcome is unknown, but the screen still flags them for review.
+
+## Case study: the lenders behind Tier 1
+
+```{python}
+#| label: lenders
+known = known.assign(
+    charged_off=known["LoanStatus"] == "Charged Off",
+    tier1=known["tier"] == "Tier 1",
+)
+tier1_per_lender = ppp.loc[ppp["tier"] == "Tier 1", "OriginatingLender"].value_counts()
+n_tier1_lenders = len(tier1_per_lender)
+big_lenders = tier1_per_lender[tier1_per_lender >= 100].index
+
+# One row per lender, one column each for its Tier 1 and other loans' charge-off rates.
+lenders = (
+    known[known["OriginatingLender"].isin(big_lenders)]
+    .groupby(["OriginatingLender", "tier1"])["charged_off"]
+    .mean()
+    .unstack()
+    .rename(columns={True: "flagged", False: "other"})
+)
+lenders["tier1_loans"] = tier1_per_lender
+lenders = lenders[["tier1_loans", "flagged", "other"]].sort_values("flagged", ascending=False)
+
+all_flagged_higher = (lenders["flagged"] > lenders["other"]).all()
+overall_rate = known["charged_off"].mean()
+tier1_chargeoffs = known.loc[known["tier1"] & known["charged_off"], "OriginatingLender"].value_counts()
+
+kabbage = "Kabbage, Inc."
+celtic = "Celtic Bank Corporation"
+cross_river = "Cross River Bank"
+bofa = "Bank of America, National Association"
+kabbage_loans = ppp["OriginatingLender"] == kabbage
+kabbage_withheld = (ppp.loc[kabbage_loans, "LoanStatus"] == "Exemption 4").sum()
+kabbage_tier1_known = known["tier1"][known["OriginatingLender"] == kabbage].sum()
+
+table = lenders.reset_index()
+table["OriginatingLender"] = table["OriginatingLender"].str.replace(
+    r",? National Association|, N\.A\.|, Inc\.", "", regex=True
+)
+for col in ["flagged", "other"]:
+    table[col] = table[col].map("{:.1%}".format)
+table.columns = ["Lender", "Tier 1 loans", "Charge-off rate, Tier 1", "Charge-off rate, other loans"]
+Markdown(table.to_markdown(index=False, intfmt=","))
+```
+
+Tier 1 loans came from `{python} f"{n_tier1_lenders:,}"` lenders. The table covers the `{python} f"{len(lenders)}"` that made at least 100 of them and compares each lender's Tier 1 loans with the rest of its book. Charge-off rates use loans with a known outcome.
+
+`{python} "At every one of these lenders" if all_flagged_higher else "At most of these lenders"`, Tier 1 loans were charged off more often than the lender's other loans, so the per-job flag holds up inside a single lender's portfolio as well as across the whole dataset. At Bank of America, for example, Tier 1 loans were charged off at `{python} f"{lenders.loc[bofa, 'flagged']:.1%}"` and its other loans at `{python} f"{lenders.loc[bofa, 'other']:.1%}"`.
+
+Kabbage, Celtic Bank and Cross River Bank sit far above everyone else, and their other loans did badly too: `{python} f"{lenders.loc[kabbage, 'other']:.1%}"`, `{python} f"{lenders.loc[celtic, 'other']:.1%}"` and `{python} f"{lenders.loc[cross_river, 'other']:.1%}"` charged off, against `{python} f"{overall_rate:.1%}"` across all loans. The lender predicts charge-offs on its own, and the per-job flag adds to that. Cross River's Tier 1 loans produced `{python} f"{tier1_chargeoffs[cross_river]}"` charge-offs, more than Bank of America's `{python} f"{tier1_chargeoffs[bofa]}"`, though Bank of America made more than twice as many Tier 1 loans.
+
+All three have been looked at before. Kabbage was an online lender, and in December 2022 the House Select Subcommittee on the Coronavirus Crisis published a [staff report on online lenders and PPP fraud](https://coronavirus-democrats-oversight.house.gov/news/press-releases/clyburn-fintech-fraud-ppp-doj-sba) that drew on documents from Kabbage, Celtic and Cross River among others. It found that Kabbage cut its risk and account review teams by about half in mid-2020, while PPP loans were still going out. Its findings on Celtic were mixed: the bank pushed its online-lending partner Bluevine to tighten fraud controls, but filed suspicious activity reports late. In May 2024, Kabbage's successor company [settled two False Claims Act cases for up to \$120 million](https://fdicoig.gov/news/investigations-press-releases/kabbage-agrees-pay-120-million-resolve-allegations-it-defrauded) and admitted that Kabbage had double-counted state and local taxes when working out borrowers' payroll. Inflated payroll gives a loan that is too large for the jobs reported, which is what the primary flag looks for.
+
+None of this shows that any particular borrower committed fraud. Kabbage's figure is also the least certain in the table: `{python} f"{kabbage_withheld:,}"` of its `{python} f"{kabbage_loans.sum():,}"` loans in this file have a withheld status, so its Tier 1 rate rests on `{python} f"{kabbage_tier1_known}"` loans with a known outcome. For an investigator working through Tier 1, the practical rule is to start with loans from lenders whose whole portfolio performed badly.

@@ -177,14 +177,17 @@ The benchmark is not a hard ceiling. Health insurance, retirement contributions 
 
 ```{python}
 #| label: per-job
-per_job = outcome_loans[outcome_loans["JobsReported"] > 0].copy()
-
 # Second-draw (PPS) loans to hotels and restaurants (NAICS 72...) could borrow 3.5x payroll.
-naics72 = per_job["NAICSCode"].astype(str).str.startswith("72")
-per_job["benchmark"] = 20833
-per_job.loc[(per_job["ProcessingMethod"] == "PPS") & naics72, "benchmark"] = 29167
+naics72 = ppp["NAICSCode"].astype(str).str.startswith("72")
+ppp["benchmark"] = 20833
+ppp.loc[(ppp["ProcessingMethod"] == "PPS") & naics72, "benchmark"] = 29167
 
-per_job["ratio"] = (per_job["CurrentApprovalAmount"] / per_job["JobsReported"]) / per_job["benchmark"]
+# Computed on every loan so the tiers below reuse it. Zero jobs gives NaN, not infinity.
+jobs = ppp["JobsReported"].where(ppp["JobsReported"] > 0)
+ppp["ratio"] = ppp["CurrentApprovalAmount"] / jobs / ppp["benchmark"]
+
+per_job = outcome_loans[outcome_loans["JobsReported"] > 0].copy()
+per_job["ratio"] = ppp["ratio"]
 per_job["band"] = pd.cut(
     per_job["ratio"],
     bins=[0, 1, 1.5, 2, float("inf")],
@@ -258,11 +261,26 @@ Charge-offs may also simply miss this kind of fraud. A borrower who used several
 
 ## Red flags
 
+```{python}
+#| label: repeated-names
+# Clean names like addresses, so "ABC Inc." and "ABC INC" count as the same borrower.
+name_key = (
+    ppp["BorrowerName"]
+    .str.upper()
+    .str.replace(r"[^A-Z0-9 ]", "", regex=True)
+    .str.split()
+    .str.join(" ")
+)
+outcome_loans["loans_per_name"] = name_key.map(name_key.value_counts())
+rate_name_3_plus = outcome_loans.loc[outcome_loans["loans_per_name"] >= 3, "charged_off"].mean()
+rate_name_1 = outcome_loans.loc[outcome_loans["loans_per_name"] == 1, "charged_off"].mean()
+```
+
 The exploratory analysis tested each candidate pattern against charge-offs. Only patterns with a clear rule behind them, and either a measurable link to charge-offs or a practical use in finding clusters, made it into the screen.
 
 | Flag | Rule | Type | Why |
 |---|---|---|---|
-| Loan amount per job | More than 2 times the per-job benchmark | Primary | Implies pay far above what the program allowed; 13.4% of these loans were charged off against 1.6% at or below the benchmark |
+| Loan amount per job | More than 2 times the per-job benchmark | Primary | Implies pay far above what the program allowed; `{python} f"{rate_above_2x:.1%}"` of these loans were charged off against `{python} f"{rate_at_or_below:.1%}"` at or below the benchmark |
 | New business | Business age "New Business or 2 years or less" | Supporting | Less trading history for a lender to check; charged off at more than double the rate of established businesses |
 | Business age unanswered | Business age "Unanswered" | Supporting | Charged off more often than established businesses |
 | Shared address | Five or more different borrowers at the same standardised address | Supporting | No higher charge-off rate on its own, but the most direct way to spot several businesses run from one place |
@@ -276,22 +294,15 @@ Loans are then sorted into tiers, so investigators know where to start:
 Three other patterns were checked and left out:
 
 - **Exactly 500 jobs** (the eligibility limit): charged off at about the same rate as other loans.
-- **Several loans under the same borrower name:** names with three or more loans were charged off *less* often (1.0%) than names with one (2.3%). Common names such as churches and dioceses also make name matching unreliable.
-- **"Startup, Loan Funds will Open Business":** suspicious on paper, but only 286 loans with 5 charge-offs, too few to score reliably.
+- **Several loans under the same borrower name:** names with three or more loans were charged off *less* often (`{python} f"{rate_name_3_plus:.1%}"`) than names with one (`{python} f"{rate_name_1:.1%}"`). Common names such as churches and dioceses also make name matching unreliable.
+- **"Startup, Loan Funds will Open Business":** suspicious on paper, but only `{python} f"{age_outcomes.loc[startup, 'loans']:,}"` loans with `{python} f"{age_outcomes.loc[startup, 'charged_off']:,}"` charge-offs, too few to score reliably.
 
 ## Scoring the loans
 
 ```{python}
 #| label: flags
-# Same per-job rule as above, applied to every loan (including Exemption 4 loans, which still need screening).
-naics72_all = ppp["NAICSCode"].astype(str).str.startswith("72")
-benchmark_all = pd.Series(20833, index=ppp.index)
-benchmark_all[(ppp["ProcessingMethod"] == "PPS") & naics72_all] = 29167
-has_jobs_all = ppp["JobsReported"] > 0
-
-ppp["flag_per_job"] = has_jobs_all & (
-    ppp["CurrentApprovalAmount"] / ppp["JobsReported"] / benchmark_all > 2
-)
+# Uses the ratio from the per-job section, so Exemption 4 loans are screened too.
+ppp["flag_per_job"] = ppp["ratio"] > 2
 ppp["flag_new_business"] = ppp["BusinessAgeDescription"] == "New Business or 2 years or less"
 ppp["flag_age_unanswered"] = ppp["BusinessAgeDescription"] == "Unanswered"
 ppp["flag_shared_address"] = ppp["address_key"].map(borrowers_per_address) >= 5

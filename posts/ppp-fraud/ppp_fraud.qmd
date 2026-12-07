@@ -212,3 +212,45 @@ plt.show()
 ```
 
 This is the clearest signal so far. The charge-off rate rises steadily as the amount per job moves further above the benchmark, and loans at more than double the benchmark were charged off at `{python} f"{rate_above_2x:.1%}"`, compared with `{python} f"{rate_at_or_below:.1%}"` for loans at or below it. Overstating payroll or understating headcount are both ways to get more money than a business qualifies for, and this ratio catches either.
+
+### Borrowers sharing an address
+
+If one person applied under several business names, the loans would likely share an address, so many separate borrowers at one address is worth checking. Before counting, I standardised the addresses (upper case, no punctuation, single spaces, 5-digit ZIP), so that "123 Main St." and "123 MAIN ST" count as the same place.
+
+```{python}
+#| label: shared-address
+ppp["address_key"] = (
+    ppp["BorrowerAddress"]
+    .str.upper()
+    .str.replace(r"[^A-Z0-9 ]", "", regex=True)
+    .str.split()
+    .str.join(" ")
+    + " "
+    + ppp["BorrowerZip"].str[:5]
+)
+
+borrowers_per_address = ppp.groupby("address_key")["BorrowerName"].nunique()
+addresses_5_plus = (borrowers_per_address >= 5).sum()
+most_at_one_address = borrowers_per_address.max()
+
+# outcome_loans keeps ppp's row index, so this lines each loan up with its own address count.
+outcome_loans["borrowers_at_address"] = ppp["address_key"].map(borrowers_per_address)
+outcome_loans["address_group"] = pd.cut(
+    outcome_loans["borrowers_at_address"],
+    bins=[0, 1, 2, 4, 9, float("inf")],
+    labels=["1 (not shared)", "2", "3 to 4", "5 to 9", "10 or more"],
+)
+
+table = (
+    outcome_loans.groupby("address_group", observed=True)
+    .agg(loans=("charged_off", "size"), charge_off_rate=("charged_off", "mean"))
+    .reset_index()
+)
+table["charge_off_rate"] = table["charge_off_rate"].map("{:.1%}".format)
+table.columns = ["Borrowers at the address", "Loans", "Charge-off rate"]
+Markdown(table.to_markdown(index=False, intfmt=","))
+```
+
+`{python} f"{addresses_5_plus:,}"` addresses are shared by five or more different borrowers, and the busiest has `{python} f"{most_at_one_address:,}"`. But the outcomes cut against the obvious story: loans at shared addresses were charged off no more often than loans at addresses with a single borrower. Many shared addresses have innocent explanations, such as franchise groups, related companies under common ownership, and accountants' or registered agents' offices that many businesses list as their address.
+
+Charge-offs may also simply miss this kind of fraud. A borrower who used several fake businesses and then had every loan forgiven never shows up as charged off. So a shared address is not a useful flag on its own in this data. I use it only alongside other flags, and as a way to pick clusters worth checking by hand.

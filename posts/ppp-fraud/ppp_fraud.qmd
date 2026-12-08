@@ -4,6 +4,8 @@ description: "A triage analysis of 968,524 US Paycheck Protection Program loans 
 author: "Jyovika Aswale"
 date: 2026-12-07
 categories: [Python, fraud analytics, financial crime, EDA]
+image: "ppp-thumbnail.jpg"
+title-block-banner: "ppp-banner.jpg"
 jupyter: python3
 execute:
   echo: false
@@ -16,6 +18,8 @@ execute:
 /* Match the kableExtra tables in the other posts: slate header, striped rows. */
 main .table thead th { background-color: #4F6D7A; color: #ffffff; font-weight: 700; }
 main .table > tbody > tr:nth-of-type(odd) > * { --bs-table-bg-type: rgba(0, 0, 0, 0.05); }
+/* The site anchors banners to the bottom, which cuts off the sign on wide screens. */
+#title-block-header .quarto-title-banner { background-position: right center !important; }
 </style>
 ```
 

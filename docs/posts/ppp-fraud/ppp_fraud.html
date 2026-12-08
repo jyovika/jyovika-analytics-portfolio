@@ -77,21 +77,24 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<style>
+
+      .quarto-title-block .quarto-title-banner {
+        background-image: url(ppp-banner.jpg);
+background-size: cover;
+      }
+</style>
 <meta name="google-site-verification" content="b537a678c2d1ca85">
 
 
 <link rel="stylesheet" href="../../styles.css">
 <meta property="og:title" content="Screening PPP Loans for Fraud Red Flags – Jyovika Aswale">
 <meta property="og:description" content="A triage analysis of 968,524 US Paycheck Protection Program loans over $150k">
-<meta property="og:image" content="https://jyovika.github.io/jyovika-analytics-portfolio/posts/ppp-fraud/ppp_fraud_files/figure-html/per-job-output-1.png">
+<meta property="og:image" content="https://jyovika.github.io/jyovika-analytics-portfolio/posts/ppp-fraud/ppp-thumbnail.jpg">
 <meta property="og:site_name" content="Jyovika Aswale">
-<meta property="og:image:height" content="805">
-<meta property="og:image:width" content="1177">
 <meta name="twitter:title" content="Screening PPP Loans for Fraud Red Flags – Jyovika Aswale">
 <meta name="twitter:description" content="A triage analysis of 968,524 US Paycheck Protection Program loans over $150k">
-<meta name="twitter:image" content="https://jyovika.github.io/jyovika-analytics-portfolio/posts/ppp-fraud/ppp_fraud_files/figure-html/per-job-output-1.png">
-<meta name="twitter:image-height" content="805">
-<meta name="twitter:image-width" content="1177">
+<meta name="twitter:image" content="https://jyovika.github.io/jyovika-analytics-portfolio/posts/ppp-fraud/ppp-thumbnail.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -215,6 +218,8 @@ ul.task-list li input[type="checkbox"] {
 /* Match the kableExtra tables in the other posts: slate header, striped rows. */
 main .table thead th { background-color: #4F6D7A; color: #ffffff; font-weight: 700; }
 main .table > tbody > tr:nth-of-type(odd) > * { --bs-table-bg-type: rgba(0, 0, 0, 0.05); }
+/* The site anchors banners to the bottom, which cuts off the sign on wide screens. */
+#title-block-header .quarto-title-banner { background-position: right center !important; }
 </style>
 <section id="background" class="level2">
 <h2 class="anchored" data-anchor-id="background">Background</h2>

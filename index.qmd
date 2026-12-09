@@ -1,16 +1,15 @@
 ---
-title: "Blogs"
-title-block-banner: "main-banner.jpg"
-image: "main-banner.jpg"    
-listing:
-  contents:
-    - posts
-    - "!posts/food-nutrition/*"  # draft; remove this line when the food post is published
-  sort: "date desc"
-  type: default
-  categories: true
-  sort-ui: false
-  filter-ui: false
+pagetitle: "Data analyst, Melbourne"
 page-layout: full
+toc: false
 ---
 
+::: {.hero}
+data analyst · Melbourne
+
+# I turn messy public data into answers people can act on.
+
+Causal inference, fraud screening and dashboards in R and Python, written up plainly: what the data shows, and what it doesn't.
+
+[Read the latest analysis](posts/ppp-fraud/ppp_fraud.qmd){.btn .btn-dark} [About me](about.qmd){.btn .btn-outline-dark}
+:::

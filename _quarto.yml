@@ -10,9 +10,11 @@ website:
   navbar:
     left:
       - text: "Home"
-        href: about.qmd
-      - text: "Blogs"
         href: index.qmd
+      - text: "Writing"
+        href: blog.qmd
+      - text: "About"
+        href: about.qmd
     right:
       - icon: github
         href: https://github.com/jyovika

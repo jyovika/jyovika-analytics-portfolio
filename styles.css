@@ -1,4 +1,18 @@
 /* ================================
+   Colour and shape tokens
+   Neutral for now: the pastel or blocks theme will change these values.
+===================================*/
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --ink: #1a1a1a;
+  --ink-2: #5a5a5a;
+  --line: #e3e3df;
+  --radius: 16px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ================================
    Global Page Styling
 ===================================*/
 body {
@@ -171,4 +185,163 @@ code {
   padding: 3px 5px;
   border-radius: 4px;
   font-size: 0.92em;
+}
+
+/* ================================
+   Home page (index.qmd sets body-classes: home)
+===================================*/
+.home {
+  background-color: var(--bg);
+}
+
+.home h1,
+.home h2 {
+  color: var(--ink);
+  border-bottom: 0;
+  letter-spacing: -0.02em;
+}
+
+/* Every section after the hero: same spacing, a hairline between them */
+.home .featured,
+.home .more,
+.home .toolkit,
+.home .off-clock,
+.home .contact {
+  padding-block: 4.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.home h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin: 0 0 1.75rem;
+}
+
+/* Hero: fills most of the first screen */
+.home .hero {
+  min-height: min(75vh, 720px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 3rem;
+}
+
+.home .hero > p:first-child {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+  margin-bottom: 1rem;
+}
+
+.home .hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1.05;
+  max-width: 16ch;
+  margin-bottom: 1.25rem;
+}
+
+.home .hero h1 + p {
+  font-size: 1.25rem;
+  color: var(--ink-2);
+  max-width: 42ch;
+  margin-bottom: 2rem;
+}
+
+/* Buttons: pill shape, press in on click */
+.home .btn {
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  font-weight: 600;
+  margin: 0 0.4rem 0.5rem 0;
+  transition: transform 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.home .btn-dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.home .btn-outline-dark {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.home .btn:active {
+  transform: scale(0.97);
+}
+
+/* Post cards from the "more" listing */
+.home .quarto-grid-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 220ms var(--ease), border-color 220ms var(--ease);
+}
+.home .quarto-grid-item .card-img-top {
+  transition: transform 500ms var(--ease);
+}
+
+/* Toolkit and off-the-clock lists become tiles */
+.home .toolkit ul,
+.home .off-clock ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.home .toolkit li,
+.home .off-clock li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+  padding: 1rem 1.1rem;
+}
+
+/* Closing contact section */
+.home .contact {
+  text-align: center;
+}
+.home .contact h2 {
+  max-width: 18ch;
+  margin-inline: auto;
+}
+.home .contact p {
+  color: var(--ink-2);
+  margin-bottom: 1.75rem;
+}
+
+/* Hover effects only on devices with a real pointer */
+@media (hover: hover) and (pointer: fine) {
+  .home .btn-dark:hover {
+    background: var(--ink-2);
+    border-color: var(--ink-2);
+  }
+  .home .btn-outline-dark:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .home .quarto-grid-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--ink-2);
+  }
+  .home .quarto-grid-item:hover .card-img-top {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home * {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .home .hero {
+    min-height: auto;
+    padding-block: 2.5rem;
+  }
+  .home .btn {
+    display: block;
+    width: 100%;
+  }
 }

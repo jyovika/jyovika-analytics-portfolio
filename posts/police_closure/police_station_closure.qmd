@@ -3,7 +3,7 @@ title: "Did Closing Police Station Counters Increase Crime in Victoria?"
 description: "A difference-in-differences analysis of Victoria Police's 2023-24 reception hour reductions across 34 LGAs"
 author: "Jyovika Aswale"
 date: 2026-11-16
-categories: [R, causal inference, public policy, Victoria]
+categories: [R, causal inference, public policy]
 image: "police-thumbnail.jpg"
 title-block-banner: "police-banner.jpg"
 editor: visual

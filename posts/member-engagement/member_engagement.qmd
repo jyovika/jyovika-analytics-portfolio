@@ -3,7 +3,7 @@ title: "Who Actually Turns Up? Measuring Member Engagement from Event Registrati
 description: "An industry placement case study: turning five years of ticketing exports into a person-level engagement model and an interactive dashboard"
 author: "Jyovika Aswale"
 date: 2026-11-20
-categories: [R, Shiny, data cleaning, dashboard, case study]
+categories: [R, dashboards]
 image: "engagement-thumbnail.jpg"
 title-block-banner: "engagement-banner.jpg"
 ---

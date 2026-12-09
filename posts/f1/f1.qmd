@@ -1,7 +1,7 @@
 ---
 title: "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?"
 date: 2025-11-30
-categories: [R, Data Analysis, Visualisation, Formula1]
+categories: [R, statistics, sport]
 
 image: "f1-banner.jpg"
 title-block-banner: "f1-banner.jpg"

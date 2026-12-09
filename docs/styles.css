@@ -205,7 +205,8 @@ code {
 /* ================================
    Home page (index.qmd sets body-classes: home)
 ===================================*/
-.home {
+.home,
+.writing {
   background-color: var(--bg);
 }
 
@@ -283,15 +284,17 @@ code {
   transform: scale(0.97);
 }
 
-/* Post cards from the "more" listing */
-.home .quarto-grid-item {
+/* Post cards (home "more" listing and the Writing page) */
+.home .quarto-grid-item,
+.writing .quarto-grid-item {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
   transition: transform 220ms var(--ease), border-color 220ms var(--ease);
 }
-.home .quarto-grid-item .card-img-top {
+.home .quarto-grid-item .card-img-top,
+.writing .quarto-grid-item .card-img-top {
   transition: transform 500ms var(--ease);
 }
 
@@ -424,11 +427,13 @@ code {
   .home .more-link:hover {
     background-size: 100% 1.5px;
   }
-  .home .quarto-grid-item:hover {
+  .home .quarto-grid-item:hover,
+  .writing .quarto-grid-item:hover {
     transform: translateY(-2px);
     border-color: var(--ink-2);
   }
   .home .quarto-grid-item:hover .card-img-top,
+  .writing .quarto-grid-item:hover .card-img-top,
   .home #listing-featured .quarto-post:hover .thumbnail-image {
     transform: scale(1.03);
   }
@@ -472,4 +477,56 @@ code {
   border-top: 1px solid var(--line);
   color: var(--ink-2);
   font-size: 0.9rem;
+}
+
+/* ================================
+   Writing page (blog.qmd sets body-classes: writing)
+===================================*/
+.writing .quarto-title-block {
+  padding-block: 2.5rem 1.5rem;
+}
+.writing .quarto-title h1.title {
+  color: var(--ink);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  letter-spacing: -0.02em;
+}
+.writing .quarto-title .description {
+  font-size: 1.2rem;
+  color: var(--ink-2);
+}
+
+/* Category list: pill buttons instead of a plain text list */
+.writing .quarto-listing-category-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+}
+.writing .quarto-listing-category {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.writing .quarto-listing-category .category {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.writing .quarto-listing-category .category.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.writing .quarto-category-count {
+  color: inherit;
+  opacity: 0.6;
+}
+@media (hover: hover) and (pointer: fine) {
+  .writing .quarto-listing-category .category:not(.active):hover {
+    background: var(--line);
+  }
 }

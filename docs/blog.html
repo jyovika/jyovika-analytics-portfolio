@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Analyses on public data, each with the code and the caveats.">
 
 <title>Writing – Jyovika Aswale</title>
 <style>
@@ -85,9 +86,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-author','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-date','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
+      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -105,13 +106,6 @@ ul.task-list li input[type="checkbox"] {
   })
   </script>
 <style>html{ scroll-behavior: smooth; }</style>
-<style>
-
-      .quarto-title-block .quarto-title-banner {
-        background-image: url(main-banner.jpg);
-background-size: cover;
-      }
-</style>
 <meta name="google-site-verification" content="b537a678c2d1ca85">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -146,17 +140,19 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Writing – Jyovika Aswale">
+<meta property="og:description" content="Analyses on public data, each with the code and the caveats.">
 <meta property="og:image" content="https://jyovika.github.io/jyovika-analytics-portfolio/main-banner.jpg">
 <meta property="og:site_name" content="Jyovika Aswale">
 <meta name="twitter:title" content="Writing – Jyovika Aswale">
+<meta name="twitter:description" content="Analyses on public data, each with the code and the caveats.">
 <meta name="twitter:image" content="https://jyovika.github.io/jyovika-analytics-portfolio/main-banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed writing quarto-light">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+  <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
@@ -197,51 +193,55 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<header id="title-block-header" class="quarto-title-block default page-columns page-full">
-  <div class="quarto-title-banner page-columns page-full">
-    <div class="quarto-title column-page-left">
-      <h1 class="title">Writing</h1>
-                      </div>
-  </div>
-    
-  
-  <div class="quarto-title-meta column-page-left">
-
-      
-    
-      
-    </div>
-    
-  
-  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
     <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(5)</span></div><div class="category" data-category="Y2FzZSUyMHN0dWR5">case study <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y2F1c2FsJTIwaW5mZXJlbmNl">causal inference <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGFzaGJvYXJk">dashboard <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGF0YSUyMEFuYWx5c2lz">Data Analysis <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGF0YSUyMGNsZWFuaW5n">data cleaning <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RURB">EDA <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZmluYW5jaWFsJTIwY3JpbWU=">financial crime <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Rm9ybXVsYTE=">Formula1 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZnJhdWQlMjBhbmFseXRpY3M=">fraud analytics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWVsYm91cm5l">Melbourne <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGVkZXN0cmlhbiUyMGNvdW50cw==">Pedestrian counts <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHVibGljJTIwcG9saWN5">public policy <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(4)</span></div><div class="category" data-category="U2hpbnk=">Shiny <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U3RhdGlzdGljcw==">Statistics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="VmljdG9yaWE=">Victoria <span class="quarto-category-count">(1)</span></div><div class="category" data-category="VmlzdWFsaXNhdGlvbg==">Visualisation <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
-<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Writing</h1>
+</div>
+
+<div>
+  <div class="description">
+    Analyses on public data, each with the code and the caveats.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
 
 
 
 
 
 
-
-
-
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="UHl0aG9uJTJDZnJhdWQlMjBhbmFseXRpY3MlMkNmaW5hbmNpYWwlMjBjcmltZSUyQ0VEQQ==" data-listing-date-sort="1796581800000" data-listing-file-modified-sort="1796791766235" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3608">
-<div class="thumbnail"><a href="./posts/ppp-fraud/ppp_fraud.html" class="no-external">
-
-<img loading="lazy" src="./posts/ppp-fraud/ppp-thumbnail.jpg" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/ppp-fraud/ppp_fraud.html" class="no-external">Screening PPP Loans for Fraud Red Flags</a>
-</h3>
+<div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
+<div class="list grid quarto-listing-cols-2">
+<div class="g-col-1" data-index="0" data-categories="UHl0aG9uJTJDZnJhdWQlMjBhbmFseXRpY3MlMkNmaW5hbmNpYWwlMjBjcmltZSUyQ0VEQQ==" data-listing-date-sort="1796581800000" data-listing-file-modified-sort="1796791766235" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3608">
+<a href="./posts/ppp-fraud/ppp_fraud.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./posts/ppp-fraud/ppp-thumbnail.jpg" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Screening PPP Loans for Fraud Red Flags
+</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('UHl0aG9u'); return false;">Python</div>
@@ -253,31 +253,27 @@ window.Quarto = {
 <div class="listing-category" onclick="window.quartoListingCategory('RURB'); return false;">EDA</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/ppp-fraud/ppp_fraud.html" class="no-external">
+<div class="card-text listing-description delink">
 <p>A triage analysis of 968,524 US Paycheck Protection Program loans over $150k</p>
-</a></div>
 </div>
-<div class="metadata">
-<a href="./posts/ppp-fraud/ppp_fraud.html" class="no-external">
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 Dec 7, 2026
 </div>
-<div class="listing-author">
-Jyovika Aswale
-</div>
-</a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="UiUyQ1NoaW55JTJDZGF0YSUyMGNsZWFuaW5nJTJDZGFzaGJvYXJkJTJDY2FzZSUyMHN0dWR5" data-listing-date-sort="1795113000000" data-listing-file-modified-sort="1795171856303" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1077">
-<div class="thumbnail"><a href="./posts/member-engagement/member_engagement.html" class="no-external">
-
-<img loading="lazy" src="./posts/member-engagement/engagement-thumbnail.jpg" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/member-engagement/member_engagement.html" class="no-external">Who Actually Turns Up? Measuring Member Engagement from Event Registrations</a>
-</h3>
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-categories="UiUyQ1NoaW55JTJDZGF0YSUyMGNsZWFuaW5nJTJDZGFzaGJvYXJkJTJDY2FzZSUyMHN0dWR5" data-listing-date-sort="1795113000000" data-listing-file-modified-sort="1795171856303" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1077">
+<a href="./posts/member-engagement/member_engagement.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./posts/member-engagement/engagement-thumbnail.jpg" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Who Actually Turns Up? Measuring Member Engagement from Event Registrations
+</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
@@ -291,31 +287,27 @@ Jyovika Aswale
 <div class="listing-category" onclick="window.quartoListingCategory('Y2FzZSUyMHN0dWR5'); return false;">case study</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/member-engagement/member_engagement.html" class="no-external">
+<div class="card-text listing-description delink">
 <p>An industry placement case study: turning five years of ticketing exports into a person-level engagement model and an interactive dashboard</p>
-</a></div>
 </div>
-<div class="metadata">
-<a href="./posts/member-engagement/member_engagement.html" class="no-external">
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 Nov 20, 2026
 </div>
-<div class="listing-author">
-Jyovika Aswale
-</div>
-</a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="UiUyQ2NhdXNhbCUyMGluZmVyZW5jZSUyQ3B1YmxpYyUyMHBvbGljeSUyQ1ZpY3Rvcmlh" data-listing-date-sort="1794767400000" data-listing-file-modified-sort="1794771018433" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2318">
-<div class="thumbnail"><a href="./posts/police_closure/police_station_closure.html" class="no-external">
-
-<img loading="lazy" src="./posts/police_closure/police-thumbnail.jpg" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/police_closure/police_station_closure.html" class="no-external">Did Closing Police Station Counters Increase Crime in Victoria?</a>
-</h3>
+</div></a>
+</div>
+<div class="g-col-1" data-index="2" data-categories="UiUyQ2NhdXNhbCUyMGluZmVyZW5jZSUyQ3B1YmxpYyUyMHBvbGljeSUyQ1ZpY3Rvcmlh" data-listing-date-sort="1794767400000" data-listing-file-modified-sort="1794771018433" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2318">
+<a href="./posts/police_closure/police_station_closure.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./posts/police_closure/police-thumbnail.jpg" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Did Closing Police Station Counters Increase Crime in Victoria?
+</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
@@ -327,31 +319,27 @@ Jyovika Aswale
 <div class="listing-category" onclick="window.quartoListingCategory('VmljdG9yaWE='); return false;">Victoria</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/police_closure/police_station_closure.html" class="no-external">
+<div class="card-text listing-description delink">
 <p>A difference-in-differences analysis of Victoria Police’s 2023-24 reception hour reductions across 34 LGAs</p>
-</a></div>
 </div>
-<div class="metadata">
-<a href="./posts/police_closure/police_station_closure.html" class="no-external">
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 Nov 16, 2026
 </div>
-<div class="listing-author">
-Jyovika Aswale
-</div>
-</a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="UiUyQ1N0YXRpc3RpY3MlMkNQZWRlc3RyaWFuJTIwY291bnRzJTJDTWVsYm91cm5l" data-listing-date-sort="1764613800000" data-listing-file-modified-sort="1764668483982" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3615">
-<div class="thumbnail"><a href="./posts/pedestrian/pedestrian.html" class="no-external">
-
-<img loading="lazy" src="./posts/pedestrian/train-banner.jpg" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/pedestrian/pedestrian.html" class="no-external">How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive</a>
-</h3>
+</div></a>
+</div>
+<div class="g-col-1" data-index="3" data-categories="UiUyQ1N0YXRpc3RpY3MlMkNQZWRlc3RyaWFuJTIwY291bnRzJTJDTWVsYm91cm5l" data-listing-date-sort="1764613800000" data-listing-file-modified-sort="1764668483982" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3615">
+<a href="./posts/pedestrian/pedestrian.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./posts/pedestrian/train-banner.jpg" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive
+</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
@@ -363,31 +351,27 @@ Jyovika Aswale
 <div class="listing-category" onclick="window.quartoListingCategory('TWVsYm91cm5l'); return false;">Melbourne</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/pedestrian/pedestrian.html" class="no-external">
+<div class="card-text listing-description delink">
 <p>Modelling pedestrian flows at Southern Cross, Flinders Street, and QV Melbourne using probability models, bootstrapping, and confidence intervals.</p>
-</a></div>
 </div>
-<div class="metadata">
-<a href="./posts/pedestrian/pedestrian.html" class="no-external">
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 Dec 2, 2025
 </div>
-<div class="listing-author">
-Jyovika Aswale
-</div>
-</a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="UiUyQ0RhdGElMjBBbmFseXNpcyUyQ1Zpc3VhbGlzYXRpb24lMkNGb3JtdWxhMQ==" data-listing-date-sort="1764441000000" data-listing-file-modified-sort="1764658648142" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3138">
-<div class="thumbnail"><a href="./posts/f1/f1.html" class="no-external">
-
-<img loading="lazy" src="./posts/f1/f1-banner.jpg" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/f1/f1.html" class="no-external">Do Fast Pit Stops Win F1 Races - or Is It Just Hype?</a>
-</h3>
+</div></a>
+</div>
+<div class="g-col-1" data-index="4" data-categories="UiUyQ0RhdGElMjBBbmFseXNpcyUyQ1Zpc3VhbGlzYXRpb24lMkNGb3JtdWxhMQ==" data-listing-date-sort="1764441000000" data-listing-file-modified-sort="1764658648142" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3138">
+<a href="./posts/f1/f1.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./posts/f1/f1-banner.jpg" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Do Fast Pit Stops Win F1 Races - or Is It Just Hype?
+</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
@@ -399,17 +383,16 @@ Jyovika Aswale
 <div class="listing-category" onclick="window.quartoListingCategory('Rm9ybXVsYTE='); return false;">Formula1</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/f1/f1.html" class="no-external">
+<div class="card-text listing-description delink">
 <p>An R-powered exploration of Formula 1 performance, lap times, and insights.</p>
-</a></div>
 </div>
-<div class="metadata">
-<a href="./posts/f1/f1.html" class="no-external">
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 Nov 30, 2025
 </div>
-</a>
 </div>
+</div>
+</div></a>
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>

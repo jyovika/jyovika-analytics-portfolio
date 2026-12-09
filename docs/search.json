@@ -1,255 +1,17 @@
 [
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "Jyovika Aswale",
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Writing",
     "section": "",
-    "text": "I am a data analyst based in Melbourne, completing a Master of Business Analytics at Monash University (expected July 2027). Before that I studied Economics at Fergusson College, Pune, which is where I got hooked on using data to answer real questions about policy, health and business.\nI care about getting the method right and then explaining the result plainly: what the data shows, how confident we can be, and what it does not tell us."
+    "text": "Screening PPP Loans for Fraud Red Flags\n\n\n\nPython\n\nfraud analytics\n\nfinancial crime\n\nEDA\n\n\n\nA triage analysis of 968,524 US Paycheck Protection Program loans over $150k\n\n\n\n\n\nDec 7, 2026\n\n\nJyovika Aswale\n\n\n\n\n\n\n\n\n\n\n\n\nWho Actually Turns Up? Measuring Member Engagement from Event Registrations\n\n\n\nR\n\nShiny\n\ndata cleaning\n\ndashboard\n\ncase study\n\n\n\nAn industry placement case study: turning five years of ticketing exports into a person-level engagement model and an interactive dashboard\n\n\n\n\n\nNov 20, 2026\n\n\nJyovika Aswale\n\n\n\n\n\n\n\n\n\n\n\n\nDid Closing Police Station Counters Increase Crime in Victoria?\n\n\n\nR\n\ncausal inference\n\npublic policy\n\nVictoria\n\n\n\nA difference-in-differences analysis of Victoria Police’s 2023-24 reception hour reductions across 34 LGAs\n\n\n\n\n\nNov 16, 2026\n\n\nJyovika Aswale\n\n\n\n\n\n\n\n\n\n\n\n\nHow Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive\n\n\n\nR\n\nStatistics\n\nPedestrian counts\n\nMelbourne\n\n\n\nModelling pedestrian flows at Southern Cross, Flinders Street, and QV Melbourne using probability models, bootstrapping, and confidence intervals.\n\n\n\n\n\nDec 2, 2025\n\n\nJyovika Aswale\n\n\n\n\n\n\n\n\n\n\n\n\nDo Fast Pit Stops Win F1 Races - or Is It Just Hype?\n\n\n\nR\n\nData Analysis\n\nVisualisation\n\nFormula1\n\n\n\nAn R-powered exploration of Formula 1 performance, lap times, and insights.\n\n\n\n\n\nNov 30, 2025\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "about.html#about-me",
-    "href": "about.html#about-me",
-    "title": "Jyovika Aswale",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "I turn messy public data into answers people can act on.",
     "section": "",
-    "text": "I am a data analyst based in Melbourne, completing a Master of Business Analytics at Monash University (expected July 2027). Before that I studied Economics at Fergusson College, Pune, which is where I got hooked on using data to answer real questions about policy, health and business.\nI care about getting the method right and then explaining the result plainly: what the data shows, how confident we can be, and what it does not tell us."
-  },
-  {
-    "objectID": "about.html#experience",
-    "href": "about.html#experience",
-    "title": "Jyovika Aswale",
-    "section": "Experience",
-    "text": "Experience\nData Analyst Intern, Educators SA (industry placement through Monash, remote) · August 2026 – present\nBuilding a member engagement model for a peak body representing around 15,000 educators across 61 associations. I built a reproducible R pipeline that joins membership and event data into an association-level feature table, and deployed an R Shiny dashboard that scores and segments engagement so leadership can track and act on it.\nHR Analytics Intern, Suzlon Energy (Pune) · June – August 2023\nAnalysed recruitment data in Excel and R and built Tableau dashboards to report key HR metrics."
-  },
-  {
-    "objectID": "about.html#skills",
-    "href": "about.html#skills",
-    "title": "Jyovika Aswale",
-    "section": "Skills",
-    "text": "Skills\n\nLanguages and tools: R, Python, SQL, Git and GitHub, Excel, SPSS\nVisualisation and reporting: ggplot2, R Shiny, Plotly, Tableau, Quarto, R Markdown\nMethods: regression and econometric modelling, causal inference (difference-in-differences, fixed effects, event studies), hypothesis testing, bootstrapping, time series analysis, predictive modelling, data cleaning and wrangling"
-  },
-  {
-    "objectID": "about.html#outside-work",
-    "href": "about.html#outside-work",
-    "title": "Jyovika Aswale",
-    "section": "Outside Work",
-    "text": "Outside Work\nI prioritise health and balance: I train regularly and keep learning about nutrition. I also enjoy hands-on creative work, like building LEGO or cooking, and I unwind by rewatching a few of my favourite series."
-  },
-  {
-    "objectID": "posts/f1/f1.html",
-    "href": "posts/f1/f1.html",
-    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
-    "section": "",
-    "text": "In Formula One, every tenth of a second is sacred. Commentators often claim that pit stops decide races, but how much does a second actually matter? Does an extra moment in the pit lane truly push a driver down the finishing order, or is the fear larger than the effect?\nI analysed pit-stop timing and race results across four seasons. My goal was simple. I wanted to measure the cost of one lost second.\nThe results were not what I expected.\nFull code and reproducible scripts are available on GitHub\n&gt; Link: https://github.com/jyovika/jyovika-analytics-portfolio\n\n\n\n\n\n\nNoteData Source\n\n\n\nErgast Formula One Archive, 2011 to 2024\nCSV data retrieved from the public developer database\nhttp://ergast.com/mrd/db/\nTools: R, tidyverse, ggplot2, broom, boot\nLicence: Free for educational and non commercial projects\nMore info: http://ergast.com/mrd/terms/"
-  },
-  {
-    "objectID": "posts/f1/f1.html#introduction",
-    "href": "posts/f1/f1.html#introduction",
-    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
-    "section": "",
-    "text": "In Formula One, every tenth of a second is sacred. Commentators often claim that pit stops decide races, but how much does a second actually matter? Does an extra moment in the pit lane truly push a driver down the finishing order, or is the fear larger than the effect?\nI analysed pit-stop timing and race results across four seasons. My goal was simple. I wanted to measure the cost of one lost second.\nThe results were not what I expected.\nFull code and reproducible scripts are available on GitHub\n&gt; Link: https://github.com/jyovika/jyovika-analytics-portfolio\n\n\n\n\n\n\nNoteData Source\n\n\n\nErgast Formula One Archive, 2011 to 2024\nCSV data retrieved from the public developer database\nhttp://ergast.com/mrd/db/\nTools: R, tidyverse, ggplot2, broom, boot\nLicence: Free for educational and non commercial projects\nMore info: http://ergast.com/mrd/terms/"
-  },
-  {
-    "objectID": "posts/f1/f1.html#exploratory-analysis",
-    "href": "posts/f1/f1.html#exploratory-analysis",
-    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
-    "section": "Exploratory analysis",
-    "text": "Exploratory analysis\n\n\n\n\n\n\n\n\n\nMost full pit cycles range from 18 to 30 seconds. Anything above 35 seconds usually signals damage, a hold at the release, a penalty or time lost behind cars entering or leaving the pits."
-  },
-  {
-    "objectID": "posts/f1/f1.html#regression-how-much-does-a-second-cost",
-    "href": "posts/f1/f1.html#regression-how-much-does-a-second-cost",
-    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
-    "section": "Regression: How much does a second cost?",
-    "text": "Regression: How much does a second cost?\n\n\n\nRegression coefficients for pit time and grid position (base model)\n\n\nVariable\nEstimate\nLower 95%\nUpper 95%\np-value\n\n\n\n\nbest_pit_sec\n0.08403\n0.03022\n0.13785\n0.00223\n\n\ngrid\n0.40501\n0.35920\n0.45081\n0.00000\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe regression shows that each extra second in the pit lane worsens finishing position by about 0.08 places on average. Slow stops therefore matter, but not in an explosive way. A delay of two or three seconds rarely destroys a race, but the effect compounds across a season.\nSmall losses are harmless alone. Repeated losses change outcomes. A quarter of a place here and half a place there becomes the difference between a podium and fourth, or between finishing in the points and missing out.\nBy comparison, grid position has a far stronger effect. Starting one place further back costs nearly half a finishing position. Pit time matters, but track position matters more."
-  },
-  {
-    "objectID": "posts/f1/f1.html#bootstrapping-to-verify-the-trend",
-    "href": "posts/f1/f1.html#bootstrapping-to-verify-the-trend",
-    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
-    "section": "Bootstrapping to verify the trend",
-    "text": "Bootstrapping to verify the trend\n\n\n\nBootstrap estimate for pit time effect with 95 percent interval\n\n\nMean Estimate\nLower 95%\nUpper 95%\n\n\n\n\n0.08323\n0.0261\n0.14157\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBootstrapping confirms that the effect is stable. The average value is around 0.08, with a confidence range near 0.05 to 0.11. Nearly every resampled model returned a positive relationship. Slow pit stops consistently push drivers downward."
-  },
-  {
-    "objectID": "posts/f1/f1.html#does-the-effect-change-over-time",
-    "href": "posts/f1/f1.html#does-the-effect-change-over-time",
-    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
-    "section": "Does the effect change over time?",
-    "text": "Does the effect change over time?\n\n\n\nRegression coefficients by season for pit stop time and grid position\n\n\nSeason\nPit Effect\nGrid Effect\n\n\n\n\n2011\n0.23597\n0.65066\n\n\n2015\n0.03788\n0.61571\n\n\n2019\n0.11588\n0.58210\n\n\n2024\n0.10105\n0.63977\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIn 2011, a single second was costly and often race damaging. By 2015, the effect had softened, which reflects increased operational consistency and a wider field spread. From 2019 onward, the influence sits around 0.10 to 0.15, small on paper but significant when margins are measured in tenths. One second used to break a race. Today it dents it. In a tight field, even dents matter."
-  },
-  {
-    "objectID": "posts/f1/f1.html#which-teams-suffer-most",
-    "href": "posts/f1/f1.html#which-teams-suffer-most",
-    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
-    "section": "Which teams suffer most?",
-    "text": "Which teams suffer most?\n\n\n\n\nCorrelation between pit stop time and finishing position by team\n\n\nTeam\nCorrelation\n\n\n\n\nHaas\n0.27367\n\n\nMcLaren\n0.19495\n\n\nRed Bull\n0.15712\n\n\nSauber/Alfa Romeo\n0.13420\n\n\nRacing Point/Aston Martin\n0.12759\n\n\nLotus/Renault/Alpine\n0.07779\n\n\nFerrari\n0.06111\n\n\nAlphaTauri/Toro Rosso/RB\n0.01950\n\n\nWilliams\n0.01311\n\n\nMercedes\n-0.02602\n\n\nVirgin\n-0.10628\n\n\nForce India\n-0.19159\n\n\nManor/Marussia\n-0.44892\n\n\nHRT\n-0.46338\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNot every team pays the same price for a slow stop.\nMidfield and backmarker teams such as Haas, Force India and Manor or Marussia tend to lose the most. When they fall behind, they often lack the pace to recover.\nTop teams like Red Bull, Ferrari and Mercedes are more resilient. A slow stop hurts, but strong race pace lets them fight back. A delay becomes a setback, not a death sentence.\nSlow stops do not destroy the fast. They destroy the fragile.\n\n\n\n\n\n\nNoteReproducibility and code access\n\n\n\n\n\nThis analysis is fully reproducible.\nAll scripts for data loading, cleaning, joining, modelling and visualisation are available here:\nGitHub repository: https://github.com/jyovika/jyovika-analytics-portfolio\nContents include:\n• Data preparation code\n• Regression and bootstrap models\n• Seasonal and constructor analysis\n• All plots and report scripts\n• Outputs and figures\nYou are welcome to explore, fork or extend the analysis."
-  },
-  {
-    "objectID": "posts/f1/f1.html#conclusion",
-    "href": "posts/f1/f1.html#conclusion",
-    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
-    "section": "Conclusion",
-    "text": "Conclusion\nPit stops matter, but not always in the dramatic way commentary suggests. One second typically costs less than a tenth of a finishing place but the impact becomes powerful when repeated across races, seasons or drivers.\nGrid position remains the strongest determinant of outcome and race pace is the engine of everything. Pit crews are not out to perform miracles, they are fighting to avoid thousands of small cuts.\nIn Formula One, fractions are currency, and pit time is one of them."
-  },
-  {
-    "objectID": "posts/pedestrian/pedestrian.html",
-    "href": "posts/pedestrian/pedestrian.html",
-    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
-    "section": "",
-    "text": "NoteCollaboration & Original Assignment\n\n\n\n\n\nThis analysis began as a group assignment for our Statistical Thinking unit, completed together with Sia Chawla and Siddhi Jadhav.\nThe core data wrangling, modelling, and statistical code were developed collaboratively.\nThis blog post is my own adapted version for my analytics portfolio, I’ve rewritten the narrative, added explanations, and restructured the presentation for a broader readership, but the underlying work is not solely my own.\nYou can find the original group repository here:\n👉 Original Assignment GitHub Repo: https://github.com/jyovika/Pedestrian_Crossings_Data_Analysis"
-  },
-  {
-    "objectID": "posts/pedestrian/pedestrian.html#introduction",
-    "href": "posts/pedestrian/pedestrian.html#introduction",
-    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
-    "section": "Introduction",
-    "text": "Introduction\nThe centre of Melbourne is full of movement and energy. Every day thousands of people pass through places like Southern Cross, Flinders Street, and QV Melbourne. At first glance it feels chaotic. Underneath that movement however is a pattern. I wanted to understand those patterns and tell a story about how these three locations behave.\nI approached this like a real analytics problem. Start with descriptive exploration. Fit distributions that reflect the character of each location. Estimate meaningful quantities for planning and design. Compare sites in a way that answers the practical questions that planners and marketers actually care about. By the end of the analysis, these three crossings no longer felt like random busy spots on a map. They felt like distinct personalities with their own rhythms and their own commercial and operational implications."
-  },
-  {
-    "objectID": "posts/pedestrian/pedestrian.html#first-impressions-through-visuals",
-    "href": "posts/pedestrian/pedestrian.html#first-impressions-through-visuals",
-    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
-    "section": "First Impressions Through Visuals",
-    "text": "First Impressions Through Visuals\nTo get a feel for how each location behaves, I plotted boxplots and density curves. These gave a surprisingly clear first impression.\n\n\n\n\n\n\n\n\n\n\nFigure 1: Pedestrian counts by crossing.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 2: Distribution of pedestrian counts by crossing.\n\n\n\n\n\n\n\nQV Melbourne clearly carries the heaviest flow. Southern Cross and Flinders Street sit closer together although Flinders has slightly lower typical values. All three distributions show right skew which tells us they have occasional high traffic bursts.\nThe summary statistics confirm these observations.\n\n\n\n\nTable 1: Descriptive statistics for pedestrian counts at each crossing.\n\n\n\n\n\n\n\nCrossing\nn\nMean\nMedian\nSD\nMin\nMax\nIQR\n\n\n\n\nSouthern Cross\n97\n941.8\n955\n133.0\n494\n1256\n143\n\n\nFlinders Street\n97\n893.0\n887\n147.9\n590\n1282\n202\n\n\nQV Melbourne\n97\n2336.7\n2310\n304.9\n1773\n3122\n462\n\n\n\n\n\n\n\n\n\nAt this stage it already felt like QV Melbourne was in a different league. It is not just busy. It is volatile. That volatility becomes important once we start modelling."
-  },
-  {
-    "objectID": "posts/pedestrian/pedestrian.html#choosing-statistical-models-that-fit",
-    "href": "posts/pedestrian/pedestrian.html#choosing-statistical-models-that-fit",
-    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
-    "section": "Choosing Statistical Models That Fit",
-    "text": "Choosing Statistical Models That Fit\nTo describe each crossing in a way that is useful for prediction and design, I fit Normal, Lognormal, and Gamma models. I did this for each site and compared the fits through likelihood values and visual diagnostics.\n\n\n\n\nTable 2: Maximum-likelihood estimates for Normal, Lognormal and Gamma models across the three crossings.\n\n\n\n\n\n\n\nCrossing\nModel\nLog-Likelihood\nAIC\nMean Estimate\nSD Estimate\n\n\n\n\nFlinders Street\nlognormal\n-619.6\n1243.3\n893.0\n146.8\n\n\nFlinders Street\ngamma\n-620.0\n1244.0\n893.0\n145.7\n\n\nFlinders Street\nnormal\n-621.8\n1247.6\n893.0\n147.1\n\n\nQV Melbourne\nlognormal\n-690.0\n1384.1\n2336.6\n301.0\n\n\nQV Melbourne\ngamma\n-690.5\n1384.9\n2336.7\n300.3\n\n\nQV Melbourne\nnormal\n-692.0\n1387.9\n2336.7\n303.3\n\n\nSouthern Cross\nnormal\n-611.5\n1227.0\n941.8\n132.3\n\n\nSouthern Cross\ngamma\n-614.7\n1233.4\n941.8\n137.7\n\n\nSouthern Cross\nlognormal\n-617.0\n1238.0\n942.3\n142.4\n\n\n\n\n\n\n\n\n\nTo validate these choices visually, I used QQ plots.\n\n\n\n\n\n\n\n\nFigure 3: QQ plots comparing empirical and theoretical quantiles for the fitted Normal, Lognormal and Gamma models at each crossing.\n\n\n\n\n\nThe results made sense intuitively. Southern Cross behaves in a more symmetric way so the Normal model works there. Flinders Street and QV Melbourne are right skewed so the Lognormal model captures their structure better. These choices become important later once we start estimating upper percentiles and running simulations."
-  },
-  {
-    "objectID": "posts/pedestrian/pedestrian.html#understanding-the-busiest-days",
-    "href": "posts/pedestrian/pedestrian.html#understanding-the-busiest-days",
-    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
-    "section": "Understanding the Busiest Days",
-    "text": "Understanding the Busiest Days\nPlanners often care about the 90th percentile flow. It is the level of traffic that only occurs on the busiest one out of ten days. If a crossing struggles at this level it gets congested.\nTo estimate this level, I used both:\n\ndirect quantiles from the sample\nbootstrap confidence intervals\nmodel based percentile estimates\n\nThe bootstrap method shows how the estimate varies if the data were resampled repeatedly.\n\n\n\n\nTable 3: Empirical 90th percentile estimates and 95% bootstrap confidence intervals for each crossing\n\n\n\n\n\n\n\ncrossing\nq90\n\n\n\n\nSouthern Cross\n1090.0\n\n\nFlinders Street\n1060.8\n\n\nQV Melbourne\n2704.0\n\n\n\n\n\n\n\n\n\nThen I used the model fits to estimate theoretical percentiles and confidence intervals.\n\n\n\n\nTable 4: Comparison of empirical and model-based 90th percentile estimates with 95% confidence intervals for each crossing\n\n\n\n\n\n\n\ncrossing\nq90_sample\nq90_sample_low\nq90_sample_high\nmodel\nq90_model\nq90_model_low\nq90_model_high\n\n\n\n\nFlinders Street\n1060.8\n1038.6\n1157.1\nlognormal\n1086.3\n1030.6\n1142.2\n\n\nSouthern Cross\n1090.0\n1057.2\n1128.0\nnormal\n1111.4\n1066.2\n1150.2\n\n\nQV Melbourne\n2704.0\n2624.0\n2939.0\nlognormal\n2731.7\n2614.4\n2836.3\n\n\n\n\n\n\n\n\n\nThe interesting part is that both approaches lined up almost perfectly. That gave confidence that the models were capturing the behaviour well. QV Melbourne showed a very high threshold, well above 2600. Southern Cross and Flinders Street sat around the 900 to 1000 mark."
-  },
-  {
-    "objectID": "posts/pedestrian/pedestrian.html#are-two-crossings-similar-enough-for-a-shared-design",
-    "href": "posts/pedestrian/pedestrian.html#are-two-crossings-similar-enough-for-a-shared-design",
-    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
-    "section": "Are Two Crossings Similar Enough for a Shared Design?",
-    "text": "Are Two Crossings Similar Enough for a Shared Design?\nAt one stage the engineering question was straightforward. If Southern Cross and Flinders Street differed by more than 80 people per hour on average, they would need separate designs.\nA paired t test gave a clear answer.\n\n\n\n\nTable 5: Paired t-test results comparing Southern Cross and Flinders Street (95% confidence interval for mean difference).\n\n\n\n\n\n\n\nComparison\nMean_Diff\n95% CI (Low)\n95% CI (High)\nt_value\ndf\np_value\n\n\n\n\nSouthern Cross − Flinders Street\n48.75\n20.86\n76.64\n3.47\n96\n0\n\n\n\n\n\n\n\n\n\nI checked the normality of differences.\n\n\n\n\n\n\n\n\nFigure 4: QQ plot of paired differences (Southern Cross - Flinders Street) showing approximate normality.\n\n\n\n\n\nThen illustrated the estimate and confidence interval.\n\n\n\n\n\n\n\n\nFigure 5: 95% confidence interval for the mean difference between Southern Cross and Flinders Street. Shaded area shows +-80 people/hour design tolerance.\n\n\n\n\n\nThe confidence interval stayed below 80. This means the two locations are similar enough to share the same physical design. It is a simple result but it has real engineering implications and potential cost savings."
-  },
-  {
-    "objectID": "posts/pedestrian/pedestrian.html#which-location-offers-the-best-marketing-opportunity",
-    "href": "posts/pedestrian/pedestrian.html#which-location-offers-the-best-marketing-opportunity",
-    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
-    "section": "Which Location Offers the Best Marketing Opportunity?",
-    "text": "Which Location Offers the Best Marketing Opportunity?\nPedestrian flow directly relates to advertising value. To compare locations fairly, I estimated the mean counts and their confidence intervals.\n\n\n\n\nTable 6: Mean pedestrian counts and 95% confidence intervals for each crossing (one-sample t-tests)\n\n\n\n\n\n\n\nLocation\nMean\n95% CI (Low)\n95% CI (High)\n\n\n\n\nSouthern Cross\n941.8\n915.0\n968.6\n\n\nFlinders Street\n893.0\n863.2\n922.8\n\n\nQV Melbourne\n2336.7\n2275.3\n2398.2\n\n\n\n\n\n\n\n\n\nA lollipop chart showed the contrasts clearly.\n\n\n\n\n\n\n\n\nFigure 6: Pedestrian Traffic with 95% Confidence Intervals\n\n\n\n\n\nQV Melbourne stands out strongly again. It is not only busy but consistently busy. Southern Cross and Flinders Street are steady but sit at roughly half the mean of QV."
-  },
-  {
-    "objectID": "posts/pedestrian/pedestrian.html#estimating-billboard-revenue",
-    "href": "posts/pedestrian/pedestrian.html#estimating-billboard-revenue",
-    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
-    "section": "Estimating Billboard Revenue",
-    "text": "Estimating Billboard Revenue\nOne final practical question emerged. If a bank paid a base amount plus a bonus depending on how often a site exceeded 1000 people per hour, which crossing would earn the most?\nI calculated the proportion of days above that threshold using Wilson confidence intervals.\n\n\n\n\nTable 7: Estimated expected revenue and 95% confidence intervals for each crossing using the Wilson score interval.\n\n\n\n\n\n\n\nCrossing\nn\nk\nProportion &gt;1000\nCI (Low)\nCI (High)\nEstimated Revenue\nRevenue CI (Low)\nRevenue CI (High)\n\n\n\n\nSouthern Cross\n97\n31\n0.3\n0.2\n0.4\n11597.9\n11153.0\n12115.3\n\n\nFlinders Street\n97\n22\n0.2\n0.2\n0.3\n11134.0\n10752.5\n11625.9\n\n\nQV Melbourne\n97\n97\n1.0\n1.0\n1.0\n15000.0\n14762.6\n15000.0\n\n\n\n\n\n\n\n\n\nAnd visualised the result.\n\n\n\n\n\n\n\n\nFigure 7: Expected billboard revenue with 95% confidence intervals at each crossing.\n\n\n\n\n\nQV Melbourne once again delivered the highest and most reliable revenue because it exceeded the threshold every single day in the dataset. Flinders Street and Southern Cross showed lower and similar values."
-  },
-  {
-    "objectID": "posts/pedestrian/pedestrian.html#final-thoughts",
-    "href": "posts/pedestrian/pedestrian.html#final-thoughts",
-    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
-    "section": "Final Thoughts",
-    "text": "Final Thoughts\nWhat started as a simple exploration turned into a deeper look at how Melbourne moves. Each crossing behaves differently and those differences matter. They influence engineering decisions, marketing opportunities, and even the reliability of revenue estimates.\nSouthern Cross is steady. Flinders Street is slightly lower but similar in structure. QV Melbourne is on its own path with heavy traffic and large fluctuations that give it both challenges and commercial potential. Data lets us see these places as more than busy intersections. They become systems with measurable behaviour and predictable characteristics. That is what makes this type of analysis rewarding. It connects statistical modelling to real city life.\n\nCode and Reproducibility\n\n\n\n\n\n\nTipClick to View Full Code and Data\n\n\n\n\n\nFull datasets, scripts, and the original group project are available here:\n\nGroup source code: https://github.com/jyovika/Pedestrian_Crossings_Data_Analysis\n\nMy analytics portfolio repository: https://github.com/jyovika/jyovika-analytics-portfolio"
-  },
-  {
-    "objectID": "posts/member-engagement/member_engagement.html",
-    "href": "posts/member-engagement/member_engagement.html",
-    "title": "Who Actually Turns Up? Measuring Member Engagement from Event Registrations",
-    "section": "",
-    "text": "For my industry placement in the Monash University Master of Business Analytics, I worked with a South Australian peak body for professional educator associations. The organisation could already say which member associations took part in its events. It could not say who attended, how often, or how that compared with last year.\nI built a person-level engagement model and an interactive dashboard from the organisation’s event registration records. Staff can now pick any year and see engagement for individuals, associations and sector cohorts, and the association results agree closely with the records they had been keeping by hand."
-  },
-  {
-    "objectID": "posts/member-engagement/member_engagement.html#in-short",
-    "href": "posts/member-engagement/member_engagement.html#in-short",
-    "title": "Who Actually Turns Up? Measuring Member Engagement from Event Registrations",
-    "section": "",
-    "text": "For my industry placement in the Monash University Master of Business Analytics, I worked with a South Australian peak body for professional educator associations. The organisation could already say which member associations took part in its events. It could not say who attended, how often, or how that compared with last year.\nI built a person-level engagement model and an interactive dashboard from the organisation’s event registration records. Staff can now pick any year and see engagement for individuals, associations and sector cohorts, and the association results agree closely with the records they had been keeping by hand."
-  },
-  {
-    "objectID": "posts/member-engagement/member_engagement.html#the-problem",
-    "href": "posts/member-engagement/member_engagement.html#the-problem",
-    "title": "Who Actually Turns Up? Measuring Member Engagement from Event Registrations",
-    "section": "The problem",
-    "text": "The problem\nEngagement was tracked by hand in a yearly spreadsheet: one tick per association per event. A tick showed that an association took part. It did not show who came or how many times, and one year’s sheet could not be compared with another’s."
-  },
-  {
-    "objectID": "posts/member-engagement/member_engagement.html#my-approach",
-    "href": "posts/member-engagement/member_engagement.html#my-approach",
-    "title": "Who Actually Turns Up? Measuring Member Engagement from Event Registrations",
-    "section": "My approach",
-    "text": "My approach\n\n\n  \n    1 · Raw exports\n    34,037\n    rows in 8 files\n  \n  \n    2 · Clean\n    11,890\n    registrations, 184 events\n  \n  \n    3 · Match people\n    4,249\n    identities, down from 6,282\n  \n  \n    4 · Score + dashboard\n    4 tiers\n    5-tab Shiny app\n  \n\nFrom raw ticketing exports to a dashboard staff can use.\n\nGetting to one clean dataset. The raw material was eight overlapping exports from the Humanitix ticketing platform (34,037 rows and 504 columns), plus a membership register and staff review spreadsheets. I deduplicated the exports to 25,217 tickets, kept only member-engagement events, and coalesced about 95 inconsistently named registration-form columns into five clean fields. The final dataset holds 11,890 registrations by 4,211 people across 184 events, from March 2021 to August 2026.\nWorking out who is who. This was the hardest part. There was no reliable unique ID, and email addresses were often shared office accounts. I built a person key from standardised names plus organisation. To merge spelling variants of the same organisation I used Jaro-Winkler fuzzy matching with hierarchical clustering, then added a step that assigns each person their best known organisation. That step alone cut the identity count from 6,282 to 4,249. Staff then reviewed the edge cases.\nKeeping the model simple. My first version was a weighted score combining recency, frequency and tenure. After discussing it with the client, I replaced it with something anyone can explain: the number of events a person attended, in four tiers.\n\n\n\nEvents attended\nTier\nWhat it means\n\n\n\n\n1\nDormant\nCame once\n\n\n2\nAt risk\nCame back, but not often\n\n\n3 to 5\nEngaged\nA regular\n\n\n6 or more\nHighly engaged\nCore of the community\n\n\n\nI extended the same idea to associations, using a coverage rate (the share of events with at least one attendee from that association), and to 12 sector cohorts."
-  },
-  {
-    "objectID": "posts/member-engagement/member_engagement.html#the-result",
-    "href": "posts/member-engagement/member_engagement.html#the-result",
-    "title": "Who Actually Turns Up? Measuring Member Engagement from Event Registrations",
-    "section": "The result",
-    "text": "The result\nA model the organisation can trust. Association coverage from my model agreed with the organisation’s own hand-kept records, with rank correlations of 0.91 to 0.92 in each full year.\nA dashboard staff can use. The five-tab R Shiny app recalculates every measure for any year: an overview, association engagement, cohorts, an individual explorer, and a list of committee members who have never attended an event.\nA pipeline that can be rerun. The whole pipeline is written in Quarto. The report renders from small aggregate tables, so it needs no personal data. Along the way I found and fixed a locale-dependent bug that changed row counts between runs."
-  },
-  {
-    "objectID": "posts/member-engagement/member_engagement.html#what-i-learned",
-    "href": "posts/member-engagement/member_engagement.html#what-i-learned",
-    "title": "Who Actually Turns Up? Measuring Member Engagement from Event Registrations",
-    "section": "What I learned",
-    "text": "What I learned\n\nIdentity comes before analysis. Every number downstream depended on deciding who counted as one person, so that is where most of the careful work went.\nThe simpler model was the better one. The weighted score was harder to explain than a count of events, and the client chose the one they could explain.\nCheck against what people already know. Agreement with the hand-kept records is what made the new numbers credible.\nReproducible means the same answer every time. A row count that shifted between runs was a bug worth chasing down.\n\nTools: R, tidyverse, stringdist, Shiny, bslib, plotly, DT, Quarto, Git."
-  },
-  {
-    "objectID": "posts/ppp-fraud/ppp_fraud.html",
-    "href": "posts/ppp-fraud/ppp_fraud.html",
-    "title": "Screening PPP Loans for Fraud Red Flags",
-    "section": "",
-    "text": "In March 2020, as COVID-19 lockdowns shut businesses across the United States, Congress created the Paycheck Protection Program (PPP) under the CARES Act. The idea was simple: give small businesses low-interest loans to keep paying their staff, and forgive the loan entirely if the money went to payroll and other eligible costs. The program eventually grew to around $800 billion.\nSpeed was the priority. Loans were processed by private lenders, often within days, and borrowers largely self-certified their eligibility, payroll and number of employees. That design got money out quickly, but it also made the program an easy target. In June 2023, the SBA’s Office of Inspector General estimated that more than $64 billion in PPP funds went to potentially fraudulent actors. The SBA disputed the size of that estimate, but even its own figures pointed to tens of billions of dollars needing investigation.\nWith hundreds of thousands of loans and limited investigators, the practical question is not “which loans are fraudulent?” but “which loans should be looked at first?”. A spreadsheet cannot prove fraud. What it can do is surface patterns that fraud tends to leave behind, known as red flags, so investigators spend their time on the most suspicious cases.\nThat is what this analysis does. I take the SBA’s public data on every PPP loan over $150,000, define a set of red flags grounded in the program’s rules, score each loan against them, and test whether flagged loans were more likely to end up charged off. The aim is triage, not accusation: a flag means a loan deserves a closer look, not that the borrower did anything wrong."
-  },
-  {
-    "objectID": "posts/ppp-fraud/ppp_fraud.html#background",
-    "href": "posts/ppp-fraud/ppp_fraud.html#background",
-    "title": "Screening PPP Loans for Fraud Red Flags",
-    "section": "",
-    "text": "In March 2020, as COVID-19 lockdowns shut businesses across the United States, Congress created the Paycheck Protection Program (PPP) under the CARES Act. The idea was simple: give small businesses low-interest loans to keep paying their staff, and forgive the loan entirely if the money went to payroll and other eligible costs. The program eventually grew to around $800 billion.\nSpeed was the priority. Loans were processed by private lenders, often within days, and borrowers largely self-certified their eligibility, payroll and number of employees. That design got money out quickly, but it also made the program an easy target. In June 2023, the SBA’s Office of Inspector General estimated that more than $64 billion in PPP funds went to potentially fraudulent actors. The SBA disputed the size of that estimate, but even its own figures pointed to tens of billions of dollars needing investigation.\nWith hundreds of thousands of loans and limited investigators, the practical question is not “which loans are fraudulent?” but “which loans should be looked at first?”. A spreadsheet cannot prove fraud. What it can do is surface patterns that fraud tends to leave behind, known as red flags, so investigators spend their time on the most suspicious cases.\nThat is what this analysis does. I take the SBA’s public data on every PPP loan over $150,000, define a set of red flags grounded in the program’s rules, score each loan against them, and test whether flagged loans were more likely to end up charged off. The aim is triage, not accusation: a flag means a loan deserves a closer look, not that the borrower did anything wrong."
-  },
-  {
-    "objectID": "posts/ppp-fraud/ppp_fraud.html#data",
-    "href": "posts/ppp-fraud/ppp_fraud.html#data",
-    "title": "Screening PPP Loans for Fraud Red Flags",
-    "section": "Data",
-    "text": "Data\nLoan-level data comes from the U.S. Small Business Administration’s PPP FOIA dataset (public domain). This analysis uses the file of loans of $150,000 and over (public_150k_plus_240930.csv).\nThe file contains 968,524 loans and 53 columns, approved between 03 April 2020 and 19 July 2021."
-  },
-  {
-    "objectID": "posts/ppp-fraud/ppp_fraud.html#exploratory-data-analysis",
-    "href": "posts/ppp-fraud/ppp_fraud.html#exploratory-data-analysis",
-    "title": "Screening PPP Loans for Fraud Red Flags",
-    "section": "Exploratory data analysis",
-    "text": "Exploratory data analysis\n\nData quality\nBefore defining any red flags, I checked the fields the flags will depend on: where the borrower is located and how many jobs they reported.\n\n\n\n\n\nCheck\nLoans\n\n\n\n\nBorrower state missing\n13\n\n\nProject state missing\n9\n\n\nBoth missing\n8\n\n\nJobs zero or missing\n5\n\n\n\n\n\nThe data is close to complete on these fields. Only a handful of loans are missing a state or a job count, out of almost a million, too few to affect the results, so I leave them as missing rather than trying to fill the gaps. One cleaning step mattered more: some missing values are stored as the text “N/A” rather than left blank. Left as-is, every loan with an “N/A” address would look like it shared one address, creating a fake cluster of borrowers.\n\n\nLoan outcomes\nThe data has no column that says “this loan was fraud”. The closest thing is the loan’s final status.\n\n\n\n\n\nLoan status\nLoans\nShare\n\n\n\n\nPaid in Full\n940,091\n97.1%\n\n\nCharged Off\n17,105\n1.8%\n\n\nExemption 4\n11,328\n1.2%\n\n\n\n\n\nAlmost all loans were paid in full, which for PPP mostly means forgiven: 99.2% of paid-in-full loans have a forgiveness amount recorded. A small share were charged off, meaning the lender gave up on recovering the money. A charge-off does not prove fraud, since a genuine business can fail, but fraudulent loans are far more likely to end this way because the borrower never intended to repay or apply for forgiveness. I use charge-offs as a stand-in outcome to test whether the red flags carry real signal.\nThe third status, “Exemption 4”, refers to the Freedom of Information Act exemption for confidential commercial or financial information. The SBA withheld these loans’ status under it, a decision upheld in court after lenders said they treat loan status as confidential. These loans are not known to be clean, just unknown, so I leave them out when comparing flagged and unflagged loans.\n\n\nBusiness age\nTo be eligible, a business had to be in operation on 15 February 2020. Borrowers described their business age on the application, so this field is a natural place to look for ineligible loans.\n\n\n\n\n\n\n\n\n\n\n\nBusiness age\nLoans\nCharged off\nCharge-off rate\n\n\n\n\nExisting or more than 2 years old\n852,600\n13,679\n1.6%\n\n\nNew Business or 2 years or less\n53,814\n1,963\n3.6%\n\n\nUnanswered\n50,075\n1,456\n2.9%\n\n\nChange of Ownership\n420\n2\n0.5%\n\n\nStartup, Loan Funds will Open Business\n286\n5\n1.7%\n\n\n\n\n\nNew businesses (two years old or less) were charged off at 3.6%, more than double the 1.6% rate for established businesses. That makes sense: a young business has less trading history for a lender to check. Still, more than 96% of new-business loans ended paid in full, so on its own this is a weak signal. It is more useful combined with other flags.\nBorrowers who left the question unanswered were also charged off more often than established businesses, at 2.9%.\nThe most striking category is “Startup, Loan Funds will Open Business”. Taken literally, a business that will open with the loan money was not operating on 15 February 2020 and should not have qualified. But only 286 loans fall in this group, and 5 of them were charged off, a rate close to established businesses. With so few loans the rate is unreliable, and the label may not mean what it says for every borrower. I treat it as a flag worth checking by hand rather than proof of ineligibility.\n\n\nJobs reported\nBorrowers reported how many jobs the loan would support. Most businesses in this file are small to mid-sized.\n\n\n\n\n\nPercentile\nJobs reported\n\n\n\n\n50%\n30\n\n\n90%\n110\n\n\n99%\n395\n\n\n\n\n\nBusinesses generally needed 500 or fewer employees to qualify, and no loan in the file reports more than 500 jobs. 4,352 loans report exactly 500, which could suggest borrowers rounding to the limit. The outcomes do not support that worry: loans at exactly 500 jobs were charged off at 1.7%, against 1.8% for everyone else. I do not use it as a red flag.\n\n\nLoan amount per job\nThe job count becomes far more useful when compared with the loan amount. A first-draw loan was capped at 2.5 times average monthly payroll, and pay above $100,000 per employee per year was excluded from payroll. That gives a benchmark of about $20,833 per job ($100,000 ÷ 12 × 2.5). Hotels and restaurants (industry codes starting with 72) could borrow 3.5 times payroll on second-draw loans, a benchmark of about $29,167.\nThe benchmark is not a hard ceiling. Health insurance, retirement contributions and state payroll taxes were added on top of capped pay, and some borrowers rolled an earlier disaster loan into their PPP loan. A loan slightly above the benchmark is unremarkable. A loan several times above it implies an average salary far beyond what the program allowed.\n\n\n\n\n\n\n\n\n\nThis is the clearest signal so far. The charge-off rate rises steadily as the amount per job moves further above the benchmark, and loans at more than double the benchmark were charged off at 13.4%, compared with 1.6% for loans at or below it. Overstating payroll or understating headcount are both ways to get more money than a business qualifies for, and this ratio catches either.\n\n\nBorrowers sharing an address\nIf one person applied under several business names, the loans would likely share an address, so many separate borrowers at one address is worth checking. Before counting, I standardised the addresses (upper case, no punctuation, single spaces, 5-digit ZIP), so that “123 Main St.” and “123 MAIN ST” count as the same place.\n\n\n\n\n\nBorrowers at the address\nLoans\nCharge-off rate\n\n\n\n\n1 (not shared)\n738,562\n1.9%\n\n\n2\n168,438\n1.2%\n\n\n3 to 4\n32,360\n1.9%\n\n\n5 to 9\n12,004\n1.5%\n\n\n10 or more\n5,815\n1.3%\n\n\n\n\n\n2,313 addresses are shared by five or more different borrowers, and the busiest has 48. But the outcomes cut against the obvious story: loans at shared addresses were charged off no more often than loans at addresses with a single borrower. Many shared addresses have innocent explanations, such as franchise groups, related companies under common ownership, and accountants’ or registered agents’ offices that many businesses list as their address.\nCharge-offs may also simply miss this kind of fraud. A borrower who used several fake businesses and then had every loan forgiven never shows up as charged off. So a shared address is not a useful flag on its own in this data. I use it only alongside other flags, and as a way to pick clusters worth checking by hand."
-  },
-  {
-    "objectID": "posts/ppp-fraud/ppp_fraud.html#red-flags",
-    "href": "posts/ppp-fraud/ppp_fraud.html#red-flags",
-    "title": "Screening PPP Loans for Fraud Red Flags",
-    "section": "Red flags",
-    "text": "Red flags\nThe exploratory analysis tested each candidate pattern against charge-offs. Only patterns with a clear rule behind them, and either a measurable link to charge-offs or a practical use in finding clusters, made it into the screen.\n\n\n\n\n\n\n\n\n\nFlag\nRule\nType\nWhy\n\n\n\n\nLoan amount per job\nMore than 2 times the per-job benchmark\nPrimary\nImplies pay far above what the program allowed; 13.4% of these loans were charged off against 1.6% at or below the benchmark\n\n\nNew business\nBusiness age “New Business or 2 years or less”\nSupporting\nLess trading history for a lender to check; charged off at more than double the rate of established businesses\n\n\nBusiness age unanswered\nBusiness age “Unanswered”\nSupporting\nCharged off more often than established businesses\n\n\nShared address\nFive or more different borrowers at the same standardised address\nSupporting\nNo higher charge-off rate on its own, but the most direct way to spot several businesses run from one place\n\n\n\nLoans are then sorted into tiers, so investigators know where to start:\n\nTier 1: the primary flag. These loans go to the top of the list, ordered by how many supporting flags they also carry.\nTier 2: no primary flag, but two supporting flags. Business age has only one answer per loan, so in practice this means a shared address combined with either a new business or an unanswered business age.\nNot flagged: everything else.\n\nThree other patterns were checked and left out:\n\nExactly 500 jobs (the eligibility limit): charged off at about the same rate as other loans.\nSeveral loans under the same borrower name: names with three or more loans were charged off less often (1.0%) than names with one (2.3%). Common names such as churches and dioceses also make name matching unreliable.\n“Startup, Loan Funds will Open Business”: suspicious on paper, but only 286 loans with 5 charge-offs, too few to score reliably."
-  },
-  {
-    "objectID": "posts/ppp-fraud/ppp_fraud.html#scoring-the-loans",
-    "href": "posts/ppp-fraud/ppp_fraud.html#scoring-the-loans",
-    "title": "Screening PPP Loans for Fraud Red Flags",
-    "section": "Scoring the loans",
-    "text": "Scoring the loans\n\n\n\n\n\n\n\n\n\n\n\nTier\nAll loans\nLoans with known outcome\nCharge-off rate\n\n\n\n\nTier 1\n6,228\n5,552\n13.4%\n\n\nTier 2\n1,934\n1,890\n2.6%\n\n\nNot flagged\n960,362\n949,754\n1.7%\n\n\n\n\n\nTier 1 holds 0.6% of all loans, and those with a known outcome were charged off at 13.4%, roughly eight times the rate for unflagged loans. Tier 2 sits only slightly above unflagged loans, at 2.6% against 1.7%, which fits what the exploratory analysis found: the supporting flags are weak signals, even in combination.\nThe screen is narrow by design. Tier 1 contains only 4.4% of all charge-offs, because charge-offs have many causes besides fraud, including genuine businesses that failed, and no red flag should catch those. The aim is a short list where investigators’ time is well spent, not a net that catches every bad loan. 676 Tier 1 loans have a withheld status (Exemption 4). Their outcome is unknown, but the screen still flags them for review."
-  },
-  {
-    "objectID": "posts/ppp-fraud/ppp_fraud.html#case-study-the-lenders-behind-tier-1",
-    "href": "posts/ppp-fraud/ppp_fraud.html#case-study-the-lenders-behind-tier-1",
-    "title": "Screening PPP Loans for Fraud Red Flags",
-    "section": "Case study: the lenders behind Tier 1",
-    "text": "Case study: the lenders behind Tier 1\n\n\n\n\n\n\n\n\n\n\n\nLender\nTier 1 loans\nCharge-off rate, Tier 1\nCharge-off rate, other loans\n\n\n\n\nKabbage\n136\n83.0%\n36.3%\n\n\nCeltic Bank Corporation\n129\n64.2%\n23.5%\n\n\nCross River Bank\n202\n61.5%\n18.0%\n\n\nWells Fargo Bank\n170\n31.0%\n3.7%\n\n\nBank of America\n509\n23.9%\n2.5%\n\n\nPNC Bank\n101\n18.9%\n0.8%\n\n\nCitibank\n109\n15.9%\n2.1%\n\n\nJPMorgan Chase Bank\n348\n14.3%\n3.3%\n\n\nTD Bank\n274\n12.2%\n3.6%\n\n\nTruist Bank\n106\n5.3%\n1.1%\n\n\nCity National Bank\n109\n5.1%\n0.9%\n\n\nThe Huntington National Bank\n109\n3.9%\n1.3%\n\n\n\n\n\nTier 1 loans came from 901 lenders. The table covers the 12 that made at least 100 of them and compares each lender’s Tier 1 loans with the rest of its book. Charge-off rates use loans with a known outcome.\nAt every one of these lenders, Tier 1 loans were charged off more often than the lender’s other loans, so the per-job flag holds up inside a single lender’s portfolio as well as across the whole dataset. At Bank of America, for example, Tier 1 loans were charged off at 23.9% and its other loans at 2.5%.\nKabbage, Celtic Bank and Cross River Bank sit far above everyone else, and their other loans did badly too: 36.3%, 23.5% and 18.0% charged off, against 1.8% across all loans. The lender predicts charge-offs on its own, and the per-job flag adds to that. Cross River’s Tier 1 loans produced 96 charge-offs, more than Bank of America’s 91, though Bank of America made more than twice as many Tier 1 loans.\nAll three have been looked at before. Kabbage was an online lender, and in December 2022 the House Select Subcommittee on the Coronavirus Crisis published a staff report on online lenders and PPP fraud that drew on documents from Kabbage, Celtic and Cross River among others. It found that Kabbage cut its risk and account review teams by about half in mid-2020, while PPP loans were still going out. Its findings on Celtic were mixed: the bank pushed its online-lending partner Bluevine to tighten fraud controls, but filed suspicious activity reports late. In May 2024, Kabbage’s successor company settled two False Claims Act cases for up to $120 million and admitted that Kabbage had double-counted state and local taxes when working out borrowers’ payroll. Inflated payroll gives a loan that is too large for the jobs reported, which is what the primary flag looks for.\nNone of this shows that any particular borrower committed fraud. Kabbage’s figure is also the least certain in the table: 460 of its 1,764 loans in this file have a withheld status, so its Tier 1 rate rests on 47 loans with a known outcome. For an investigator working through Tier 1, the practical rule is to start with loans from lenders whose whole portfolio performed badly."
-  },
-  {
-    "objectID": "posts/ppp-fraud/ppp_fraud.html#conclusion",
-    "href": "posts/ppp-fraud/ppp_fraud.html#conclusion",
-    "title": "Screening PPP Loans for Fraud Red Flags",
-    "section": "Conclusion",
-    "text": "Conclusion\nOut of 968,524 loans, the screen puts 6,228 at the top of the list. Those loans were charged off at 13.4%, against 1.7% for unflagged loans. Tier 1 rests on a single rule: a loan too large for the number of jobs reported. Business age added a little. Shared addresses, repeated borrower names and the 500-job limit, which all look suspicious on paper, did not predict charge-offs in this data. The lender also matters. Tier 1 loans from Kabbage, Celtic Bank and Cross River Bank were charged off far more often than Tier 1 loans from the largest banks, and Kabbage’s successor has since admitted, in a federal settlement, to payroll errors that inflated loans.\n\nLimitations\n\nCharge-offs stand in for fraud. A fraudulent loan that was forgiven never shows up as charged off, and an honest business that failed does. The test can only show that flagged loans went bad more often, not that they were fraudulent.\nThe rules were tuned on the same data they were tested on. I picked the 2× threshold and the supporting flags after looking at charge-off rates in this file, so the Tier 1 rate is probably a little flattering.\nThe inputs are self-reported. Job counts and business age come from the application, so a typing error can look the same as a lie.\nAddress matching is basic. It removes punctuation and spacing but does not standardise abbreviations, so “Suite 100” and “Ste 100” count as different addresses.\nOnly large loans are covered. The file holds loans of $150,000 and over. The flags may behave differently for smaller loans.\n\n\n\nWhat I’d do next\nThe SBA publishes loans under $150,000 in twelve separate files. None of the rules here were built on them, which makes them a fair test: if Tier 1 loans in those files are also charged off at several times the normal rate, the screen holds up on data it hasn’t seen."
+    "text": "data analyst · Melbourne\n\n\nCausal inference, fraud screening and dashboards in R and Python, written up plainly: what the data shows, and what it doesn’t.\nRead the latest analysis About me"
   },
   {
     "objectID": "posts/police_closure/police_station_closure.html",
@@ -315,10 +77,290 @@
     "text": "References\nData\n\nCrime Statistics Agency Victoria (2026). Recorded criminal incidents and recorded offences by local government area, year ending March 2026 [Data tables]. https://www.crimestatistics.vic.gov.au/crime-statistics/latest-victorian-crime-data/download-data\nVictoria Police (2023). Announcement of reduced reception counter hours at 43 police stations, 3 November 2023, as reported in local media, e.g. Hodson, G. (2023, 9 November). Reduced counter hours coming to local police stations. West Vic News.\n\nNews coverage\n\nMount Evelyn Mail (2026, 12 June). Police reject crime, counter hour correlation.\nABC News (2026, 27 May). Reception hours slashed at police stations in Melbourne’s outer-north.\n\nMethods\n\nAngrist, J. D., & Pischke, J.-S. (2009). Mostly Harmless Econometrics: An Empiricist’s Companion. Princeton University Press. https://doi.org/10.1515/9781400829828\nRoth, J. (2022). Pretest with caution: Event-study estimates after testing for parallel trends. American Economic Review: Insights, 4(3), 305–322. https://doi.org/10.1257/aeri.20210236\n\nSoftware\n\nR Core Team (2025). R: A language and environment for statistical computing. R Foundation for Statistical Computing.\nBergé, L. (2018). Efficient estimation of maximum likelihood models with multiple fixed-effects: the R package FENmlm. CREA Discussion Papers, 13. (fixest 0.14.2)\nWickham, H. et al. (2019). Welcome to the tidyverse. Journal of Open Source Software, 4(43), 1686. https://doi.org/10.21105/joss.01686\nreadxl, broom, knitr and kableExtra were used for data import and tables."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Blogs",
+    "objectID": "posts/ppp-fraud/ppp_fraud.html",
+    "href": "posts/ppp-fraud/ppp_fraud.html",
+    "title": "Screening PPP Loans for Fraud Red Flags",
     "section": "",
-    "text": "Screening PPP Loans for Fraud Red Flags\n\n\n\nPython\n\nfraud analytics\n\nfinancial crime\n\nEDA\n\n\n\nA triage analysis of 968,524 US Paycheck Protection Program loans over $150k\n\n\n\n\n\nDec 7, 2026\n\n\nJyovika Aswale\n\n\n\n\n\n\n\n\n\n\n\n\nWho Actually Turns Up? Measuring Member Engagement from Event Registrations\n\n\n\nR\n\nShiny\n\ndata cleaning\n\ndashboard\n\ncase study\n\n\n\nAn industry placement case study: turning five years of ticketing exports into a person-level engagement model and an interactive dashboard\n\n\n\n\n\nNov 20, 2026\n\n\nJyovika Aswale\n\n\n\n\n\n\n\n\n\n\n\n\nDid Closing Police Station Counters Increase Crime in Victoria?\n\n\n\nR\n\ncausal inference\n\npublic policy\n\nVictoria\n\n\n\nA difference-in-differences analysis of Victoria Police’s 2023-24 reception hour reductions across 34 LGAs\n\n\n\n\n\nNov 16, 2026\n\n\nJyovika Aswale\n\n\n\n\n\n\n\n\n\n\n\n\nHow Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive\n\n\n\nR\n\nStatistics\n\nPedestrian counts\n\nMelbourne\n\n\n\nModelling pedestrian flows at Southern Cross, Flinders Street, and QV Melbourne using probability models, bootstrapping, and confidence intervals.\n\n\n\n\n\nDec 2, 2025\n\n\nJyovika Aswale\n\n\n\n\n\n\n\n\n\n\n\n\nDo Fast Pit Stops Win F1 Races - or Is It Just Hype?\n\n\n\nR\n\nData Analysis\n\nVisualisation\n\nFormula1\n\n\n\nAn R-powered exploration of Formula 1 performance, lap times, and insights.\n\n\n\n\n\nNov 30, 2025\n\n\n\n\n\nNo matching items"
+    "text": "In March 2020, as COVID-19 lockdowns shut businesses across the United States, Congress created the Paycheck Protection Program (PPP) under the CARES Act. The idea was simple: give small businesses low-interest loans to keep paying their staff, and forgive the loan entirely if the money went to payroll and other eligible costs. The program eventually grew to around $800 billion.\nSpeed was the priority. Loans were processed by private lenders, often within days, and borrowers largely self-certified their eligibility, payroll and number of employees. That design got money out quickly, but it also made the program an easy target. In June 2023, the SBA’s Office of Inspector General estimated that more than $64 billion in PPP funds went to potentially fraudulent actors. The SBA disputed the size of that estimate, but even its own figures pointed to tens of billions of dollars needing investigation.\nWith hundreds of thousands of loans and limited investigators, the practical question is not “which loans are fraudulent?” but “which loans should be looked at first?”. A spreadsheet cannot prove fraud. What it can do is surface patterns that fraud tends to leave behind, known as red flags, so investigators spend their time on the most suspicious cases.\nThat is what this analysis does. I take the SBA’s public data on every PPP loan over $150,000, define a set of red flags grounded in the program’s rules, score each loan against them, and test whether flagged loans were more likely to end up charged off. The aim is triage, not accusation: a flag means a loan deserves a closer look, not that the borrower did anything wrong."
+  },
+  {
+    "objectID": "posts/ppp-fraud/ppp_fraud.html#background",
+    "href": "posts/ppp-fraud/ppp_fraud.html#background",
+    "title": "Screening PPP Loans for Fraud Red Flags",
+    "section": "",
+    "text": "In March 2020, as COVID-19 lockdowns shut businesses across the United States, Congress created the Paycheck Protection Program (PPP) under the CARES Act. The idea was simple: give small businesses low-interest loans to keep paying their staff, and forgive the loan entirely if the money went to payroll and other eligible costs. The program eventually grew to around $800 billion.\nSpeed was the priority. Loans were processed by private lenders, often within days, and borrowers largely self-certified their eligibility, payroll and number of employees. That design got money out quickly, but it also made the program an easy target. In June 2023, the SBA’s Office of Inspector General estimated that more than $64 billion in PPP funds went to potentially fraudulent actors. The SBA disputed the size of that estimate, but even its own figures pointed to tens of billions of dollars needing investigation.\nWith hundreds of thousands of loans and limited investigators, the practical question is not “which loans are fraudulent?” but “which loans should be looked at first?”. A spreadsheet cannot prove fraud. What it can do is surface patterns that fraud tends to leave behind, known as red flags, so investigators spend their time on the most suspicious cases.\nThat is what this analysis does. I take the SBA’s public data on every PPP loan over $150,000, define a set of red flags grounded in the program’s rules, score each loan against them, and test whether flagged loans were more likely to end up charged off. The aim is triage, not accusation: a flag means a loan deserves a closer look, not that the borrower did anything wrong."
+  },
+  {
+    "objectID": "posts/ppp-fraud/ppp_fraud.html#data",
+    "href": "posts/ppp-fraud/ppp_fraud.html#data",
+    "title": "Screening PPP Loans for Fraud Red Flags",
+    "section": "Data",
+    "text": "Data\nLoan-level data comes from the U.S. Small Business Administration’s PPP FOIA dataset (public domain). This analysis uses the file of loans of $150,000 and over (public_150k_plus_240930.csv).\nThe file contains 968,524 loans and 53 columns, approved between 03 April 2020 and 19 July 2021."
+  },
+  {
+    "objectID": "posts/ppp-fraud/ppp_fraud.html#exploratory-data-analysis",
+    "href": "posts/ppp-fraud/ppp_fraud.html#exploratory-data-analysis",
+    "title": "Screening PPP Loans for Fraud Red Flags",
+    "section": "Exploratory data analysis",
+    "text": "Exploratory data analysis\n\nData quality\nBefore defining any red flags, I checked the fields the flags will depend on: where the borrower is located and how many jobs they reported.\n\n\n\n\n\nCheck\nLoans\n\n\n\n\nBorrower state missing\n13\n\n\nProject state missing\n9\n\n\nBoth missing\n8\n\n\nJobs zero or missing\n5\n\n\n\n\n\nThe data is close to complete on these fields. Only a handful of loans are missing a state or a job count, out of almost a million, too few to affect the results, so I leave them as missing rather than trying to fill the gaps. One cleaning step mattered more: some missing values are stored as the text “N/A” rather than left blank. Left as-is, every loan with an “N/A” address would look like it shared one address, creating a fake cluster of borrowers.\n\n\nLoan outcomes\nThe data has no column that says “this loan was fraud”. The closest thing is the loan’s final status.\n\n\n\n\n\nLoan status\nLoans\nShare\n\n\n\n\nPaid in Full\n940,091\n97.1%\n\n\nCharged Off\n17,105\n1.8%\n\n\nExemption 4\n11,328\n1.2%\n\n\n\n\n\nAlmost all loans were paid in full, which for PPP mostly means forgiven: 99.2% of paid-in-full loans have a forgiveness amount recorded. A small share were charged off, meaning the lender gave up on recovering the money. A charge-off does not prove fraud, since a genuine business can fail, but fraudulent loans are far more likely to end this way because the borrower never intended to repay or apply for forgiveness. I use charge-offs as a stand-in outcome to test whether the red flags carry real signal.\nThe third status, “Exemption 4”, refers to the Freedom of Information Act exemption for confidential commercial or financial information. The SBA withheld these loans’ status under it, a decision upheld in court after lenders said they treat loan status as confidential. These loans are not known to be clean, just unknown, so I leave them out when comparing flagged and unflagged loans.\n\n\nBusiness age\nTo be eligible, a business had to be in operation on 15 February 2020. Borrowers described their business age on the application, so this field is a natural place to look for ineligible loans.\n\n\n\n\n\n\n\n\n\n\n\nBusiness age\nLoans\nCharged off\nCharge-off rate\n\n\n\n\nExisting or more than 2 years old\n852,600\n13,679\n1.6%\n\n\nNew Business or 2 years or less\n53,814\n1,963\n3.6%\n\n\nUnanswered\n50,075\n1,456\n2.9%\n\n\nChange of Ownership\n420\n2\n0.5%\n\n\nStartup, Loan Funds will Open Business\n286\n5\n1.7%\n\n\n\n\n\nNew businesses (two years old or less) were charged off at 3.6%, more than double the 1.6% rate for established businesses. That makes sense: a young business has less trading history for a lender to check. Still, more than 96% of new-business loans ended paid in full, so on its own this is a weak signal. It is more useful combined with other flags.\nBorrowers who left the question unanswered were also charged off more often than established businesses, at 2.9%.\nThe most striking category is “Startup, Loan Funds will Open Business”. Taken literally, a business that will open with the loan money was not operating on 15 February 2020 and should not have qualified. But only 286 loans fall in this group, and 5 of them were charged off, a rate close to established businesses. With so few loans the rate is unreliable, and the label may not mean what it says for every borrower. I treat it as a flag worth checking by hand rather than proof of ineligibility.\n\n\nJobs reported\nBorrowers reported how many jobs the loan would support. Most businesses in this file are small to mid-sized.\n\n\n\n\n\nPercentile\nJobs reported\n\n\n\n\n50%\n30\n\n\n90%\n110\n\n\n99%\n395\n\n\n\n\n\nBusinesses generally needed 500 or fewer employees to qualify, and no loan in the file reports more than 500 jobs. 4,352 loans report exactly 500, which could suggest borrowers rounding to the limit. The outcomes do not support that worry: loans at exactly 500 jobs were charged off at 1.7%, against 1.8% for everyone else. I do not use it as a red flag.\n\n\nLoan amount per job\nThe job count becomes far more useful when compared with the loan amount. A first-draw loan was capped at 2.5 times average monthly payroll, and pay above $100,000 per employee per year was excluded from payroll. That gives a benchmark of about $20,833 per job ($100,000 ÷ 12 × 2.5). Hotels and restaurants (industry codes starting with 72) could borrow 3.5 times payroll on second-draw loans, a benchmark of about $29,167.\nThe benchmark is not a hard ceiling. Health insurance, retirement contributions and state payroll taxes were added on top of capped pay, and some borrowers rolled an earlier disaster loan into their PPP loan. A loan slightly above the benchmark is unremarkable. A loan several times above it implies an average salary far beyond what the program allowed.\n\n\n\n\n\n\n\n\n\nThis is the clearest signal so far. The charge-off rate rises steadily as the amount per job moves further above the benchmark, and loans at more than double the benchmark were charged off at 13.4%, compared with 1.6% for loans at or below it. Overstating payroll or understating headcount are both ways to get more money than a business qualifies for, and this ratio catches either.\n\n\nBorrowers sharing an address\nIf one person applied under several business names, the loans would likely share an address, so many separate borrowers at one address is worth checking. Before counting, I standardised the addresses (upper case, no punctuation, single spaces, 5-digit ZIP), so that “123 Main St.” and “123 MAIN ST” count as the same place.\n\n\n\n\n\nBorrowers at the address\nLoans\nCharge-off rate\n\n\n\n\n1 (not shared)\n738,562\n1.9%\n\n\n2\n168,438\n1.2%\n\n\n3 to 4\n32,360\n1.9%\n\n\n5 to 9\n12,004\n1.5%\n\n\n10 or more\n5,815\n1.3%\n\n\n\n\n\n2,313 addresses are shared by five or more different borrowers, and the busiest has 48. But the outcomes cut against the obvious story: loans at shared addresses were charged off no more often than loans at addresses with a single borrower. Many shared addresses have innocent explanations, such as franchise groups, related companies under common ownership, and accountants’ or registered agents’ offices that many businesses list as their address.\nCharge-offs may also simply miss this kind of fraud. A borrower who used several fake businesses and then had every loan forgiven never shows up as charged off. So a shared address is not a useful flag on its own in this data. I use it only alongside other flags, and as a way to pick clusters worth checking by hand."
+  },
+  {
+    "objectID": "posts/ppp-fraud/ppp_fraud.html#red-flags",
+    "href": "posts/ppp-fraud/ppp_fraud.html#red-flags",
+    "title": "Screening PPP Loans for Fraud Red Flags",
+    "section": "Red flags",
+    "text": "Red flags\nThe exploratory analysis tested each candidate pattern against charge-offs. Only patterns with a clear rule behind them, and either a measurable link to charge-offs or a practical use in finding clusters, made it into the screen.\n\n\n\n\n\n\n\n\n\nFlag\nRule\nType\nWhy\n\n\n\n\nLoan amount per job\nMore than 2 times the per-job benchmark\nPrimary\nImplies pay far above what the program allowed; 13.4% of these loans were charged off against 1.6% at or below the benchmark\n\n\nNew business\nBusiness age “New Business or 2 years or less”\nSupporting\nLess trading history for a lender to check; charged off at more than double the rate of established businesses\n\n\nBusiness age unanswered\nBusiness age “Unanswered”\nSupporting\nCharged off more often than established businesses\n\n\nShared address\nFive or more different borrowers at the same standardised address\nSupporting\nNo higher charge-off rate on its own, but the most direct way to spot several businesses run from one place\n\n\n\nLoans are then sorted into tiers, so investigators know where to start:\n\nTier 1: the primary flag. These loans go to the top of the list, ordered by how many supporting flags they also carry.\nTier 2: no primary flag, but two supporting flags. Business age has only one answer per loan, so in practice this means a shared address combined with either a new business or an unanswered business age.\nNot flagged: everything else.\n\nThree other patterns were checked and left out:\n\nExactly 500 jobs (the eligibility limit): charged off at about the same rate as other loans.\nSeveral loans under the same borrower name: names with three or more loans were charged off less often (1.0%) than names with one (2.3%). Common names such as churches and dioceses also make name matching unreliable.\n“Startup, Loan Funds will Open Business”: suspicious on paper, but only 286 loans with 5 charge-offs, too few to score reliably."
+  },
+  {
+    "objectID": "posts/ppp-fraud/ppp_fraud.html#scoring-the-loans",
+    "href": "posts/ppp-fraud/ppp_fraud.html#scoring-the-loans",
+    "title": "Screening PPP Loans for Fraud Red Flags",
+    "section": "Scoring the loans",
+    "text": "Scoring the loans\n\n\n\n\n\n\n\n\n\n\n\nTier\nAll loans\nLoans with known outcome\nCharge-off rate\n\n\n\n\nTier 1\n6,228\n5,552\n13.4%\n\n\nTier 2\n1,934\n1,890\n2.6%\n\n\nNot flagged\n960,362\n949,754\n1.7%\n\n\n\n\n\nTier 1 holds 0.6% of all loans, and those with a known outcome were charged off at 13.4%, roughly eight times the rate for unflagged loans. Tier 2 sits only slightly above unflagged loans, at 2.6% against 1.7%, which fits what the exploratory analysis found: the supporting flags are weak signals, even in combination.\nThe screen is narrow by design. Tier 1 contains only 4.4% of all charge-offs, because charge-offs have many causes besides fraud, including genuine businesses that failed, and no red flag should catch those. The aim is a short list where investigators’ time is well spent, not a net that catches every bad loan. 676 Tier 1 loans have a withheld status (Exemption 4). Their outcome is unknown, but the screen still flags them for review."
+  },
+  {
+    "objectID": "posts/ppp-fraud/ppp_fraud.html#case-study-the-lenders-behind-tier-1",
+    "href": "posts/ppp-fraud/ppp_fraud.html#case-study-the-lenders-behind-tier-1",
+    "title": "Screening PPP Loans for Fraud Red Flags",
+    "section": "Case study: the lenders behind Tier 1",
+    "text": "Case study: the lenders behind Tier 1\n\n\n\n\n\n\n\n\n\n\n\nLender\nTier 1 loans\nCharge-off rate, Tier 1\nCharge-off rate, other loans\n\n\n\n\nKabbage\n136\n83.0%\n36.3%\n\n\nCeltic Bank Corporation\n129\n64.2%\n23.5%\n\n\nCross River Bank\n202\n61.5%\n18.0%\n\n\nWells Fargo Bank\n170\n31.0%\n3.7%\n\n\nBank of America\n509\n23.9%\n2.5%\n\n\nPNC Bank\n101\n18.9%\n0.8%\n\n\nCitibank\n109\n15.9%\n2.1%\n\n\nJPMorgan Chase Bank\n348\n14.3%\n3.3%\n\n\nTD Bank\n274\n12.2%\n3.6%\n\n\nTruist Bank\n106\n5.3%\n1.1%\n\n\nCity National Bank\n109\n5.1%\n0.9%\n\n\nThe Huntington National Bank\n109\n3.9%\n1.3%\n\n\n\n\n\nTier 1 loans came from 901 lenders. The table covers the 12 that made at least 100 of them and compares each lender’s Tier 1 loans with the rest of its book. Charge-off rates use loans with a known outcome.\nAt every one of these lenders, Tier 1 loans were charged off more often than the lender’s other loans, so the per-job flag holds up inside a single lender’s portfolio as well as across the whole dataset. At Bank of America, for example, Tier 1 loans were charged off at 23.9% and its other loans at 2.5%.\nKabbage, Celtic Bank and Cross River Bank sit far above everyone else, and their other loans did badly too: 36.3%, 23.5% and 18.0% charged off, against 1.8% across all loans. The lender predicts charge-offs on its own, and the per-job flag adds to that. Cross River’s Tier 1 loans produced 96 charge-offs, more than Bank of America’s 91, though Bank of America made more than twice as many Tier 1 loans.\nAll three have been looked at before. Kabbage was an online lender, and in December 2022 the House Select Subcommittee on the Coronavirus Crisis published a staff report on online lenders and PPP fraud that drew on documents from Kabbage, Celtic and Cross River among others. It found that Kabbage cut its risk and account review teams by about half in mid-2020, while PPP loans were still going out. Its findings on Celtic were mixed: the bank pushed its online-lending partner Bluevine to tighten fraud controls, but filed suspicious activity reports late. In May 2024, Kabbage’s successor company settled two False Claims Act cases for up to $120 million and admitted that Kabbage had double-counted state and local taxes when working out borrowers’ payroll. Inflated payroll gives a loan that is too large for the jobs reported, which is what the primary flag looks for.\nNone of this shows that any particular borrower committed fraud. Kabbage’s figure is also the least certain in the table: 460 of its 1,764 loans in this file have a withheld status, so its Tier 1 rate rests on 47 loans with a known outcome. For an investigator working through Tier 1, the practical rule is to start with loans from lenders whose whole portfolio performed badly."
+  },
+  {
+    "objectID": "posts/ppp-fraud/ppp_fraud.html#conclusion",
+    "href": "posts/ppp-fraud/ppp_fraud.html#conclusion",
+    "title": "Screening PPP Loans for Fraud Red Flags",
+    "section": "Conclusion",
+    "text": "Conclusion\nOut of 968,524 loans, the screen puts 6,228 at the top of the list. Those loans were charged off at 13.4%, against 1.7% for unflagged loans. Tier 1 rests on a single rule: a loan too large for the number of jobs reported. Business age added a little. Shared addresses, repeated borrower names and the 500-job limit, which all look suspicious on paper, did not predict charge-offs in this data. The lender also matters. Tier 1 loans from Kabbage, Celtic Bank and Cross River Bank were charged off far more often than Tier 1 loans from the largest banks, and Kabbage’s successor has since admitted, in a federal settlement, to payroll errors that inflated loans.\n\nLimitations\n\nCharge-offs stand in for fraud. A fraudulent loan that was forgiven never shows up as charged off, and an honest business that failed does. The test can only show that flagged loans went bad more often, not that they were fraudulent.\nThe rules were tuned on the same data they were tested on. I picked the 2× threshold and the supporting flags after looking at charge-off rates in this file, so the Tier 1 rate is probably a little flattering.\nThe inputs are self-reported. Job counts and business age come from the application, so a typing error can look the same as a lie.\nAddress matching is basic. It removes punctuation and spacing but does not standardise abbreviations, so “Suite 100” and “Ste 100” count as different addresses.\nOnly large loans are covered. The file holds loans of $150,000 and over. The flags may behave differently for smaller loans.\n\n\n\nWhat I’d do next\nThe SBA publishes loans under $150,000 in twelve separate files. None of the rules here were built on them, which makes them a fair test: if Tier 1 loans in those files are also charged off at several times the normal rate, the screen holds up on data it hasn’t seen."
+  },
+  {
+    "objectID": "posts/member-engagement/member_engagement.html",
+    "href": "posts/member-engagement/member_engagement.html",
+    "title": "Who Actually Turns Up? Measuring Member Engagement from Event Registrations",
+    "section": "",
+    "text": "For my industry placement in the Monash University Master of Business Analytics, I worked with a South Australian peak body for professional educator associations. The organisation could already say which member associations took part in its events. It could not say who attended, how often, or how that compared with last year.\nI built a person-level engagement model and an interactive dashboard from the organisation’s event registration records. Staff can now pick any year and see engagement for individuals, associations and sector cohorts, and the association results agree closely with the records they had been keeping by hand."
+  },
+  {
+    "objectID": "posts/member-engagement/member_engagement.html#in-short",
+    "href": "posts/member-engagement/member_engagement.html#in-short",
+    "title": "Who Actually Turns Up? Measuring Member Engagement from Event Registrations",
+    "section": "",
+    "text": "For my industry placement in the Monash University Master of Business Analytics, I worked with a South Australian peak body for professional educator associations. The organisation could already say which member associations took part in its events. It could not say who attended, how often, or how that compared with last year.\nI built a person-level engagement model and an interactive dashboard from the organisation’s event registration records. Staff can now pick any year and see engagement for individuals, associations and sector cohorts, and the association results agree closely with the records they had been keeping by hand."
+  },
+  {
+    "objectID": "posts/member-engagement/member_engagement.html#the-problem",
+    "href": "posts/member-engagement/member_engagement.html#the-problem",
+    "title": "Who Actually Turns Up? Measuring Member Engagement from Event Registrations",
+    "section": "The problem",
+    "text": "The problem\nEngagement was tracked by hand in a yearly spreadsheet: one tick per association per event. A tick showed that an association took part. It did not show who came or how many times, and one year’s sheet could not be compared with another’s."
+  },
+  {
+    "objectID": "posts/member-engagement/member_engagement.html#my-approach",
+    "href": "posts/member-engagement/member_engagement.html#my-approach",
+    "title": "Who Actually Turns Up? Measuring Member Engagement from Event Registrations",
+    "section": "My approach",
+    "text": "My approach\n\n\n  \n    1 · Raw exports\n    34,037\n    rows in 8 files\n  \n  \n    2 · Clean\n    11,890\n    registrations, 184 events\n  \n  \n    3 · Match people\n    4,249\n    identities, down from 6,282\n  \n  \n    4 · Score + dashboard\n    4 tiers\n    5-tab Shiny app\n  \n\nFrom raw ticketing exports to a dashboard staff can use.\n\nGetting to one clean dataset. The raw material was eight overlapping exports from the Humanitix ticketing platform (34,037 rows and 504 columns), plus a membership register and staff review spreadsheets. I deduplicated the exports to 25,217 tickets, kept only member-engagement events, and coalesced about 95 inconsistently named registration-form columns into five clean fields. The final dataset holds 11,890 registrations by 4,211 people across 184 events, from March 2021 to August 2026.\nWorking out who is who. This was the hardest part. There was no reliable unique ID, and email addresses were often shared office accounts. I built a person key from standardised names plus organisation. To merge spelling variants of the same organisation I used Jaro-Winkler fuzzy matching with hierarchical clustering, then added a step that assigns each person their best known organisation. That step alone cut the identity count from 6,282 to 4,249. Staff then reviewed the edge cases.\nKeeping the model simple. My first version was a weighted score combining recency, frequency and tenure. After discussing it with the client, I replaced it with something anyone can explain: the number of events a person attended, in four tiers.\n\n\n\nEvents attended\nTier\nWhat it means\n\n\n\n\n1\nDormant\nCame once\n\n\n2\nAt risk\nCame back, but not often\n\n\n3 to 5\nEngaged\nA regular\n\n\n6 or more\nHighly engaged\nCore of the community\n\n\n\nI extended the same idea to associations, using a coverage rate (the share of events with at least one attendee from that association), and to 12 sector cohorts."
+  },
+  {
+    "objectID": "posts/member-engagement/member_engagement.html#the-result",
+    "href": "posts/member-engagement/member_engagement.html#the-result",
+    "title": "Who Actually Turns Up? Measuring Member Engagement from Event Registrations",
+    "section": "The result",
+    "text": "The result\nA model the organisation can trust. Association coverage from my model agreed with the organisation’s own hand-kept records, with rank correlations of 0.91 to 0.92 in each full year.\nA dashboard staff can use. The five-tab R Shiny app recalculates every measure for any year: an overview, association engagement, cohorts, an individual explorer, and a list of committee members who have never attended an event.\nA pipeline that can be rerun. The whole pipeline is written in Quarto. The report renders from small aggregate tables, so it needs no personal data. Along the way I found and fixed a locale-dependent bug that changed row counts between runs."
+  },
+  {
+    "objectID": "posts/member-engagement/member_engagement.html#what-i-learned",
+    "href": "posts/member-engagement/member_engagement.html#what-i-learned",
+    "title": "Who Actually Turns Up? Measuring Member Engagement from Event Registrations",
+    "section": "What I learned",
+    "text": "What I learned\n\nIdentity comes before analysis. Every number downstream depended on deciding who counted as one person, so that is where most of the careful work went.\nThe simpler model was the better one. The weighted score was harder to explain than a count of events, and the client chose the one they could explain.\nCheck against what people already know. Agreement with the hand-kept records is what made the new numbers credible.\nReproducible means the same answer every time. A row count that shifted between runs was a bug worth chasing down.\n\nTools: R, tidyverse, stringdist, Shiny, bslib, plotly, DT, Quarto, Git."
+  },
+  {
+    "objectID": "posts/pedestrian/pedestrian.html",
+    "href": "posts/pedestrian/pedestrian.html",
+    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
+    "section": "",
+    "text": "NoteCollaboration & Original Assignment\n\n\n\n\n\nThis analysis began as a group assignment for our Statistical Thinking unit, completed together with Sia Chawla and Siddhi Jadhav.\nThe core data wrangling, modelling, and statistical code were developed collaboratively.\nThis blog post is my own adapted version for my analytics portfolio, I’ve rewritten the narrative, added explanations, and restructured the presentation for a broader readership, but the underlying work is not solely my own.\nYou can find the original group repository here:\n👉 Original Assignment GitHub Repo: https://github.com/jyovika/Pedestrian_Crossings_Data_Analysis"
+  },
+  {
+    "objectID": "posts/pedestrian/pedestrian.html#introduction",
+    "href": "posts/pedestrian/pedestrian.html#introduction",
+    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
+    "section": "Introduction",
+    "text": "Introduction\nThe centre of Melbourne is full of movement and energy. Every day thousands of people pass through places like Southern Cross, Flinders Street, and QV Melbourne. At first glance it feels chaotic. Underneath that movement however is a pattern. I wanted to understand those patterns and tell a story about how these three locations behave.\nI approached this like a real analytics problem. Start with descriptive exploration. Fit distributions that reflect the character of each location. Estimate meaningful quantities for planning and design. Compare sites in a way that answers the practical questions that planners and marketers actually care about. By the end of the analysis, these three crossings no longer felt like random busy spots on a map. They felt like distinct personalities with their own rhythms and their own commercial and operational implications."
+  },
+  {
+    "objectID": "posts/pedestrian/pedestrian.html#first-impressions-through-visuals",
+    "href": "posts/pedestrian/pedestrian.html#first-impressions-through-visuals",
+    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
+    "section": "First Impressions Through Visuals",
+    "text": "First Impressions Through Visuals\nTo get a feel for how each location behaves, I plotted boxplots and density curves. These gave a surprisingly clear first impression.\n\n\n\n\n\n\n\n\n\n\nFigure 1: Pedestrian counts by crossing.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 2: Distribution of pedestrian counts by crossing.\n\n\n\n\n\n\n\nQV Melbourne clearly carries the heaviest flow. Southern Cross and Flinders Street sit closer together although Flinders has slightly lower typical values. All three distributions show right skew which tells us they have occasional high traffic bursts.\nThe summary statistics confirm these observations.\n\n\n\n\nTable 1: Descriptive statistics for pedestrian counts at each crossing.\n\n\n\n\n\n\n\nCrossing\nn\nMean\nMedian\nSD\nMin\nMax\nIQR\n\n\n\n\nSouthern Cross\n97\n941.8\n955\n133.0\n494\n1256\n143\n\n\nFlinders Street\n97\n893.0\n887\n147.9\n590\n1282\n202\n\n\nQV Melbourne\n97\n2336.7\n2310\n304.9\n1773\n3122\n462\n\n\n\n\n\n\n\n\n\nAt this stage it already felt like QV Melbourne was in a different league. It is not just busy. It is volatile. That volatility becomes important once we start modelling."
+  },
+  {
+    "objectID": "posts/pedestrian/pedestrian.html#choosing-statistical-models-that-fit",
+    "href": "posts/pedestrian/pedestrian.html#choosing-statistical-models-that-fit",
+    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
+    "section": "Choosing Statistical Models That Fit",
+    "text": "Choosing Statistical Models That Fit\nTo describe each crossing in a way that is useful for prediction and design, I fit Normal, Lognormal, and Gamma models. I did this for each site and compared the fits through likelihood values and visual diagnostics.\n\n\n\n\nTable 2: Maximum-likelihood estimates for Normal, Lognormal and Gamma models across the three crossings.\n\n\n\n\n\n\n\nCrossing\nModel\nLog-Likelihood\nAIC\nMean Estimate\nSD Estimate\n\n\n\n\nFlinders Street\nlognormal\n-619.6\n1243.3\n893.0\n146.8\n\n\nFlinders Street\ngamma\n-620.0\n1244.0\n893.0\n145.7\n\n\nFlinders Street\nnormal\n-621.8\n1247.6\n893.0\n147.1\n\n\nQV Melbourne\nlognormal\n-690.0\n1384.1\n2336.6\n301.0\n\n\nQV Melbourne\ngamma\n-690.5\n1384.9\n2336.7\n300.3\n\n\nQV Melbourne\nnormal\n-692.0\n1387.9\n2336.7\n303.3\n\n\nSouthern Cross\nnormal\n-611.5\n1227.0\n941.8\n132.3\n\n\nSouthern Cross\ngamma\n-614.7\n1233.4\n941.8\n137.7\n\n\nSouthern Cross\nlognormal\n-617.0\n1238.0\n942.3\n142.4\n\n\n\n\n\n\n\n\n\nTo validate these choices visually, I used QQ plots.\n\n\n\n\n\n\n\n\nFigure 3: QQ plots comparing empirical and theoretical quantiles for the fitted Normal, Lognormal and Gamma models at each crossing.\n\n\n\n\n\nThe results made sense intuitively. Southern Cross behaves in a more symmetric way so the Normal model works there. Flinders Street and QV Melbourne are right skewed so the Lognormal model captures their structure better. These choices become important later once we start estimating upper percentiles and running simulations."
+  },
+  {
+    "objectID": "posts/pedestrian/pedestrian.html#understanding-the-busiest-days",
+    "href": "posts/pedestrian/pedestrian.html#understanding-the-busiest-days",
+    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
+    "section": "Understanding the Busiest Days",
+    "text": "Understanding the Busiest Days\nPlanners often care about the 90th percentile flow. It is the level of traffic that only occurs on the busiest one out of ten days. If a crossing struggles at this level it gets congested.\nTo estimate this level, I used both:\n\ndirect quantiles from the sample\nbootstrap confidence intervals\nmodel based percentile estimates\n\nThe bootstrap method shows how the estimate varies if the data were resampled repeatedly.\n\n\n\n\nTable 3: Empirical 90th percentile estimates and 95% bootstrap confidence intervals for each crossing\n\n\n\n\n\n\n\ncrossing\nq90\n\n\n\n\nSouthern Cross\n1090.0\n\n\nFlinders Street\n1060.8\n\n\nQV Melbourne\n2704.0\n\n\n\n\n\n\n\n\n\nThen I used the model fits to estimate theoretical percentiles and confidence intervals.\n\n\n\n\nTable 4: Comparison of empirical and model-based 90th percentile estimates with 95% confidence intervals for each crossing\n\n\n\n\n\n\n\ncrossing\nq90_sample\nq90_sample_low\nq90_sample_high\nmodel\nq90_model\nq90_model_low\nq90_model_high\n\n\n\n\nFlinders Street\n1060.8\n1038.6\n1157.1\nlognormal\n1086.3\n1030.6\n1142.2\n\n\nSouthern Cross\n1090.0\n1057.2\n1128.0\nnormal\n1111.4\n1066.2\n1150.2\n\n\nQV Melbourne\n2704.0\n2624.0\n2939.0\nlognormal\n2731.7\n2614.4\n2836.3\n\n\n\n\n\n\n\n\n\nThe interesting part is that both approaches lined up almost perfectly. That gave confidence that the models were capturing the behaviour well. QV Melbourne showed a very high threshold, well above 2600. Southern Cross and Flinders Street sat around the 900 to 1000 mark."
+  },
+  {
+    "objectID": "posts/pedestrian/pedestrian.html#are-two-crossings-similar-enough-for-a-shared-design",
+    "href": "posts/pedestrian/pedestrian.html#are-two-crossings-similar-enough-for-a-shared-design",
+    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
+    "section": "Are Two Crossings Similar Enough for a Shared Design?",
+    "text": "Are Two Crossings Similar Enough for a Shared Design?\nAt one stage the engineering question was straightforward. If Southern Cross and Flinders Street differed by more than 80 people per hour on average, they would need separate designs.\nA paired t test gave a clear answer.\n\n\n\n\nTable 5: Paired t-test results comparing Southern Cross and Flinders Street (95% confidence interval for mean difference).\n\n\n\n\n\n\n\nComparison\nMean_Diff\n95% CI (Low)\n95% CI (High)\nt_value\ndf\np_value\n\n\n\n\nSouthern Cross − Flinders Street\n48.75\n20.86\n76.64\n3.47\n96\n0\n\n\n\n\n\n\n\n\n\nI checked the normality of differences.\n\n\n\n\n\n\n\n\nFigure 4: QQ plot of paired differences (Southern Cross - Flinders Street) showing approximate normality.\n\n\n\n\n\nThen illustrated the estimate and confidence interval.\n\n\n\n\n\n\n\n\nFigure 5: 95% confidence interval for the mean difference between Southern Cross and Flinders Street. Shaded area shows +-80 people/hour design tolerance.\n\n\n\n\n\nThe confidence interval stayed below 80. This means the two locations are similar enough to share the same physical design. It is a simple result but it has real engineering implications and potential cost savings."
+  },
+  {
+    "objectID": "posts/pedestrian/pedestrian.html#which-location-offers-the-best-marketing-opportunity",
+    "href": "posts/pedestrian/pedestrian.html#which-location-offers-the-best-marketing-opportunity",
+    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
+    "section": "Which Location Offers the Best Marketing Opportunity?",
+    "text": "Which Location Offers the Best Marketing Opportunity?\nPedestrian flow directly relates to advertising value. To compare locations fairly, I estimated the mean counts and their confidence intervals.\n\n\n\n\nTable 6: Mean pedestrian counts and 95% confidence intervals for each crossing (one-sample t-tests)\n\n\n\n\n\n\n\nLocation\nMean\n95% CI (Low)\n95% CI (High)\n\n\n\n\nSouthern Cross\n941.8\n915.0\n968.6\n\n\nFlinders Street\n893.0\n863.2\n922.8\n\n\nQV Melbourne\n2336.7\n2275.3\n2398.2\n\n\n\n\n\n\n\n\n\nA lollipop chart showed the contrasts clearly.\n\n\n\n\n\n\n\n\nFigure 6: Pedestrian Traffic with 95% Confidence Intervals\n\n\n\n\n\nQV Melbourne stands out strongly again. It is not only busy but consistently busy. Southern Cross and Flinders Street are steady but sit at roughly half the mean of QV."
+  },
+  {
+    "objectID": "posts/pedestrian/pedestrian.html#estimating-billboard-revenue",
+    "href": "posts/pedestrian/pedestrian.html#estimating-billboard-revenue",
+    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
+    "section": "Estimating Billboard Revenue",
+    "text": "Estimating Billboard Revenue\nOne final practical question emerged. If a bank paid a base amount plus a bonus depending on how often a site exceeded 1000 people per hour, which crossing would earn the most?\nI calculated the proportion of days above that threshold using Wilson confidence intervals.\n\n\n\n\nTable 7: Estimated expected revenue and 95% confidence intervals for each crossing using the Wilson score interval.\n\n\n\n\n\n\n\nCrossing\nn\nk\nProportion &gt;1000\nCI (Low)\nCI (High)\nEstimated Revenue\nRevenue CI (Low)\nRevenue CI (High)\n\n\n\n\nSouthern Cross\n97\n31\n0.3\n0.2\n0.4\n11597.9\n11153.0\n12115.3\n\n\nFlinders Street\n97\n22\n0.2\n0.2\n0.3\n11134.0\n10752.5\n11625.9\n\n\nQV Melbourne\n97\n97\n1.0\n1.0\n1.0\n15000.0\n14762.6\n15000.0\n\n\n\n\n\n\n\n\n\nAnd visualised the result.\n\n\n\n\n\n\n\n\nFigure 7: Expected billboard revenue with 95% confidence intervals at each crossing.\n\n\n\n\n\nQV Melbourne once again delivered the highest and most reliable revenue because it exceeded the threshold every single day in the dataset. Flinders Street and Southern Cross showed lower and similar values."
+  },
+  {
+    "objectID": "posts/pedestrian/pedestrian.html#final-thoughts",
+    "href": "posts/pedestrian/pedestrian.html#final-thoughts",
+    "title": "How Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive",
+    "section": "Final Thoughts",
+    "text": "Final Thoughts\nWhat started as a simple exploration turned into a deeper look at how Melbourne moves. Each crossing behaves differently and those differences matter. They influence engineering decisions, marketing opportunities, and even the reliability of revenue estimates.\nSouthern Cross is steady. Flinders Street is slightly lower but similar in structure. QV Melbourne is on its own path with heavy traffic and large fluctuations that give it both challenges and commercial potential. Data lets us see these places as more than busy intersections. They become systems with measurable behaviour and predictable characteristics. That is what makes this type of analysis rewarding. It connects statistical modelling to real city life.\n\nCode and Reproducibility\n\n\n\n\n\n\nTipClick to View Full Code and Data\n\n\n\n\n\nFull datasets, scripts, and the original group project are available here:\n\nGroup source code: https://github.com/jyovika/Pedestrian_Crossings_Data_Analysis\n\nMy analytics portfolio repository: https://github.com/jyovika/jyovika-analytics-portfolio"
+  },
+  {
+    "objectID": "posts/f1/f1.html",
+    "href": "posts/f1/f1.html",
+    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
+    "section": "",
+    "text": "In Formula One, every tenth of a second is sacred. Commentators often claim that pit stops decide races, but how much does a second actually matter? Does an extra moment in the pit lane truly push a driver down the finishing order, or is the fear larger than the effect?\nI analysed pit-stop timing and race results across four seasons. My goal was simple. I wanted to measure the cost of one lost second.\nThe results were not what I expected.\nFull code and reproducible scripts are available on GitHub\n&gt; Link: https://github.com/jyovika/jyovika-analytics-portfolio\n\n\n\n\n\n\nNoteData Source\n\n\n\nErgast Formula One Archive, 2011 to 2024\nCSV data retrieved from the public developer database\nhttp://ergast.com/mrd/db/\nTools: R, tidyverse, ggplot2, broom, boot\nLicence: Free for educational and non commercial projects\nMore info: http://ergast.com/mrd/terms/"
+  },
+  {
+    "objectID": "posts/f1/f1.html#introduction",
+    "href": "posts/f1/f1.html#introduction",
+    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
+    "section": "",
+    "text": "In Formula One, every tenth of a second is sacred. Commentators often claim that pit stops decide races, but how much does a second actually matter? Does an extra moment in the pit lane truly push a driver down the finishing order, or is the fear larger than the effect?\nI analysed pit-stop timing and race results across four seasons. My goal was simple. I wanted to measure the cost of one lost second.\nThe results were not what I expected.\nFull code and reproducible scripts are available on GitHub\n&gt; Link: https://github.com/jyovika/jyovika-analytics-portfolio\n\n\n\n\n\n\nNoteData Source\n\n\n\nErgast Formula One Archive, 2011 to 2024\nCSV data retrieved from the public developer database\nhttp://ergast.com/mrd/db/\nTools: R, tidyverse, ggplot2, broom, boot\nLicence: Free for educational and non commercial projects\nMore info: http://ergast.com/mrd/terms/"
+  },
+  {
+    "objectID": "posts/f1/f1.html#exploratory-analysis",
+    "href": "posts/f1/f1.html#exploratory-analysis",
+    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
+    "section": "Exploratory analysis",
+    "text": "Exploratory analysis\n\n\n\n\n\n\n\n\n\nMost full pit cycles range from 18 to 30 seconds. Anything above 35 seconds usually signals damage, a hold at the release, a penalty or time lost behind cars entering or leaving the pits."
+  },
+  {
+    "objectID": "posts/f1/f1.html#regression-how-much-does-a-second-cost",
+    "href": "posts/f1/f1.html#regression-how-much-does-a-second-cost",
+    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
+    "section": "Regression: How much does a second cost?",
+    "text": "Regression: How much does a second cost?\n\n\n\nRegression coefficients for pit time and grid position (base model)\n\n\nVariable\nEstimate\nLower 95%\nUpper 95%\np-value\n\n\n\n\nbest_pit_sec\n0.08403\n0.03022\n0.13785\n0.00223\n\n\ngrid\n0.40501\n0.35920\n0.45081\n0.00000\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe regression shows that each extra second in the pit lane worsens finishing position by about 0.08 places on average. Slow stops therefore matter, but not in an explosive way. A delay of two or three seconds rarely destroys a race, but the effect compounds across a season.\nSmall losses are harmless alone. Repeated losses change outcomes. A quarter of a place here and half a place there becomes the difference between a podium and fourth, or between finishing in the points and missing out.\nBy comparison, grid position has a far stronger effect. Starting one place further back costs nearly half a finishing position. Pit time matters, but track position matters more."
+  },
+  {
+    "objectID": "posts/f1/f1.html#bootstrapping-to-verify-the-trend",
+    "href": "posts/f1/f1.html#bootstrapping-to-verify-the-trend",
+    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
+    "section": "Bootstrapping to verify the trend",
+    "text": "Bootstrapping to verify the trend\n\n\n\nBootstrap estimate for pit time effect with 95 percent interval\n\n\nMean Estimate\nLower 95%\nUpper 95%\n\n\n\n\n0.08323\n0.0261\n0.14157\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBootstrapping confirms that the effect is stable. The average value is around 0.08, with a confidence range near 0.05 to 0.11. Nearly every resampled model returned a positive relationship. Slow pit stops consistently push drivers downward."
+  },
+  {
+    "objectID": "posts/f1/f1.html#does-the-effect-change-over-time",
+    "href": "posts/f1/f1.html#does-the-effect-change-over-time",
+    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
+    "section": "Does the effect change over time?",
+    "text": "Does the effect change over time?\n\n\n\nRegression coefficients by season for pit stop time and grid position\n\n\nSeason\nPit Effect\nGrid Effect\n\n\n\n\n2011\n0.23597\n0.65066\n\n\n2015\n0.03788\n0.61571\n\n\n2019\n0.11588\n0.58210\n\n\n2024\n0.10105\n0.63977\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIn 2011, a single second was costly and often race damaging. By 2015, the effect had softened, which reflects increased operational consistency and a wider field spread. From 2019 onward, the influence sits around 0.10 to 0.15, small on paper but significant when margins are measured in tenths. One second used to break a race. Today it dents it. In a tight field, even dents matter."
+  },
+  {
+    "objectID": "posts/f1/f1.html#which-teams-suffer-most",
+    "href": "posts/f1/f1.html#which-teams-suffer-most",
+    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
+    "section": "Which teams suffer most?",
+    "text": "Which teams suffer most?\n\n\n\n\nCorrelation between pit stop time and finishing position by team\n\n\nTeam\nCorrelation\n\n\n\n\nHaas\n0.27367\n\n\nMcLaren\n0.19495\n\n\nRed Bull\n0.15712\n\n\nSauber/Alfa Romeo\n0.13420\n\n\nRacing Point/Aston Martin\n0.12759\n\n\nLotus/Renault/Alpine\n0.07779\n\n\nFerrari\n0.06111\n\n\nAlphaTauri/Toro Rosso/RB\n0.01950\n\n\nWilliams\n0.01311\n\n\nMercedes\n-0.02602\n\n\nVirgin\n-0.10628\n\n\nForce India\n-0.19159\n\n\nManor/Marussia\n-0.44892\n\n\nHRT\n-0.46338\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNot every team pays the same price for a slow stop.\nMidfield and backmarker teams such as Haas, Force India and Manor or Marussia tend to lose the most. When they fall behind, they often lack the pace to recover.\nTop teams like Red Bull, Ferrari and Mercedes are more resilient. A slow stop hurts, but strong race pace lets them fight back. A delay becomes a setback, not a death sentence.\nSlow stops do not destroy the fast. They destroy the fragile.\n\n\n\n\n\n\nNoteReproducibility and code access\n\n\n\n\n\nThis analysis is fully reproducible.\nAll scripts for data loading, cleaning, joining, modelling and visualisation are available here:\nGitHub repository: https://github.com/jyovika/jyovika-analytics-portfolio\nContents include:\n• Data preparation code\n• Regression and bootstrap models\n• Seasonal and constructor analysis\n• All plots and report scripts\n• Outputs and figures\nYou are welcome to explore, fork or extend the analysis."
+  },
+  {
+    "objectID": "posts/f1/f1.html#conclusion",
+    "href": "posts/f1/f1.html#conclusion",
+    "title": "Do Fast Pit Stops Win F1 Races - or Is It Just Hype?",
+    "section": "Conclusion",
+    "text": "Conclusion\nPit stops matter, but not always in the dramatic way commentary suggests. One second typically costs less than a tenth of a finishing place but the impact becomes powerful when repeated across races, seasons or drivers.\nGrid position remains the strongest determinant of outcome and race pace is the engine of everything. Pit crews are not out to perform miracles, they are fighting to avoid thousands of small cuts.\nIn Formula One, fractions are currency, and pit time is one of them."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Jyovika Aswale",
+    "section": "",
+    "text": "I am a data analyst based in Melbourne, completing a Master of Business Analytics at Monash University (expected July 2027). Before that I studied Economics at Fergusson College, Pune, which is where I got hooked on using data to answer real questions about policy, health and business.\nI care about getting the method right and then explaining the result plainly: what the data shows, how confident we can be, and what it does not tell us."
+  },
+  {
+    "objectID": "about.html#about-me",
+    "href": "about.html#about-me",
+    "title": "Jyovika Aswale",
+    "section": "",
+    "text": "I am a data analyst based in Melbourne, completing a Master of Business Analytics at Monash University (expected July 2027). Before that I studied Economics at Fergusson College, Pune, which is where I got hooked on using data to answer real questions about policy, health and business.\nI care about getting the method right and then explaining the result plainly: what the data shows, how confident we can be, and what it does not tell us."
+  },
+  {
+    "objectID": "about.html#experience",
+    "href": "about.html#experience",
+    "title": "Jyovika Aswale",
+    "section": "Experience",
+    "text": "Experience\nData Analyst Intern, Educators SA (industry placement through Monash, remote) · August 2026 – present\nBuilding a member engagement model for a peak body representing around 15,000 educators across 61 associations. I built a reproducible R pipeline that joins membership and event data into an association-level feature table, and deployed an R Shiny dashboard that scores and segments engagement so leadership can track and act on it.\nHR Analytics Intern, Suzlon Energy (Pune) · June – August 2023\nAnalysed recruitment data in Excel and R and built Tableau dashboards to report key HR metrics."
+  },
+  {
+    "objectID": "about.html#skills",
+    "href": "about.html#skills",
+    "title": "Jyovika Aswale",
+    "section": "Skills",
+    "text": "Skills\n\nLanguages and tools: R, Python, SQL, Git and GitHub, Excel, SPSS\nVisualisation and reporting: ggplot2, R Shiny, Plotly, Tableau, Quarto, R Markdown\nMethods: regression and econometric modelling, causal inference (difference-in-differences, fixed effects, event studies), hypothesis testing, bootstrapping, time series analysis, predictive modelling, data cleaning and wrangling"
+  },
+  {
+    "objectID": "about.html#outside-work",
+    "href": "about.html#outside-work",
+    "title": "Jyovika Aswale",
+    "section": "Outside Work",
+    "text": "Outside Work\nI prioritise health and balance: I train regularly and keep learning about nutrition. I also enjoy hands-on creative work, like building LEGO or cooking, and I unwind by rewatching a few of my favourite series."
+  },
+  {
+    "objectID": "index.html#latest-analysis",
+    "href": "index.html#latest-analysis",
+    "title": "I turn messy public data into answers people can act on.",
+    "section": "Latest analysis",
+    "text": "Latest analysis\n\n\n\n\n\n\n\n\n\n\nScreening PPP Loans for Fraud Red Flags\n\n\n\nPython\n\nfraud analytics\n\nfinancial crime\n\nEDA\n\n\n\nA triage analysis of 968,524 US Paycheck Protection Program loans over $150k\n\n\n\n\n\nDec 7, 2026\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html#more-analyses",
+    "href": "index.html#more-analyses",
+    "title": "I turn messy public data into answers people can act on.",
+    "section": "More analyses",
+    "text": "More analyses\n\n\n\n\n\n\n\n\n\n\nWho Actually Turns Up? Measuring Member Engagement from Event Registrations\n\n\n\nR\n\nShiny\n\ndata cleaning\n\ndashboard\n\ncase study\n\n\n\nAn industry placement case study: turning five years of ticketing exports into a person-level engagement model and an interactive dashboard\n\n\n\nNov 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nDid Closing Police Station Counters Increase Crime in Victoria?\n\n\n\nR\n\ncausal inference\n\npublic policy\n\nVictoria\n\n\n\nA difference-in-differences analysis of Victoria Police’s 2023-24 reception hour reductions across 34 LGAs\n\n\n\nNov 16, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nHow Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive\n\n\n\nR\n\nStatistics\n\nPedestrian counts\n\nMelbourne\n\n\n\nModelling pedestrian flows at Southern Cross, Flinders Street, and QV Melbourne using probability models, bootstrapping, and confidence intervals.\n\n\n\nDec 2, 2025\n\n\n\n\n\n\n\n\n\n\n\n\n\nDo Fast Pit Stops Win F1 Races - or Is It Just Hype?\n\n\n\nR\n\nData Analysis\n\nVisualisation\n\nFormula1\n\n\n\nAn R-powered exploration of Formula 1 performance, lap times, and insights.\n\n\n\nNov 30, 2025\n\n\n\n\n\n\nNo matching items\n\nAll writing →"
+  },
+  {
+    "objectID": "index.html#what-i-work-with",
+    "href": "index.html#what-i-work-with",
+    "title": "I turn messy public data into answers people can act on.",
+    "section": "What I work with",
+    "text": "What I work with\n\nR: tidyverse, ggplot2, Shiny\nPython: pandas, matplotlib\nSQL\nGit and GitHub\nQuarto: this whole site\n\nMethods: difference-in-differences, fixed effects, event studies, regression, bootstrapping, hypothesis testing, time series, predictive modelling."
+  },
+  {
+    "objectID": "index.html#off-the-clock",
+    "href": "index.html#off-the-clock",
+    "title": "I turn messy public data into answers people can act on.",
+    "section": "Off the clock",
+    "text": "Off the clock\n\nBuilding: [LEGO set]\nCooking: [dish]\nRewatching: [series]\nTraining: [current goal]"
+  },
+  {
+    "objectID": "index.html#have-a-question-the-data-could-answer",
+    "href": "index.html#have-a-question-the-data-could-answer",
+    "title": "I turn messy public data into answers people can act on.",
+    "section": "Have a question the data could answer?",
+    "text": "Have a question the data could answer?\nI’m finishing my Master of Business Analytics at Monash and looking for analyst work in Melbourne.\nEmail me Connect on LinkedIn"
   }
 ]

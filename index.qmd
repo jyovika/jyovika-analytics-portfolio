@@ -2,6 +2,23 @@
 pagetitle: "Data analyst, Melbourne"
 page-layout: full
 toc: false
+listing:
+  - id: featured
+    contents: posts
+    include:
+      featured: true
+    type: default
+    fields: [image, date, title, description, categories]
+  - id: more
+    contents:
+      - posts
+      - "!posts/food-nutrition/*"  # draft
+    exclude:
+      featured: true
+    sort: "date desc"
+    max-items: 4
+    type: grid
+    fields: [image, date, title, description, categories]
 ---
 
 ::: {.hero}
@@ -12,4 +29,49 @@ data analyst · Melbourne
 Causal inference, fraud screening and dashboards in R and Python, written up plainly: what the data shows, and what it doesn't.
 
 [Read the latest analysis](posts/ppp-fraud/ppp_fraud.qmd){.btn .btn-dark} [About me](about.qmd){.btn .btn-outline-dark}
+:::
+
+::: {.featured}
+## Latest analysis
+
+::: {#featured}
+:::
+:::
+
+::: {.more}
+## More analyses
+
+::: {#more}
+:::
+
+[All writing →](blog.qmd)
+:::
+
+::: {.toolkit}
+## What I work with
+
+- **R**: tidyverse, ggplot2, Shiny
+- **Python**: pandas, matplotlib
+- **SQL**
+- **Git and GitHub**
+- **Quarto**: this whole site
+
+Methods: difference-in-differences, fixed effects, event studies, regression, bootstrapping, hypothesis testing, time series, predictive modelling.
+:::
+
+::: {.off-clock}
+## Off the clock
+
+- Building: [LEGO set]
+- Cooking: [dish]
+- Rewatching: [series]
+- Training: [current goal]
+:::
+
+::: {.contact}
+## Have a question the data could answer?
+
+I'm finishing my Master of Business Analytics at Monash and looking for analyst work in Melbourne.
+
+[Email me](mailto:jyo.aswale@gmail.com){.btn .btn-dark} [Connect on LinkedIn](https://www.linkedin.com/in/jyovika-aswale-994344299/){.btn .btn-outline-dark}
 :::

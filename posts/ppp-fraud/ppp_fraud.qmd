@@ -6,6 +6,7 @@ date: 2026-12-07
 categories: [Python, fraud analytics, financial crime, EDA]
 image: "ppp-thumbnail.jpg"
 title-block-banner: "ppp-banner.jpg"
+featured: true
 jupyter: python3
 execute:
   echo: false

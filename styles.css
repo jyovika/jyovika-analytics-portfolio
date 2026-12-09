@@ -500,6 +500,11 @@ code {
 .writing #quarto-margin-sidebar {
   display: none;
 }
+/* Quarto narrows the page to leave room for that margin; take the full width back,
+   the same width as the home page */
+.writing .page-columns .column-page-left {
+  grid-column: page-start / page-end;
+}
 .writing .quarto-listing-category {
   display: flex;
   flex-wrap: wrap;

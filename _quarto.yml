@@ -8,6 +8,7 @@ website:
   title: "Jyovika Aswale"
   description: "Blog + portfolio with R analysis, visualisation, modelling and reproducible data work."
   navbar:
+    background: light
     left:
       - text: "Home"
         href: index.qmd

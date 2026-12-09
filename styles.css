@@ -104,13 +104,28 @@ nav[role="doc-toc"] ul {
    Navbar
 ===================================*/
 .navbar {
-  background-color: #555D50;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 .navbar a {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
-.navbar a:hover {
-  color: #DCE9CF !important;
+.navbar .navbar-title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.navbar .nav-link {
+  border-radius: 999px;
+  padding-inline: 0.9rem !important;
+  transition: background-color 160ms var(--ease);
+}
+.navbar .nav-link.active {
+  background-color: var(--line);
+}
+@media (hover: hover) and (pointer: fine) {
+  .navbar .nav-link:hover {
+    background-color: var(--line);
+  }
 }
 
 /* ================================
@@ -280,6 +295,54 @@ code {
   transition: transform 500ms var(--ease);
 }
 
+/* Featured post: one wide card, picture left, text right */
+.home #listing-featured .quarto-post {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-areas:
+    "thumb body"
+    "thumb meta";
+  gap: 0 2.5rem;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.home #listing-featured .thumbnail {
+  grid-area: thumb;
+  margin: 0;
+  overflow: hidden;
+}
+.home #listing-featured .thumbnail-image {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 500ms var(--ease);
+}
+.home #listing-featured .body {
+  grid-area: body;
+  align-self: end;
+  padding: 2.5rem 2.5rem 0 0;
+}
+.home #listing-featured .listing-title {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+.home #listing-featured .listing-description {
+  color: var(--ink-2);
+  font-size: 1.05rem;
+}
+.home #listing-featured .metadata {
+  grid-area: meta;
+  align-self: start;
+  padding: 0.5rem 2.5rem 2.5rem 0;
+  color: var(--ink-2);
+}
+
 /* Toolkit and off-the-clock lists become tiles */
 .home .toolkit ul,
 .home .off-clock ul {
@@ -324,7 +387,8 @@ code {
     transform: translateY(-2px);
     border-color: var(--ink-2);
   }
-  .home .quarto-grid-item:hover .card-img-top {
+  .home .quarto-grid-item:hover .card-img-top,
+  .home #listing-featured .quarto-post:hover .thumbnail-image {
     transform: scale(1.03);
   }
 }
@@ -343,5 +407,18 @@ code {
   .home .btn {
     display: block;
     width: 100%;
+  }
+  .home #listing-featured .quarto-post {
+    grid-template-columns: 1fr;
+    grid-template-areas: "thumb" "body" "meta";
+  }
+  .home #listing-featured .thumbnail-image {
+    min-height: 200px;
+  }
+  .home #listing-featured .body {
+    padding: 1.5rem 1.5rem 0;
+  }
+  .home #listing-featured .metadata {
+    padding: 0.5rem 1.5rem 1.5rem;
   }
 }

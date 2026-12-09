@@ -32,7 +32,7 @@
     "href": "index.html#what-i-work-with",
     "title": "I turn messy public data into answers people can act on.",
     "section": "What I work with",
-    "text": "What I work with\n\nR: tidyverse, ggplot2, Shiny\nPython: pandas, matplotlib\nSQL\nGit and GitHub\nQuarto: this whole site\n\nMethods: difference-in-differences, fixed effects, event studies, regression, bootstrapping, hypothesis testing, time series, predictive modelling."
+    "text": "What I work with\n\nR: tidyverse, ggplot2, Shiny\nPython: pandas, matplotlib\nSQL\nGit and GitHub\nQuarto: this whole site\n\n\nMethods\n\ndifference-in-differences\nfixed effects\nevent studies\nregression\nbootstrapping\nhypothesis testing\ntime series\npredictive modelling"
   },
   {
     "objectID": "index.html#off-the-clock",

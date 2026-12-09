@@ -46,7 +46,7 @@ Causal inference, fraud screening and dashboards in R and Python, written up pla
 ::: {#more}
 :::
 
-[All writing →](blog.qmd)
+[All writing →](blog.qmd){.more-link}
 :::
 
 ::: {.toolkit}
@@ -58,7 +58,18 @@ Causal inference, fraud screening and dashboards in R and Python, written up pla
 - **Git and GitHub**
 - **Quarto**: this whole site
 
-Methods: difference-in-differences, fixed effects, event studies, regression, bootstrapping, hypothesis testing, time series, predictive modelling.
+::: {.methods}
+Methods
+
+- difference-in-differences
+- fixed effects
+- event studies
+- regression
+- bootstrapping
+- hypothesis testing
+- time series
+- predictive modelling
+:::
 :::
 
 ::: {.off-clock}

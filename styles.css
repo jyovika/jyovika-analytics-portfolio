@@ -344,20 +344,58 @@ code {
 }
 
 /* Toolkit and off-the-clock lists become tiles */
-.home .toolkit ul,
-.home .off-clock ul {
+.home .toolkit > ul,
+.home .off-clock > ul {
   list-style: none;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
 }
-.home .toolkit li,
-.home .off-clock li {
+.home .toolkit > ul > li,
+.home .off-clock > ul > li {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: calc(var(--radius) - 4px);
   padding: 1rem 1.1rem;
+}
+
+/* Methods: small pill tags under the toolkit tiles */
+.home .methods {
+  margin-top: 2rem;
+}
+.home .methods > p {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+  margin-bottom: 0.75rem;
+}
+.home .methods ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.home .methods li {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+/* "All writing" link: ink colour, underline draws in on hover */
+.home .more-link {
+  display: inline-block;
+  margin-top: 1.75rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 240ms var(--ease);
 }
 
 /* Closing contact section */
@@ -382,6 +420,9 @@ code {
   .home .btn-outline-dark:hover {
     background: var(--ink);
     color: var(--bg);
+  }
+  .home .more-link:hover {
+    background-size: 100% 1.5px;
   }
   .home .quarto-grid-item:hover {
     transform: translateY(-2px);
@@ -421,4 +462,14 @@ code {
   .home #listing-featured .metadata {
     padding: 0.5rem 1.5rem 1.5rem;
   }
+}
+
+/* ================================
+   Footer (all pages)
+===================================*/
+.nav-footer {
+  background-color: var(--bg);
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 0.9rem;
 }

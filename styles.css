@@ -495,20 +495,19 @@ code {
   color: var(--ink-2);
 }
 
-/* Category list: pill buttons instead of a plain text list */
-.writing .quarto-listing-category-title {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink-2);
+/* Category pills: moved above the cards by the script in blog.qmd,
+   so the now-empty right-hand margin is hidden */
+.writing #quarto-margin-sidebar {
+  display: none;
 }
 .writing .quarto-listing-category {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
+  margin-bottom: 2rem;
 }
 .writing .quarto-listing-category .category {
-  padding: 0.25rem 0.75rem;
+  padding: 0.4rem 0.95rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   font-size: 0.85rem;

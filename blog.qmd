@@ -16,3 +16,19 @@ listing:
   filter-ui: false
 page-layout: full
 ---
+
+```{=html}
+<script>
+// Quarto puts the category filter in the right-hand margin, which is hidden on
+// phones. Move it above the cards so it works at every screen size.
+document.addEventListener("DOMContentLoaded", () => {
+  const categories = document.querySelector(".quarto-listing-category");
+  const listing = document.querySelector("#listing-listing");
+  if (!categories || !listing) return;
+  listing.before(categories);
+  if (!location.hash.includes("category=")) {
+    categories.querySelector('.category[data-category=""]')?.classList.add("active");
+  }
+});
+</script>
+```

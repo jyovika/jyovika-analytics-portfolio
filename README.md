@@ -36,7 +36,8 @@ I use this portfolio to demonstrate my approach to analysis:
 - Diagnostic plots that show how models behave
 - Interactive dashboards built with R Shiny
 - Story driven blog posts published through Quarto
-- Layouts and themes created with custom CSS
+- A custom CSS design on top of Quarto, with one colour palette shared
+  by the charts and tables
 
 #### Reproducible Workflows
 
@@ -160,32 +161,46 @@ over
 - Blog: [read it on my
   website](https://jyovika.github.io/jyovika-analytics-portfolio/posts/ppp-fraud/ppp_fraud.html)
 
+## 🗂️ What Is in the Repository
+
 ``` bash
 .
+├── index.qmd                    # Home page: introduction, featured post, recent posts, tools
+├── blog.qmd                     # Writing page: every post, with category filters
+├── about.qmd                    # About page: experience, education, skills
+├── Jyovika_Aswale_CV.pdf        # CV linked from the menu
+├── posts/                       # One folder per post (Quarto .qmd files)
+│   └── _metadata.yml            # Settings shared by every post
+├── styles.css                   # The site's design; colours and fonts are set at the top
+├── _quarto.yml                  # Site settings: menu, footer, base theme
+├── _meta.html                   # Extra tags added to every page
+├── data/                        # Datasets used in the posts
 ├── _freeze/                     # Stored results of each post's code, so the site renders without re-running it
-├── data/                        # Datasets used in the analytics projects
-├── docs/                        # Rendered HTML site output for GitHub Pages
-├── posts/                       # All analytics blog posts (Quarto .qmd files)
-├── styles.css                   # Custom CSS theme for the entire portfolio
-├── main-banner.jpg              # Banner image for the homepage
-├── index.qmd                    # Portfolio home page
-├── about.qmd                    # About me page
-├── _meta.html                   # Additional HTML metadata and custom tags
-├── _quarto.yml                  # Site configuration
-└── README.md                    # You are here
+├── docs/                        # The built site, served by GitHub Pages
+├── profile.jpg                  # Photo on the home and About pages
+├── main-banner.jpg              # Image shown when the Writing page is shared
+└── README.Rmd                   # Source for README.md, which you are reading
 ```
 
-## 🎨 Custom Styling
+## 🎨 Design
 
-This site uses a custom CSS theme created from scratch.
+The site was redesigned in December 2026. It is built with Quarto and
+its Flatly theme, with my own CSS on top.
 
-Key features include:
+- Sage background, white cards with dark outlines and solid shadows, and
+  marigold for highlights
+- A marker stroke that sweeps across a post’s title on hover, and a
+  highlight that follows the mouse across buttons, the menu and the
+  filters
+- One muted palette for charts and tables: slate, sage and sand. The F1
+  team chart is the exception, with a colour for each team
+- Layouts that adapt to phones, a visible outline for keyboard users,
+  and reduced motion on the home, Writing and About pages for people who
+  ask for it
 
-- soft green palette for headings and accents
-- redesigned navigation and callouts
-- typography that supports long form analytics writing
-- consistent styling across plots, tables, and metadata
-- You can view and reuse the theme in styles.css.
+To change the look of the site, edit the colours, font and corner sizes
+in the `:root` block at the top of `styles.css`. Chart colours are set
+in each post’s code.
 
 ## 🌐 View the Live Portfolio
 
@@ -222,7 +237,27 @@ quarto render
 ```
 
 The site is written to `docs/`, which GitHub Pages serves directly, so
-commit the updated `docs/` along with your changes.
+commit the updated `docs/` and `_freeze/` along with your changes.
+
+Rendering the whole site reuses the stored results. To re-run one post’s
+code, render that post by itself:
+
+``` bash
+quarto render posts/f1/f1.qmd
+```
+
+If you run this from a terminal, set a UTF-8 locale first
+(`export LC_ALL=en_US.UTF-8`). Without it, R can sort names differently,
+which slightly changes the F1 bootstrap figures.
+
+## ✍️ Adding a Post
+
+- Create a folder in `posts/` with a `.qmd` file that has a `title`,
+  `description`, `date`, `categories` and `image`.
+- The post then appears on the Writing page and among the recent posts
+  on the home page.
+- To make it the large featured post, move the `featured: true` line
+  from the current one to the new one.
 
 ## 🤝 Collaboration Notes
 

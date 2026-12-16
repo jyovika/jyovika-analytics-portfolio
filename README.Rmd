@@ -1,13 +1,13 @@
 ---
 title: "README"
 author: "Jyovika Aswale"
-date: "2026-11-20"
+date: "2026-12-16"
 output: github_document
 ---
 
 # Jyovika Aswale: Analytics Portfolio
 
-This repository contains a curated collection of data analysis projects written in R and published through Quarto. Each project focuses on clear statistical reasoning, polished visualisation, and insights that connect data to real decision making.
+This repository contains a curated collection of data analysis projects written in R and Python and published through Quarto. Each project focuses on clear statistical reasoning, polished visualisation, and insights that connect data to real decision making.
 
 I use this portfolio to demonstrate my approach to analysis:
 
@@ -24,6 +24,7 @@ I use this portfolio to demonstrate my approach to analysis:
   - Hypothesis testing and confidence interval estimation
   - Exploratory data analysis with tidy workflows
   - Entity resolution and fuzzy matching on messy real-world records
+  - Rule-based red-flag screening for financial crime, with pandas
 
 #### Visualisation and Communication
   - ggplot2 graphics designed for clarity
@@ -111,10 +112,28 @@ An industry placement case study for a South Australian peak body for profession
 
 - Blog: [read it on my website](https://jyovika.github.io/jyovika-analytics-portfolio/posts/member-engagement/member_engagement.html)
 
+#### 5. Screening PPP Loans for Fraud Red Flags
+
+A Python triage of US Paycheck Protection Program loans of $150,000 and over
+
+- Skills: Python (pandas, matplotlib), red-flag design, risk scoring, data cleaning, financial crime analysis
+
+- Highlights:
+
+  - 968,524 loans from the US Small Business Administration's public data, scored against red flags based on the program's rules
+
+  - A top tier of 6,228 loans, charged off at 13.4% against 1.7% for unflagged loans
+
+  - Red flags that did not predict charge-offs, such as shared addresses, reported alongside those that did
+
+  - A lender case study, checked against a congressional report and a federal settlement
+
+- Blog: [read it on my website](https://jyovika.github.io/jyovika-analytics-portfolio/posts/ppp-fraud/ppp_fraud.html)
+
 
 ```{bash, eval = FALSE}
 .
-├── _freeze/                     # Stored results of each post's R code, so the site renders without re-running it
+├── _freeze/                     # Stored results of each post's code, so the site renders without re-running it
 ├── data/                        # Datasets used in the analytics projects
 ├── docs/                        # Rendered HTML site output for GitHub Pages
 ├── posts/                       # All analytics blog posts (Quarto .qmd files)
@@ -155,6 +174,14 @@ Install [Quarto](https://quarto.org) and these R packages:
 install.packages(c("tidyverse", "MASS", "boot", "broom", "here", "rsample",
                    "scales", "readxl", "fixest", "kableExtra", "knitr"))
 ```
+
+The PPP post runs on Python and needs these packages:
+
+```{bash, eval=FALSE}
+pip install jupyter pandas matplotlib tabulate
+```
+
+Its data file is too large for GitHub. The site renders from stored results without it, but to re-run the post, download `public_150k_plus_240930.csv` from the [SBA's PPP dataset](https://data.sba.gov/dataset/ppp-foia) into `data/ppp/`.
 
 Then, from the project folder:
 

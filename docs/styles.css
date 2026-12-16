@@ -36,10 +36,15 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Metadata (Author, Published) */
 .quarto-title-meta,
-.quarto-title-meta p,
+.quarto-title-meta p {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
 .quarto-title-meta-heading {
-  font-size: 0.9rem;
-  color: #444444;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
 }
 
 /* Callout Title */
@@ -133,34 +138,59 @@ nav[role="doc-toc"] ul {
 ===================================*/
 .quarto-title-block .quarto-title-banner,
 .quarto-title-banner {
-  background-color: #006466;
+  position: relative;
+  background-color: var(--ink);
   background-size: cover !important;
-  background-position: bottom center !important;
-  padding-top: 3.5rem !important;
+  background-position: center !important;
+  padding-top: 5.5rem !important;
   padding-bottom: 3.5rem !important;
 }
 
-/* Banner Title */
+/* Darken the photo towards the bottom so white text stays readable on any image */
+.quarto-title-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2));
+}
+.quarto-title-banner > * {
+  position: relative;
+}
+
+/* Banner title */
 .quarto-title-banner .title {
   color: #ffffff !important;
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
   font-weight: 700;
-  text-shadow: 0 3px 8px rgba(0,0,0,0.65);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  text-shadow: none;
+  margin-bottom: 0.75rem;
 }
 
-/* Banner Subtitle */
-.quarto-title-banner .subtitle {
-  color: #F5F8F2 !important;
-  font-weight: 500;
-  opacity: 0.95;
-  text-shadow: 0 2px 6px rgba(0,0,0,0.75);
+/* Banner description, under the title */
+.quarto-title-banner .description {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.2rem;
+  max-width: 50ch;
+  margin-top: 0.75rem;
 }
 
-/* Tag badges under title */
-.quarto-title-banner .quarto-categories .category {
-  background: rgba(255,255,255,0.22);
-  border: none;
+/* Tags under the title: pills like the Writing page */
+.quarto-title-banner .quarto-categories {
+  gap: 6px;
+  margin-top: 1.25rem;
+}
+.quarto-title-banner .quarto-categories .quarto-category {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
   color: #ffffff;
-  font-weight: 500;
+  font-size: 0.8rem;
+  text-transform: none;
+  padding: 0.25rem 0.75rem;
+  opacity: 1;
 }
 
 /* ================================
@@ -533,4 +563,11 @@ code {
   .writing .quarto-listing-category .category:not(.active):hover {
     background: var(--line);
   }
+}
+
+/* ================================
+   Post pages (posts/_metadata.yml sets body-classes: post)
+===================================*/
+.post {
+  background-color: var(--bg);
 }

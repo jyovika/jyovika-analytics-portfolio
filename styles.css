@@ -348,6 +348,30 @@ td code:not(.sourceCode) {
   background: var(--highlight);
 }
 
+/* No dead space between neighbours: each item's hover area reaches into the gap
+   beside it. Without this the mouse is briefly on nothing while crossing a gap,
+   and the highlight flashes back to the main item */
+@media (hover: hover) and (pointer: fine) {
+  :is(.home, .about) .btn,
+  .navbar .nav-link,
+  .writing .quarto-listing-category .category {
+    position: relative;
+  }
+  :is(.home, .about) .btn::after,
+  .navbar .nav-link::after,
+  .writing .quarto-listing-category .category::after {
+    content: "";
+    position: absolute;
+    inset: -2px -11px;
+  }
+  .navbar .nav-link::after {
+    inset: -2px -4px;
+  }
+  .writing .quarto-listing-category .category::after {
+    inset: -6px;
+  }
+}
+
 /* Post cards (home "more" listing and the Writing page) */
 .home .quarto-grid-item,
 .writing .quarto-grid-item {

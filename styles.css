@@ -223,9 +223,10 @@ td code:not(.sourceCode) {
 
 /* ================================
    Home page (index.qmd sets body-classes: home)
+   Rules starting :is(.home, .about) are shared with the About page
 ===================================*/
-.home h1,
-.home h2 {
+:is(.home, .about) h1,
+:is(.home, .about) h2 {
   color: var(--ink);
   border-bottom: 0;
   letter-spacing: -0.02em;
@@ -241,7 +242,7 @@ td code:not(.sourceCode) {
   border-top: 1px solid var(--line);
 }
 
-.home h2 {
+:is(.home, .about) h2 {
   font-size: clamp(1.8rem, 3.5vw, 2.6rem);
   margin: 0 0 1.75rem;
 }
@@ -278,23 +279,23 @@ td code:not(.sourceCode) {
 }
 
 /* Buttons: pill shape, press in on click */
-.home .btn {
+:is(.home, .about) .btn {
   border-radius: 999px;
   padding: 0.75rem 1.4rem;
   font-weight: 600;
   margin: 0 0.4rem 0.5rem 0;
   transition: transform 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease);
 }
-.home .btn-dark {
+:is(.home, .about) .btn-dark {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--bg);
 }
-.home .btn-outline-dark {
+:is(.home, .about) .btn-outline-dark {
   color: var(--ink);
   border-color: var(--ink);
 }
-.home .btn:active {
+:is(.home, .about) .btn:active {
   transform: scale(0.97);
 }
 
@@ -430,11 +431,11 @@ td code:not(.sourceCode) {
 
 /* Hover effects only on devices with a real pointer */
 @media (hover: hover) and (pointer: fine) {
-  .home .btn-dark:hover {
+  :is(.home, .about) .btn-dark:hover {
     background: var(--ink-2);
     border-color: var(--ink-2);
   }
-  .home .btn-outline-dark:hover {
+  :is(.home, .about) .btn-outline-dark:hover {
     background: var(--ink);
     color: var(--bg);
   }
@@ -454,7 +455,7 @@ td code:not(.sourceCode) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home * {
+  :is(.home, .about) * {
     transition: none !important;
   }
 }
@@ -464,7 +465,7 @@ td code:not(.sourceCode) {
     min-height: auto;
     padding-block: 2.5rem;
   }
-  .home .btn {
+  :is(.home, .about) .btn {
     display: block;
     width: 100%;
   }
@@ -609,5 +610,147 @@ td code:not(.sourceCode) {
   .post main section > .table {
     display: block;
     overflow-x: auto;
+  }
+}
+
+/* ================================
+   About page (about.qmd sets body-classes: about)
+===================================*/
+.about .intro {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 4rem;
+  align-items: center;
+  padding-block: 3.5rem 4.5rem;
+}
+.about .intro h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  margin: 0 0 1.25rem;
+}
+.about .intro-text > p {
+  max-width: 56ch;
+}
+.about .intro-text > p:last-child {
+  margin: 1.75rem 0 0;
+}
+/* The frame crops the photo to head and shoulders */
+.about .photo {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.about .photo :is(p, figure, div) {
+  height: 100%;
+  margin: 0;
+}
+.about .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 30%;
+  transform: scale(1.35);
+  transform-origin: 52% 30%;
+}
+
+.about main > section {
+  padding-block: 4rem;
+  border-top: 1px solid var(--line);
+}
+.about h3 {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.35rem;
+}
+
+/* Timeline: a line down the left with a dot per job, filled for the current one */
+.about .job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 2rem;
+  padding: 0 0 2.75rem 2.5rem;
+}
+.about .job:last-child {
+  padding-bottom: 0;
+}
+.about .job::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.about .job.current::before {
+  background: var(--accent);
+}
+.about .job:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 27px;
+  bottom: 1px;
+  width: 2px;
+  background: var(--line);
+}
+.about .job > p {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.about .job p {
+  margin-bottom: 0.6rem;
+  max-width: 44rem;
+}
+.about .org {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* Education and skills tiles */
+.about .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+.about .tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.about .tile p {
+  color: var(--ink-2);
+  margin: 0;
+}
+.about .tile ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.about .tile li {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+.about main > section:last-of-type > p {
+  max-width: 44rem;
+}
+
+@media (max-width: 767px) {
+  .about .intro {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-block: 2rem 3rem;
+  }
+  .about .job {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 }

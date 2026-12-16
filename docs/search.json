@@ -331,35 +331,35 @@
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "Jyovika Aswale",
+    "title": "Hi, I’m Jyovika.",
     "section": "",
-    "text": "I am a data analyst based in Melbourne, completing a Master of Business Analytics at Monash University (expected July 2027). Before that I studied Economics at Fergusson College, Pune, which is where I got hooked on using data to answer real questions about policy, health and business.\nI care about getting the method right and then explaining the result plainly: what the data shows, how confident we can be, and what it does not tell us."
-  },
-  {
-    "objectID": "about.html#about-me",
-    "href": "about.html#about-me",
-    "title": "Jyovika Aswale",
-    "section": "",
-    "text": "I am a data analyst based in Melbourne, completing a Master of Business Analytics at Monash University (expected July 2027). Before that I studied Economics at Fergusson College, Pune, which is where I got hooked on using data to answer real questions about policy, health and business.\nI care about getting the method right and then explaining the result plainly: what the data shows, how confident we can be, and what it does not tell us."
+    "text": "I am a data analyst based in Melbourne, completing a Master of Business Analytics at Monash University (expected July 2027). Before that I studied Economics at Fergusson College, Pune, which is where I got hooked on using data to answer real questions about policy, health and business.\nI care about getting the method right and then explaining the result plainly: what the data shows, how confident we can be, and what it does not tell us.\nEmail me LinkedIn GitHub"
   },
   {
     "objectID": "about.html#experience",
     "href": "about.html#experience",
-    "title": "Jyovika Aswale",
+    "title": "Hi, I’m Jyovika.",
     "section": "Experience",
-    "text": "Experience\nData Analyst Intern, Educators SA (industry placement through Monash, remote) · August 2026 – present\nBuilding a member engagement model for a peak body representing around 15,000 educators across 61 associations. I built a reproducible R pipeline that joins membership and event data into an association-level feature table, and deployed an R Shiny dashboard that scores and segments engagement so leadership can track and act on it.\nHR Analytics Intern, Suzlon Energy (Pune) · June – August 2023\nAnalysed recruitment data in Excel and R and built Tableau dashboards to report key HR metrics."
+    "text": "Experience\n\n\nAugust – December 2026\n\nData Analyst Intern\nEducators SA · industry placement through Monash, remote\nDeveloped a member engagement model for a peak body representing around 15,000 educators across 61 associations. I built a reproducible R pipeline that joins membership and event data into an association-level feature table, and deployed an R Shiny dashboard that scores and segments engagement so leadership can track and act on it.\n\n\n\nJune – August 2023\n\nHR Analytics Intern\nSuzlon Energy · Pune\nAnalysed recruitment data in Excel and R and built Tableau dashboards to report key HR metrics."
+  },
+  {
+    "objectID": "about.html#education",
+    "href": "about.html#education",
+    "title": "Hi, I’m Jyovika.",
+    "section": "Education",
+    "text": "Education\n\n\nMaster of Business Analytics\nMonash University, Melbourne · expected July 2027\n\n\nEconomics\nFergusson College, Pune"
   },
   {
     "objectID": "about.html#skills",
     "href": "about.html#skills",
-    "title": "Jyovika Aswale",
+    "title": "Hi, I’m Jyovika.",
     "section": "Skills",
-    "text": "Skills\n\nLanguages and tools: R, Python, SQL, Git and GitHub, Excel, SPSS\nVisualisation and reporting: ggplot2, R Shiny, Plotly, Tableau, Quarto, R Markdown\nMethods: regression and econometric modelling, causal inference (difference-in-differences, fixed effects, event studies), hypothesis testing, bootstrapping, time series analysis, predictive modelling, data cleaning and wrangling"
+    "text": "Skills\n\n\nLanguages and tools\n\nR\nPython\nSQL\nGit and GitHub\nExcel\nSPSS\n\n\n\nVisualisation and reporting\n\nggplot2\nR Shiny\nPlotly\nTableau\nQuarto\nR Markdown\n\n\n\nMethods\n\nregression and econometric modelling\ndifference-in-differences\nfixed effects\nevent studies\nhypothesis testing\nbootstrapping\ntime series analysis\npredictive modelling\ndata cleaning and wrangling"
   },
   {
     "objectID": "about.html#outside-work",
     "href": "about.html#outside-work",
-    "title": "Jyovika Aswale",
+    "title": "Hi, I’m Jyovika.",
     "section": "Outside Work",
     "text": "Outside Work\nI prioritise health and balance: I train regularly and keep learning about nutrition. I also enjoy hands-on creative work, like building LEGO or cooking, and I unwind by rewatching a few of my favourite series."
   }

@@ -1,41 +1,110 @@
 ---
-title: "Jyovika Aswale"
+pagetitle: "About"
 image: profile.jpg
-about:
-  template: trestles
-  image-shape: round
-  links:
-    - icon: github
-      text: "GitHub"
-      href: https://github.com/jyovika
-    - icon: linkedin
-      text: "LinkedIn"
-      href: https://www.linkedin.com/in/jyovika-aswale-994344299/
-    - icon: envelope
-      text: "Email"
-      href: mailto:jyo.aswale@gmail.com
-
+page-layout: full
+toc: false
+body-classes: about
 ---
 
-## About Me
+::::: {.intro}
+::: {.photo}
+![](profile.jpg){fig-alt="Jyovika smiling, sitting on stone steps at night"}
+:::
+
+::: {.intro-text}
+# Hi, I'm Jyovika.
 
 I am a data analyst based in Melbourne, completing a Master of Business Analytics at **Monash University** (expected July 2027). Before that I studied **Economics** at Fergusson College, Pune, which is where I got hooked on using data to answer real questions about policy, health and business.
 
 I care about getting the method right and then explaining the result plainly: what the data shows, how confident we can be, and what it does not tell us.
 
+[Email me](mailto:jyo.aswale@gmail.com){.btn .btn-dark} [LinkedIn](https://www.linkedin.com/in/jyovika-aswale-994344299/){.btn .btn-outline-dark} [GitHub](https://github.com/jyovika){.btn .btn-outline-dark}
+:::
+:::::
+
 ## Experience
 
-**Data Analyst Intern, Educators SA** (industry placement through Monash, remote) · *August 2026 – present*\
-Building a member engagement model for a peak body representing around 15,000 educators across 61 associations. I built a reproducible R pipeline that joins membership and event data into an association-level feature table, and deployed an R Shiny dashboard that scores and segments engagement so leadership can track and act on it.
+:::::: {.timeline}
+::::: {.job}
+August – December 2026
 
-**HR Analytics Intern, Suzlon Energy** (Pune) · *June – August 2023*\
+::: {.what}
+### Data Analyst Intern
+
+[Educators SA · industry placement through Monash, remote]{.org}
+
+Developed a member engagement model for a peak body representing around 15,000 educators across 61 associations. I built a reproducible R pipeline that joins membership and event data into an association-level feature table, and deployed an R Shiny dashboard that scores and segments engagement so leadership can track and act on it.
+:::
+:::::
+
+::::: {.job}
+June – August 2023
+
+::: {.what}
+### HR Analytics Intern
+
+[Suzlon Energy · Pune]{.org}
+
 Analysed recruitment data in Excel and R and built Tableau dashboards to report key HR metrics.
+:::
+:::::
+::::::
+
+## Education
+
+::::: {.cards}
+::: {.tile}
+### Master of Business Analytics
+
+Monash University, Melbourne · expected July 2027
+:::
+
+::: {.tile}
+### Economics
+
+Fergusson College, Pune
+:::
+:::::
 
 ## Skills
 
--   **Languages and tools:** R, Python, SQL, Git and GitHub, Excel, SPSS
--   **Visualisation and reporting:** ggplot2, R Shiny, Plotly, Tableau, Quarto, R Markdown
--   **Methods:** regression and econometric modelling, causal inference (difference-in-differences, fixed effects, event studies), hypothesis testing, bootstrapping, time series analysis, predictive modelling, data cleaning and wrangling
+::::: {.cards}
+::: {.tile}
+### Languages and tools
+
+- R
+- Python
+- SQL
+- Git and GitHub
+- Excel
+- SPSS
+:::
+
+::: {.tile}
+### Visualisation and reporting
+
+- ggplot2
+- R Shiny
+- Plotly
+- Tableau
+- Quarto
+- R Markdown
+:::
+
+::: {.tile}
+### Methods
+
+- regression and econometric modelling
+- difference-in-differences
+- fixed effects
+- event studies
+- hypothesis testing
+- bootstrapping
+- time series analysis
+- predictive modelling
+- data cleaning and wrangling
+:::
+:::::
 
 ## Outside Work
 

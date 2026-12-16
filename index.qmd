@@ -30,11 +30,11 @@ listing:
 :::
 
 ::: {.hero-text}
-# Which of 968,524 pandemic loans would you check first?
+# I'm Jyovika, a\ data analyst in Melbourne
 
-I'm Jyovika, a data analyst in Melbourne. I work through questions like this one in R and Python.
+I work mostly in R and Python, lately on fraud and public policy.
 
-[See my answer](posts/ppp-fraud/ppp_fraud.qmd){.btn .btn-dark} [About me](about.qmd){.btn .btn-outline-dark}
+[See my work](blog.qmd){.btn .btn-dark} [About me](about.qmd){.btn .btn-outline-dark}
 :::
 :::::
 
@@ -46,7 +46,7 @@ I'm Jyovika, a data analyst in Melbourne. I work through questions like this one
 :::
 
 ::: {.more}
-## More analyses
+## Questions I couldn't leave alone
 
 ::: {#more}
 :::

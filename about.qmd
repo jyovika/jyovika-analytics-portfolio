@@ -32,7 +32,7 @@ August – December 2026
 ::: {.what}
 ### Data Analyst Intern
 
-[Educators SA · industry placement through Monash, remote]{.org}
+[Educators SA (industry placement through Monash, remote)]{.org}
 
 Developed a member engagement model for a peak body representing around 15,000 educators across 61 associations. I built a reproducible R pipeline that joins membership and event data into an association-level feature table, and deployed an R Shiny dashboard that scores and segments engagement so leadership can track and act on it.
 :::
@@ -44,7 +44,7 @@ June – August 2023
 ::: {.what}
 ### HR Analytics Intern
 
-[Suzlon Energy · Pune]{.org}
+[Suzlon Energy, Pune]{.org}
 
 Analysed recruitment data in Excel and R and built Tableau dashboards to report key HR metrics.
 :::
@@ -57,7 +57,8 @@ Analysed recruitment data in Excel and R and built Tableau dashboards to report 
 ::: {.tile}
 ### Master of Business Analytics
 
-Monash University, Melbourne · expected July 2027
+Monash University, Melbourne\
+Expected July 2027
 :::
 
 ::: {.tile}

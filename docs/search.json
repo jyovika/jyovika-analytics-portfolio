@@ -25,14 +25,14 @@
     "href": "index.html#more-analyses",
     "title": "Which of 968,524 pandemic loans would you check first?",
     "section": "More analyses",
-    "text": "More analyses\n\n\n\n\n\n\n\n\n\n\nWho Actually Turns Up? Measuring Member Engagement from Event Registrations\n\n\n\nR\n\ndashboards\n\n\n\nAn industry placement case study: turning five years of ticketing exports into a person-level engagement model and an interactive dashboard\n\n\n\nNov 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nDid Closing Police Station Counters Increase Crime in Victoria?\n\n\n\nR\n\ncausal inference\n\npublic policy\n\n\n\nA difference-in-differences analysis of Victoria Police’s 2023-24 reception hour reductions across 34 LGAs\n\n\n\nNov 16, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nHow Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive\n\n\n\nR\n\nstatistics\n\n\n\nModelling pedestrian flows at Southern Cross, Flinders Street, and QV Melbourne using probability models, bootstrapping, and confidence intervals.\n\n\n\nDec 2, 2025\n\n\n\n\n\n\n\n\n\n\n\n\n\nDo Fast Pit Stops Win F1 Races - or Is It Just Hype?\n\n\n\nR\n\nstatistics\n\nsport\n\n\n\nAn R-powered exploration of Formula 1 performance, lap times, and insights.\n\n\n\nNov 30, 2025\n\n\n\n\n\n\nNo matching items\n\nAll writing →"
+    "text": "More analyses\n\n\n\n\n\n\n\n\n\n\nWho Actually Turns Up? Measuring Member Engagement from Event Registrations\n\n\n\nR\n\ndashboards\n\n\n\nAn industry placement case study: turning five years of ticketing exports into a person-level engagement model and an interactive dashboard\n\n\n\nNov 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nDid Closing Police Station Counters Increase Crime in Victoria?\n\n\n\nR\n\ncausal inference\n\npublic policy\n\n\n\nA difference-in-differences analysis of Victoria Police’s 2023-24 reception hour reductions across 34 LGAs\n\n\n\nNov 16, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nHow Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive\n\n\n\nR\n\nstatistics\n\n\n\nModelling pedestrian flows at Southern Cross, Flinders Street, and QV Melbourne using probability models, bootstrapping, and confidence intervals.\n\n\n\nDec 2, 2025\n\n\n\n\n\n\n\n\n\n\n\n\n\nDo Fast Pit Stops Win F1 Races - or Is It Just Hype?\n\n\n\nR\n\nstatistics\n\nsport\n\n\n\nAn R-powered exploration of Formula 1 performance, lap times, and insights.\n\n\n\nNov 30, 2025\n\n\n\n\n\n\nNo matching items\n\nSee all posts"
   },
   {
     "objectID": "index.html#what-i-work-with",
     "href": "index.html#what-i-work-with",
     "title": "Which of 968,524 pandemic loans would you check first?",
     "section": "What I work with",
-    "text": "What I work with\n\nR: tidyverse, ggplot2, Shiny\nPython: pandas, matplotlib\nSQL\nGit and GitHub\nQuarto: this whole site\n\n\nMethods\n\ndifference-in-differences\nfixed effects\nevent studies\nregression\nbootstrapping\nhypothesis testing\ntime series\npredictive modelling"
+    "text": "What I work with\n\nR tidyverse, ggplot2, Shiny\nPython pandas, matplotlib\nSQL\nGit and GitHub\nQuarto including this site\n\nMethods I use: difference-in-differences, fixed effects, event studies, regression, bootstrapping, hypothesis testing, time series and predictive modelling."
   },
   {
     "objectID": "index.html#off-the-clock",
@@ -340,14 +340,14 @@
     "href": "about.html#experience",
     "title": "Hi, I’m Jyovika.",
     "section": "Experience",
-    "text": "Experience\n\n\nAugust – December 2026\n\nData Analyst Intern\nEducators SA · industry placement through Monash, remote\nDeveloped a member engagement model for a peak body representing around 15,000 educators across 61 associations. I built a reproducible R pipeline that joins membership and event data into an association-level feature table, and deployed an R Shiny dashboard that scores and segments engagement so leadership can track and act on it.\n\n\n\nJune – August 2023\n\nHR Analytics Intern\nSuzlon Energy · Pune\nAnalysed recruitment data in Excel and R and built Tableau dashboards to report key HR metrics."
+    "text": "Experience\n\n\nAugust – December 2026\n\nData Analyst Intern\nEducators SA (industry placement through Monash, remote)\nDeveloped a member engagement model for a peak body representing around 15,000 educators across 61 associations. I built a reproducible R pipeline that joins membership and event data into an association-level feature table, and deployed an R Shiny dashboard that scores and segments engagement so leadership can track and act on it.\n\n\n\nJune – August 2023\n\nHR Analytics Intern\nSuzlon Energy, Pune\nAnalysed recruitment data in Excel and R and built Tableau dashboards to report key HR metrics."
   },
   {
     "objectID": "about.html#education",
     "href": "about.html#education",
     "title": "Hi, I’m Jyovika.",
     "section": "Education",
-    "text": "Education\n\n\nMaster of Business Analytics\nMonash University, Melbourne · expected July 2027\n\n\nEconomics\nFergusson College, Pune"
+    "text": "Education\n\n\nMaster of Business Analytics\nMonash University, Melbourne\nExpected July 2027\n\n\nEconomics\nFergusson College, Pune"
   },
   {
     "objectID": "about.html#skills",

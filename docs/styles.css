@@ -12,6 +12,7 @@
   --ink-2: #5a5a5a;
   --line: #e3e3df;
   --accent: #1a1a1a;      /* links and the active menu item */
+  --highlight: #ffe58a;   /* marker stroke on card titles */
   --table-head: #4f6d7a;  /* same slate as the charts */
   --radius: 16px;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -53,10 +54,20 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--ink);
 }
 .quarto-title-meta-heading {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--ink-2);
+}
+/* Quarto sets several labels in capitals; show them as written */
+#title-block-header.quarto-title-block.default .quarto-title-meta-heading,
+.quarto-grid-item .card-attribution,
+.quarto-grid-item .listing-categories .listing-category,
+div.quarto-post .listing-categories .listing-category {
+  text-transform: none;
+}
+.quarto-grid-item .listing-categories .listing-category,
+div.quarto-post .listing-categories .listing-category {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  border-color: var(--line);
 }
 
 /* Callout Title */
@@ -72,9 +83,7 @@ nav[role="doc-toc"] {
   line-height: 1.45;
 }
 nav[role="doc-toc"] #toc-title {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-size: 0.9rem;
   color: var(--ink-2);
   margin-bottom: 0.6rem;
 }
@@ -242,13 +251,18 @@ td code:not(.sourceCode) {
   letter-spacing: -0.02em;
 }
 
-/* Every section after the hero: same spacing, a hairline between them */
-.home .featured,
-.home .more,
-.home .toolkit,
-.home .off-clock,
+/* Sections are told apart by layout and colour, not by a line between each */
+.home .featured {
+  padding-block: 2rem 4rem;
+}
+.home .more {
+  padding-block: 2rem 6rem;
+}
+.home .off-clock {
+  padding-block: 6rem;
+}
 .home .contact {
-  padding-block: 4.5rem;
+  padding-block: 5rem 6rem;
   border-top: 1px solid var(--line);
 }
 
@@ -259,16 +273,24 @@ td code:not(.sourceCode) {
 
 /* Hero: fills most of the first screen */
 .home .hero {
-  min-height: min(75vh, 720px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 4rem;
+  align-items: center;
+  padding-block: 3.5rem 4.5rem;
+}
+
+/* The photo comes first in index.qmd (Quarto would otherwise lift the headline
+   out into a page title) and is shown second */
+.home .hero .photo {
+  order: 2;
 }
 
 .home .hero h1 {
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-size: clamp(2.6rem, 5.2vw, 4.2rem);
   line-height: 1.05;
+  margin-top: 0;
+  text-wrap: balance;
   max-width: 16ch;
   margin-bottom: 1.25rem;
 }
@@ -308,11 +330,47 @@ td code:not(.sourceCode) {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
-  transition: transform 220ms var(--ease), border-color 220ms var(--ease);
 }
-.home .quarto-grid-item .card-img-top,
-.writing .quarto-grid-item .card-img-top {
-  transition: transform 500ms var(--ease);
+
+/* Hover: a marker stroke sweeps across the title, line by line.
+   Inline, so the stroke follows the words instead of filling the box */
+.quarto-grid-item .listing-title,
+.home #listing-featured .listing-title a {
+  display: inline;
+  background: linear-gradient(var(--highlight), var(--highlight)) 0 60% / 0 85% no-repeat;
+  transition: background-size 280ms var(--ease);
+}
+/* Quarto lays the card text out with flex, which forces the title into a box.
+   Normal flow lets the stroke wrap; the date is pinned to the bottom instead */
+.quarto-grid-item div.post-contents {
+  display: block;
+  position: relative;
+  padding-bottom: 3.25rem;
+}
+.quarto-grid-item .card-attribution {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0;
+}
+.quarto-grid-item .listing-categories {
+  margin-block: 0.6rem 0.5rem;
+}
+/* Press: the whole card gives a little */
+.quarto-grid-link,
+.home #listing-featured .quarto-post {
+  display: block;
+  transition: transform 160ms var(--ease);
+}
+.quarto-grid-link {
+  height: 100%;
+}
+.quarto-grid-link:active,
+.home #listing-featured .quarto-post:active {
+  transform: scale(0.985);
+}
+.quarto-grid-link:focus-visible .listing-title {
+  background-size: 100% 85%;
 }
 
 /* Featured post: one wide card, picture left, text right */
@@ -340,7 +398,6 @@ td code:not(.sourceCode) {
   min-height: 320px;
   object-fit: cover;
   border-radius: 0;
-  transition: transform 500ms var(--ease);
 }
 .home #listing-featured .body {
   grid-area: body;
@@ -363,51 +420,74 @@ td code:not(.sourceCode) {
   color: var(--ink-2);
 }
 
-/* Toolkit and off-the-clock lists become tiles */
-.home .toolkit > ul,
-.home .off-clock > ul {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
+/* Featured card: full width, no gap above the picture */
+.home #listing-featured {
+  margin-right: 0;
 }
-.home .toolkit > ul > li,
-.home .off-clock > ul > li {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: calc(var(--radius) - 4px);
-  padding: 1rem 1.1rem;
+.home #listing-featured .thumbnail-image {
+  margin-top: 0;
+}
+.home #listing-featured .thumbnail a {
+  display: block;
+  height: 100%;
+}
+.home #listing-featured .metadata {
+  font-family: inherit;
+}
+/* The hidden hover-anchor takes up space and pushes a centred heading left */
+.home .contact .anchorjs-link {
+  position: absolute;
 }
 
-/* Methods: small pill tags under the toolkit tiles */
-.home .methods {
-  margin-top: 2rem;
+/* Toolkit: a dark band across the full window. The shadow paints the sides,
+   clip-path trims it above and below */
+.home .toolkit {
+  --band: var(--ink);
+  background: var(--band);
+  color: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+  padding-block: 5rem;
 }
-.home .methods > p {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink-2);
-  margin-bottom: 0.75rem;
+.home .toolkit h2 {
+  color: inherit;
 }
-.home .methods ul {
+.home .toolkit ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3.5rem;
+}
+.home .toolkit li strong {
+  display: block;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+.home .toolkit > p {
+  max-width: 60ch;
+  margin: 0;
+}
+
+/* Off the clock: heading on the left, a plain ruled list on the right */
+.home .off-clock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 1rem 4rem;
+}
+.home .off-clock ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
-.home .methods li {
-  padding: 0.3rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 0.9rem;
-  color: var(--ink);
+.home .off-clock li {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.15rem;
 }
 
-/* "All writing" link: ink colour, underline draws in on hover */
+/* "See all posts" link: ink colour, underline draws in on hover */
 .home .more-link {
   display: inline-block;
   margin-top: 1.75rem;
@@ -444,28 +524,26 @@ td code:not(.sourceCode) {
   .home .more-link:hover {
     background-size: 100% 1.5px;
   }
-  .home .quarto-grid-item:hover,
-  .writing .quarto-grid-item:hover {
-    transform: translateY(-2px);
-    border-color: var(--ink-2);
-  }
-  .home .quarto-grid-item:hover .card-img-top,
-  .writing .quarto-grid-item:hover .card-img-top,
-  .home #listing-featured .quarto-post:hover .thumbnail-image {
-    transform: scale(1.03);
+  .quarto-grid-item:hover .listing-title,
+  .home #listing-featured .quarto-post:hover .listing-title a {
+    background-size: 100% 85%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.home, .about) * {
+  :is(.home, .about, .writing) * {
     transition: none !important;
   }
 }
 
 @media (max-width: 767px) {
   .home .hero {
-    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
     padding-block: 2.5rem;
+  }
+  .home .off-clock {
+    grid-template-columns: 1fr;
   }
   :is(.home, .about) .btn {
     display: block;
@@ -635,17 +713,17 @@ td code:not(.sourceCode) {
 .about .intro-text > p:last-child {
   margin: 1.75rem 0 0;
 }
-/* The frame crops the photo to head and shoulders */
-.about .photo {
+/* The frame crops the photo to head and shoulders (Home and About) */
+:is(.home, .about) .photo {
   aspect-ratio: 4 / 5;
   border-radius: var(--radius);
   overflow: hidden;
 }
-.about .photo :is(p, figure, div) {
+:is(.home, .about) .photo :is(p, figure, div) {
   height: 100%;
   margin: 0;
 }
-.about .photo img {
+:is(.home, .about) .photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;

@@ -24,13 +24,19 @@ listing:
     fields: [image, date, title, description, categories]
 ---
 
-::: {.hero}
+::::: {.hero}
+::: {.photo}
+![](profile.jpg){fig-alt="Jyovika smiling, sitting on stone steps at night"}
+:::
+
+::: {.hero-text}
 # Which of 968,524 pandemic loans would you check first?
 
 I'm Jyovika, a data analyst in Melbourne. I work through questions like this one in R and Python.
 
 [See my answer](posts/ppp-fraud/ppp_fraud.qmd){.btn .btn-dark} [About me](about.qmd){.btn .btn-outline-dark}
 :::
+:::::
 
 ::: {.featured}
 ## Latest analysis
@@ -45,30 +51,19 @@ I'm Jyovika, a data analyst in Melbourne. I work through questions like this one
 ::: {#more}
 :::
 
-[All writing →](blog.qmd){.more-link}
+[See all posts](blog.qmd){.more-link}
 :::
 
 ::: {.toolkit}
 ## What I work with
 
-- **R**: tidyverse, ggplot2, Shiny
-- **Python**: pandas, matplotlib
+- **R** tidyverse, ggplot2, Shiny
+- **Python** pandas, matplotlib
 - **SQL**
 - **Git and GitHub**
-- **Quarto**: this whole site
+- **Quarto** including this site
 
-::: {.methods}
-Methods
-
-- difference-in-differences
-- fixed effects
-- event studies
-- regression
-- bootstrapping
-- hypothesis testing
-- time series
-- predictive modelling
-:::
+Methods I use: difference-in-differences, fixed effects, event studies, regression, bootstrapping, hypothesis testing, time series and predictive modelling.
 :::
 
 ::: {.off-clock}

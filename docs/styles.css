@@ -8,6 +8,8 @@
   --ink: #1a1a1a;
   --ink-2: #5a5a5a;
   --line: #e3e3df;
+  --accent: #1a1a1a;      /* links and the active menu item */
+  --table-head: #4f6d7a;  /* same slate as the charts */
   --radius: 16px;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -16,8 +18,8 @@
    Global Page Styling
 ===================================*/
 body {
-  background-color: #f8fafc;
-  color: #222;
+  background-color: var(--bg);
+  color: var(--ink);
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   line-height: 1.6;
 }
@@ -25,7 +27,7 @@ body {
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
   font-family: "Poppins", "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  color: #5E7452;              
+  color: var(--ink);
   letter-spacing: 0.2px;
   font-weight: 600;
 }
@@ -54,49 +56,33 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 500;
 }
 
-/* Soft, minimal TOC */
+/* "On this page" menu */
 nav[role="doc-toc"] {
   margin-top: 2rem;
-  padding-left: 0.3rem;
-  border-left: 1px solid #e3e8e2;   
-  font-size: 0.9rem;               
   line-height: 1.45;
-  color: #444;
 }
-
-/* TOC title ("On this page") */
-nav[role="doc-toc"] .toc-title {
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: #6c7a72;
+nav[role="doc-toc"] #toc-title {
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 0.4rem;
-  opacity: 0.8;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+  margin-bottom: 0.6rem;
 }
-
-/* TOC links */
-nav[role="doc-toc"] .nav-link {
-  display: block;
-  padding: 2px 0 2px 0.4rem;
-  font-size: 0.86rem;         
+.sidebar nav[role="doc-toc"] > ul a {
+  border-left: 2px solid var(--line);
+  padding-block: 4px;
   font-weight: 400;
-  color: #555;
-  text-decoration: none;
-  transition: color 0.15s ease;
+  color: var(--ink-2);
 }
-
-/* Hover state */
-nav[role="doc-toc"] .nav-link:hover {
-  color: #5E7452;
-  text-decoration: underline;
-  opacity: 0.85;
+.sidebar nav[role="doc-toc"] ul > li > a:hover,
+.sidebar nav[role="doc-toc"] ul > li > ul > li > a:hover {
+  color: var(--ink) !important;
 }
-
-/* Active/selected section */
-nav[role="doc-toc"] .nav-link.active {
-  color: #5E7452;
-  font-weight: 500;
+.sidebar nav[role="doc-toc"] ul > li > a.active,
+.sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
+  border-left: 2px solid var(--accent);
+  color: var(--accent) !important;
+  font-weight: 600;
 }
 
 /* Remove bullets */
@@ -166,7 +152,7 @@ nav[role="doc-toc"] ul {
   letter-spacing: -0.02em;
   max-width: 22ch;
   text-shadow: none;
-  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
 }
 
 /* Banner description, under the title */
@@ -197,13 +183,13 @@ nav[role="doc-toc"] ul {
    Links
 ===================================*/
 a {
-  color: #91B47C;
+  color: var(--accent);
   font-weight: 500;
+  text-underline-offset: 3px;
 }
 a:hover,
 a:focus {
-  color: #B9D9A8;
-  text-decoration: underline;
+  color: var(--ink-2);
 }
 
 /* ================================
@@ -211,35 +197,33 @@ a:focus {
 ===================================*/
 table,
 hr {
-  border-color: #90AE78;
+  border-color: var(--line);
 }
-thead {
-  background-color: #E5F0E0;
-}
-thead th {
-  color: #4F6340;
+/* !important beats the style block in ppp_fraud.qmd. It cannot beat kableExtra,
+   which writes its own !important: change those in row_spec() in each R post. */
+main .table thead th {
+  background-color: var(--table-head) !important;
+  color: #ffffff !important;
   font-weight: 600;
 }
 
 /* ================================
    Code
 ===================================*/
-code {
-  background: #eef6eb;
-  color: #324a2e;
-  padding: 3px 5px;
+code,
+p code:not(.sourceCode),
+li code:not(.sourceCode),
+td code:not(.sourceCode) {
+  background-color: var(--line);
+  color: var(--ink);
+  padding: 2px 5px;
   border-radius: 4px;
-  font-size: 0.92em;
+  font-size: 0.88em;
 }
 
 /* ================================
    Home page (index.qmd sets body-classes: home)
 ===================================*/
-.home,
-.writing {
-  background-color: var(--bg);
-}
-
 .home h1,
 .home h2 {
   color: var(--ink);
@@ -568,6 +552,62 @@ code {
 /* ================================
    Post pages (posts/_metadata.yml sets body-classes: post)
 ===================================*/
-.post {
-  background-color: var(--bg);
+.post main h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  letter-spacing: -0.02em;
+  border-bottom: 0;
+  margin-top: 3.5rem;
+}
+.post main h3 {
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+  margin-top: 2.25rem;
+}
+
+/* Shorter lines are easier to read; tables and charts keep the full column */
+.post main section > :is(p, ul, ol) {
+  max-width: 44rem;
+  line-height: 1.7;
+}
+
+/* Charts have a white background, so frame them as a card */
+.post main .figure-img {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Side-by-side charts: two per row, stacked on phones.
+   !important because the 50% width is written inline in the post */
+.post main .columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+}
+.post main .columns > .column {
+  width: auto !important;
+}
+
+.post .callout {
+  background: var(--surface);
+  border-radius: calc(var(--radius) - 4px);
+  overflow: hidden;
+}
+
+/* Nothing in a post may push the page wider than a phone screen:
+   wide tables scroll inside their own box and long links wrap */
+.post main :not(section):has(> .table) {
+  overflow-x: auto;
+}
+.post main a.uri {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .post main section > .table {
+    display: block;
+    overflow-x: auto;
+  }
 }

@@ -57,22 +57,10 @@ I'm Jyovika, a data analyst in Melbourne. I work through questions like this one
 ::: {.toolkit}
 ## What I work with
 
-- **R** tidyverse, ggplot2, Shiny
-- **Python** pandas, matplotlib
-- **SQL**
-- **Git and GitHub**
-- **Quarto** including this site
-
-Methods I use: difference-in-differences, fixed effects, event studies, regression, bootstrapping, hypothesis testing, time series and predictive modelling.
-:::
-
-::: {.off-clock}
-## Off the clock
-
-- Building: [LEGO set]
-- Cooking: [dish]
-- Rewatching: [series]
-- Training: [current goal]
+- **Languages** R, Python and SQL
+- **Packages** tidyverse, ggplot2, Shiny, pandas and matplotlib
+- **Tools** Quarto, Git and GitHub
+- **Methods** difference-in-differences, fixed effects, event studies, regression, bootstrapping, hypothesis testing, time series and predictive modelling
 :::
 
 ::: {.contact}

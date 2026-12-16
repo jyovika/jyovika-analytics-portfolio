@@ -32,14 +32,7 @@
     "href": "index.html#what-i-work-with",
     "title": "Which of 968,524 pandemic loans would you check first?",
     "section": "What I work with",
-    "text": "What I work with\n\nR tidyverse, ggplot2, Shiny\nPython pandas, matplotlib\nSQL\nGit and GitHub\nQuarto including this site\n\nMethods I use: difference-in-differences, fixed effects, event studies, regression, bootstrapping, hypothesis testing, time series and predictive modelling."
-  },
-  {
-    "objectID": "index.html#off-the-clock",
-    "href": "index.html#off-the-clock",
-    "title": "Which of 968,524 pandemic loans would you check first?",
-    "section": "Off the clock",
-    "text": "Off the clock\n\nBuilding: [LEGO set]\nCooking: [dish]\nRewatching: [series]\nTraining: [current goal]"
+    "text": "What I work with\n\nLanguages R, Python and SQL\nPackages tidyverse, ggplot2, Shiny, pandas and matplotlib\nTools Quarto, Git and GitHub\nMethods difference-in-differences, fixed effects, event studies, regression, bootstrapping, hypothesis testing, time series and predictive modelling"
   },
   {
     "objectID": "index.html#have-a-question-the-data-could-answer",

@@ -258,9 +258,6 @@ td code:not(.sourceCode) {
 .home .more {
   padding-block: 2rem 6rem;
 }
-.home .off-clock {
-  padding-block: 6rem;
-}
 .home .contact {
   padding-block: 5rem 6rem;
   border-top: 1px solid var(--line);
@@ -439,52 +436,26 @@ td code:not(.sourceCode) {
   position: absolute;
 }
 
-/* Toolkit: a dark band across the full window. The shadow paints the sides,
-   clip-path trims it above and below */
+/* Toolkit: heading on the left, a plain ruled list on the right */
 .home .toolkit {
-  --band: var(--ink);
-  background: var(--band);
-  color: var(--bg);
-  box-shadow: 0 0 0 100vmax var(--band);
-  clip-path: inset(0 -100vmax);
-  padding-block: 5rem;
-}
-.home .toolkit h2 {
-  color: inherit;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 1rem 4rem;
+  padding-block: 4rem 6rem;
 }
 .home .toolkit ul {
   list-style: none;
   padding: 0;
-  margin: 0 0 2.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 3.5rem;
-}
-.home .toolkit li strong {
-  display: block;
-  font-size: 1.5rem;
-  letter-spacing: -0.01em;
-}
-.home .toolkit > p {
-  max-width: 60ch;
   margin: 0;
 }
-
-/* Off the clock: heading on the left, a plain ruled list on the right */
-.home .off-clock {
+.home .toolkit li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 1rem 4rem;
-}
-.home .off-clock ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.home .off-clock li {
-  padding-block: 1rem;
+  grid-template-columns: 8rem 1fr;
+  padding-block: 1.1rem;
   border-bottom: 1px solid var(--line);
-  font-size: 1.15rem;
+}
+.home .toolkit li:first-child {
+  padding-top: 0.5rem;
 }
 
 /* "See all posts" link: ink colour, underline draws in on hover */
@@ -542,7 +513,10 @@ td code:not(.sourceCode) {
     gap: 2.5rem;
     padding-block: 2.5rem;
   }
-  .home .off-clock {
+  .home .toolkit {
+    grid-template-columns: 1fr;
+  }
+  .home .toolkit li {
     grid-template-columns: 1fr;
   }
   :is(.home, .about) .btn {

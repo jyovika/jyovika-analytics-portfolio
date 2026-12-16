@@ -9,42 +9,42 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "I turn messy public data into answers people can act on.",
+    "title": "Which of 968,524 pandemic loans would you check first?",
     "section": "",
-    "text": "data analyst · Melbourne\n\n\nCausal inference, fraud screening and dashboards in R and Python, written up plainly: what the data shows, and what it doesn’t.\nRead the latest analysis About me"
+    "text": "I’m Jyovika, a data analyst in Melbourne. I work through questions like this one in R and Python.\nSee my answer About me"
   },
   {
     "objectID": "index.html#latest-analysis",
     "href": "index.html#latest-analysis",
-    "title": "I turn messy public data into answers people can act on.",
+    "title": "Which of 968,524 pandemic loans would you check first?",
     "section": "Latest analysis",
     "text": "Latest analysis\n\n\n\n\n\n\n\n\n\n\nScreening PPP Loans for Fraud Red Flags\n\n\n\nPython\n\nfraud analytics\n\n\n\nA triage analysis of 968,524 US Paycheck Protection Program loans over $150k\n\n\n\n\n\nDec 7, 2026\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "index.html#more-analyses",
     "href": "index.html#more-analyses",
-    "title": "I turn messy public data into answers people can act on.",
+    "title": "Which of 968,524 pandemic loans would you check first?",
     "section": "More analyses",
     "text": "More analyses\n\n\n\n\n\n\n\n\n\n\nWho Actually Turns Up? Measuring Member Engagement from Event Registrations\n\n\n\nR\n\ndashboards\n\n\n\nAn industry placement case study: turning five years of ticketing exports into a person-level engagement model and an interactive dashboard\n\n\n\nNov 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nDid Closing Police Station Counters Increase Crime in Victoria?\n\n\n\nR\n\ncausal inference\n\npublic policy\n\n\n\nA difference-in-differences analysis of Victoria Police’s 2023-24 reception hour reductions across 34 LGAs\n\n\n\nNov 16, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nHow Busy Are Melbourne’s CBD Crossings? A Statistical Deep Dive\n\n\n\nR\n\nstatistics\n\n\n\nModelling pedestrian flows at Southern Cross, Flinders Street, and QV Melbourne using probability models, bootstrapping, and confidence intervals.\n\n\n\nDec 2, 2025\n\n\n\n\n\n\n\n\n\n\n\n\n\nDo Fast Pit Stops Win F1 Races - or Is It Just Hype?\n\n\n\nR\n\nstatistics\n\nsport\n\n\n\nAn R-powered exploration of Formula 1 performance, lap times, and insights.\n\n\n\nNov 30, 2025\n\n\n\n\n\n\nNo matching items\n\nAll writing →"
   },
   {
     "objectID": "index.html#what-i-work-with",
     "href": "index.html#what-i-work-with",
-    "title": "I turn messy public data into answers people can act on.",
+    "title": "Which of 968,524 pandemic loans would you check first?",
     "section": "What I work with",
     "text": "What I work with\n\nR: tidyverse, ggplot2, Shiny\nPython: pandas, matplotlib\nSQL\nGit and GitHub\nQuarto: this whole site\n\n\nMethods\n\ndifference-in-differences\nfixed effects\nevent studies\nregression\nbootstrapping\nhypothesis testing\ntime series\npredictive modelling"
   },
   {
     "objectID": "index.html#off-the-clock",
     "href": "index.html#off-the-clock",
-    "title": "I turn messy public data into answers people can act on.",
+    "title": "Which of 968,524 pandemic loans would you check first?",
     "section": "Off the clock",
     "text": "Off the clock\n\nBuilding: [LEGO set]\nCooking: [dish]\nRewatching: [series]\nTraining: [current goal]"
   },
   {
     "objectID": "index.html#have-a-question-the-data-could-answer",
     "href": "index.html#have-a-question-the-data-could-answer",
-    "title": "I turn messy public data into answers people can act on.",
+    "title": "Which of 968,524 pandemic loans would you check first?",
     "section": "Have a question the data could answer?",
     "text": "Have a question the data could answer?\nI’m finishing my Master of Business Analytics at Monash and looking for analyst work in Melbourne.\nEmail me Connect on LinkedIn"
   },
@@ -333,7 +333,7 @@
     "href": "about.html",
     "title": "Hi, I’m Jyovika.",
     "section": "",
-    "text": "I am a data analyst based in Melbourne, completing a Master of Business Analytics at Monash University (expected July 2027). Before that I studied Economics at Fergusson College, Pune, which is where I got hooked on using data to answer real questions about policy, health and business.\nI care about getting the method right and then explaining the result plainly: what the data shows, how confident we can be, and what it does not tell us.\nEmail me LinkedIn GitHub"
+    "text": "I am a data analyst based in Melbourne, completing a Master of Business Analytics at Monash University (expected July 2027). Before that I studied Economics at Fergusson College, Pune, which is where I got hooked on using data to answer real questions about policy, health and business.\nMy most recent projects are about fraud and public policy: which pandemic loans deserve a closer look, and whether closing police station counters affected crime in Victoria.\nEmail me LinkedIn GitHub"
   },
   {
     "objectID": "about.html#experience",

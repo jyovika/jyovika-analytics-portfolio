@@ -1,6 +1,6 @@
 ---
 title: "Writing"
-description: "Analyses on public data, each with the code and the caveats."
+description: "Questions I've worked through in R and Python."
 image: "main-banner.jpg"
 body-classes: writing
 listing:

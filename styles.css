@@ -1,3 +1,6 @@
+/* Load the font for everyone, not only people who have it installed */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 /* ================================
    Colour and shape tokens
    Neutral for now: the pastel or blocks theme will change these values.
@@ -26,10 +29,17 @@ body {
 
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Poppins", "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   color: var(--ink);
   letter-spacing: 0.2px;
   font-weight: 600;
+}
+
+/* Clear outline on whatever the keyboard is on. !important beats Bootstrap,
+   which swaps the outline for a faint glow */
+:focus-visible {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 3px;
 }
 
 /* ================================
@@ -254,14 +264,6 @@ td code:not(.sourceCode) {
   flex-direction: column;
   justify-content: center;
   padding-block: 3rem;
-}
-
-.home .hero > p:first-child {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink-2);
-  margin-bottom: 1rem;
 }
 
 .home .hero h1 {

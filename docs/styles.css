@@ -1,20 +1,22 @@
 /* Load the font for everyone, not only people who have it installed */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap");
 
 /* ================================
-   Colour and shape tokens
-   Neutral for now: the pastel or blocks theme will change these values.
+   Colour and shape tokens: change the look of the whole site here
 ===================================*/
 :root {
-  --bg: #f7f7f5;
-  --surface: #ffffff;
-  --ink: #1a1a1a;
-  --ink-2: #5a5a5a;
-  --line: #e3e3df;
-  --accent: #1a1a1a;      /* links and the active menu item */
-  --highlight: #ffe58a;   /* marker stroke on card titles */
+  --bg: #d6ddcd;          /* sage page background */
+  --surface: #ffffff;     /* cards, charts and tables */
+  --ink: #1c1c1c;
+  --ink-2: #3c4637;       /* quieter text */
+  --line: #1c1c1c;        /* outlines and dividers */
+  --accent: #1c1c1c;      /* links and the active section in a post's menu */
+  --highlight: #f4c76a;   /* marigold: main button, tags, current page, marker */
   --table-head: #4f6d7a;  /* same slate as the charts */
-  --radius: 16px;
+  --radius: 10px;
+  --radius-small: 6px;    /* tags */
+  --shadow: 6px 6px 0 var(--ink);
+  --font: "Schibsted Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -24,16 +26,26 @@
 body {
   background-color: var(--bg);
   color: var(--ink);
-  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: var(--font);
   line-height: 1.6;
 }
 
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: var(--font);
   color: var(--ink);
-  letter-spacing: 0.2px;
   font-weight: 600;
+}
+h1,
+h2,
+.navbar .navbar-title,
+.quarto-title-banner .quarto-title .title {
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+h3 {
+  font-weight: 800;
 }
 
 /* Clear outline on whatever the keyboard is on. !important beats Bootstrap,
@@ -66,8 +78,10 @@ div.quarto-post .listing-categories .listing-category {
 .quarto-grid-item .listing-categories .listing-category,
 div.quarto-post .listing-categories .listing-category {
   font-size: 0.8rem;
-  color: var(--ink-2);
-  border-color: var(--line);
+  color: var(--ink);
+  background: var(--highlight);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-small);
 }
 
 /* Callout Title */
@@ -84,6 +98,9 @@ nav[role="doc-toc"] {
 }
 nav[role="doc-toc"] #toc-title {
   font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--ink-2);
   margin-bottom: 0.6rem;
 }
@@ -115,26 +132,32 @@ nav[role="doc-toc"] ul {
 ===================================*/
 .navbar {
   background-color: var(--bg);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--line);
 }
 .navbar a {
   color: var(--ink) !important;
 }
-.navbar .navbar-title {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
 .navbar .nav-link {
-  border-radius: 999px;
+  border: 2px solid transparent;
+  border-radius: 8px;
   padding-inline: 0.9rem !important;
-  transition: background-color 160ms var(--ease);
+  font-weight: 700;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
 }
 .navbar .nav-link.active {
-  background-color: var(--line);
+  background-color: var(--highlight);
+  border-color: var(--line);
 }
 @media (hover: hover) and (pointer: fine) {
   .navbar .nav-link:hover {
-    background-color: var(--line);
+    background-color: var(--highlight);
+    border-color: var(--line);
+  }
+  /* The highlight follows the mouse: the current page gives it up while
+     another link is hovered, then takes it back */
+  .navbar:has(.nav-link:hover) .nav-link.active:not(:hover) {
+    background-color: transparent;
+    border-color: transparent;
   }
 }
 
@@ -166,9 +189,7 @@ nav[role="doc-toc"] ul {
 .quarto-title-banner .title {
   color: #ffffff !important;
   font-size: clamp(2.2rem, 4.5vw, 3.6rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  line-height: 1.02;
   max-width: 22ch;
   text-shadow: none;
   padding-bottom: 0.75rem;
@@ -182,16 +203,16 @@ nav[role="doc-toc"] ul {
   margin-top: 0.75rem;
 }
 
-/* Tags under the title: pills like the Writing page */
+/* Tags under the title, same as on the cards */
 .quarto-title-banner .quarto-categories {
   gap: 6px;
   margin-top: 1.25rem;
 }
 .quarto-title-banner .quarto-categories .quarto-category {
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  color: #ffffff;
+  background: var(--highlight);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-small);
+  color: var(--ink);
   font-size: 0.8rem;
   text-transform: none;
   padding: 0.25rem 0.75rem;
@@ -225,6 +246,18 @@ main .table thead th {
   color: #ffffff !important;
   font-weight: 600;
 }
+.post main .table {
+  --bs-table-bg: var(--surface);
+  background: var(--surface);
+  border: 2px solid var(--line);
+}
+.table > :not(caption) > * > * {
+  border-color: #d5d9d0;
+}
+.table caption,
+figcaption {
+  color: var(--ink-2) !important;
+}
 
 /* ================================
    Code
@@ -233,7 +266,7 @@ code,
 p code:not(.sourceCode),
 li code:not(.sourceCode),
 td code:not(.sourceCode) {
-  background-color: var(--line);
+  background-color: var(--surface);
   color: var(--ink);
   padding: 2px 5px;
   border-radius: 4px;
@@ -248,7 +281,6 @@ td code:not(.sourceCode) {
 :is(.home, .about) h2 {
   color: var(--ink);
   border-bottom: 0;
-  letter-spacing: -0.02em;
 }
 
 /* Sections are told apart by layout and colour, not by a line between each */
@@ -260,11 +292,12 @@ td code:not(.sourceCode) {
 }
 .home .contact {
   padding-block: 5rem 6rem;
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--line);
 }
 
 :is(.home, .about) h2 {
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1;
   margin: 0 0 1.75rem;
 }
 
@@ -284,11 +317,11 @@ td code:not(.sourceCode) {
 }
 
 .home .hero h1 {
-  font-size: clamp(2.6rem, 5.2vw, 4.2rem);
-  line-height: 1.05;
+  font-size: clamp(2.6rem, 5vw, 4.3rem);
+  line-height: 1;
   margin-top: 0;
   text-wrap: balance;
-  max-width: 16ch;
+  max-width: 17ch;
   margin-bottom: 1.25rem;
 }
 
@@ -299,34 +332,33 @@ td code:not(.sourceCode) {
   margin-bottom: 2rem;
 }
 
-/* Buttons: pill shape, press in on click */
+/* Buttons: outlined blocks that lift on hover and press flat on click */
 :is(.home, .about) .btn {
-  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
   padding: 0.75rem 1.4rem;
-  font-weight: 600;
-  margin: 0 0.4rem 0.5rem 0;
-  transition: transform 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease);
+  font-weight: 800;
+  margin: 0 0.7rem 0.7rem 0;
+  transition: transform 140ms var(--ease), box-shadow 140ms var(--ease), background-color 160ms var(--ease);
 }
 :is(.home, .about) .btn-dark {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
-}
-:is(.home, .about) .btn-outline-dark {
-  color: var(--ink);
-  border-color: var(--ink);
-}
-:is(.home, .about) .btn:active {
-  transform: scale(0.97);
+  background: var(--highlight);
 }
 
 /* Post cards (home "more" listing and the Writing page) */
 .home .quarto-grid-item,
 .writing .quarto-grid-item {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
   overflow: hidden;
+}
+:is(.home, .writing) .quarto-grid-item .card-img-top {
+  border-bottom: 2px solid var(--line);
 }
 
 /* Hover: a marker stroke sweeps across the title, line by line.
@@ -380,11 +412,13 @@ td code:not(.sourceCode) {
   gap: 0 2.5rem;
   padding: 0;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
   overflow: hidden;
 }
 .home #listing-featured .thumbnail {
+  border-right: 2px solid var(--line);
   grid-area: thumb;
   margin: 0;
   overflow: hidden;
@@ -452,7 +486,7 @@ td code:not(.sourceCode) {
   display: grid;
   grid-template-columns: 8rem 1fr;
   padding-block: 1.1rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--line);
 }
 .home .toolkit li:first-child {
   padding-top: 0.5rem;
@@ -484,13 +518,17 @@ td code:not(.sourceCode) {
 
 /* Hover effects only on devices with a real pointer */
 @media (hover: hover) and (pointer: fine) {
-  :is(.home, .about) .btn-dark:hover {
-    background: var(--ink-2);
-    border-color: var(--ink-2);
+  :is(.home, .about) .btn:hover {
+    background: var(--highlight);
+    border-color: var(--line);
+    color: var(--ink);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow);
   }
-  :is(.home, .about) .btn-outline-dark:hover {
-    background: var(--ink);
-    color: var(--bg);
+  /* The highlight follows the mouse here too: the main button gives it up
+     while its neighbour is hovered */
+  :is(.home, .about) p:has(.btn:hover) .btn-dark:not(:hover) {
+    background: var(--surface);
   }
   .home .more-link:hover {
     background-size: 100% 1.5px;
@@ -499,6 +537,15 @@ td code:not(.sourceCode) {
   .home #listing-featured .quarto-post:hover .listing-title a {
     background-size: 100% 85%;
   }
+}
+
+/* After the hover rules, so a click wins over the lift */
+:is(.home, .about) .btn:active {
+  background: var(--highlight);
+  border-color: var(--line);
+  color: var(--ink);
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -527,6 +574,10 @@ td code:not(.sourceCode) {
     grid-template-columns: 1fr;
     grid-template-areas: "thumb" "body" "meta";
   }
+  .home #listing-featured .thumbnail {
+    border-right: 0;
+    border-bottom: 2px solid var(--line);
+  }
   .home #listing-featured .thumbnail-image {
     min-height: 200px;
   }
@@ -543,7 +594,7 @@ td code:not(.sourceCode) {
 ===================================*/
 .nav-footer {
   background-color: var(--bg);
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--line);
   color: var(--ink-2);
   font-size: 0.9rem;
 }
@@ -557,14 +608,13 @@ td code:not(.sourceCode) {
 .writing .quarto-title h1.title {
   color: var(--ink);
   font-size: clamp(2.4rem, 5vw, 3.8rem);
-  letter-spacing: -0.02em;
 }
 .writing .quarto-title .description {
   font-size: 1.2rem;
   color: var(--ink-2);
 }
 
-/* Category pills: moved above the cards by the script in blog.qmd,
+/* Category buttons: moved above the cards by the script in blog.qmd,
    so the now-empty right-hand margin is hidden */
 .writing #quarto-margin-sidebar {
   display: none;
@@ -582,25 +632,27 @@ td code:not(.sourceCode) {
 }
 .writing .quarto-listing-category .category {
   padding: 0.4rem 0.95rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 8px;
   font-size: 0.85rem;
+  font-weight: 700;
   color: var(--ink);
   cursor: pointer;
-  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+  transition: background-color 160ms var(--ease);
 }
 .writing .quarto-listing-category .category.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
+  background: var(--highlight);
 }
 .writing .quarto-category-count {
   color: inherit;
-  opacity: 0.6;
 }
 @media (hover: hover) and (pointer: fine) {
-  .writing .quarto-listing-category .category:not(.active):hover {
-    background: var(--line);
+  .writing .quarto-listing-category .category:hover {
+    background: var(--highlight);
+  }
+  .writing .quarto-listing-category:has(.category:hover) .category.active:not(:hover) {
+    background: var(--surface);
   }
 }
 
@@ -609,7 +661,6 @@ td code:not(.sourceCode) {
 ===================================*/
 .post main h2 {
   font-size: clamp(1.6rem, 2.6vw, 2rem);
-  letter-spacing: -0.02em;
   border-bottom: 0;
   margin-top: 3.5rem;
 }
@@ -627,8 +678,8 @@ td code:not(.sourceCode) {
 
 /* Charts have a white background, so frame them as a card */
 .post main .figure-img {
-  background: #ffffff;
-  border: 1px solid var(--line);
+  background: var(--surface);
+  border: 2px solid var(--line);
   border-radius: var(--radius);
   padding: 1rem;
   max-width: 100%;
@@ -648,7 +699,8 @@ td code:not(.sourceCode) {
 
 .post .callout {
   background: var(--surface);
-  border-radius: calc(var(--radius) - 4px);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -690,7 +742,9 @@ td code:not(.sourceCode) {
 /* The frame crops the photo to head and shoulders (Home and About) */
 :is(.home, .about) .photo {
   aspect-ratio: 4 / 5;
+  border: 2px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
   overflow: hidden;
 }
 :is(.home, .about) .photo :is(p, figure, div) {
@@ -708,7 +762,7 @@ td code:not(.sourceCode) {
 
 .about main > section {
   padding-block: 4rem;
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--line);
 }
 .about h3 {
   font-size: 1.25rem;
@@ -716,7 +770,7 @@ td code:not(.sourceCode) {
   margin: 0 0 0.35rem;
 }
 
-/* Timeline: a line down the left with a dot per job, filled for the current one */
+/* Timeline: a line down the left with a square per job, filled for the current one */
 .about .job {
   position: relative;
   display: grid;
@@ -734,12 +788,12 @@ td code:not(.sourceCode) {
   top: 5px;
   width: 16px;
   height: 16px;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  background: var(--bg);
+  border: 3px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
 }
 .about .job.current::before {
-  background: var(--accent);
+  background: var(--highlight);
 }
 .about .job:not(:last-child)::after {
   content: "";
@@ -771,8 +825,9 @@ td code:not(.sourceCode) {
 }
 .about .tile {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
   padding: 1.5rem;
 }
 .about .tile p {
@@ -789,8 +844,9 @@ td code:not(.sourceCode) {
 }
 .about .tile li {
   padding: 0.3rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  background: var(--highlight);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-small);
   font-size: 0.9rem;
 }
 .about main > section:last-of-type > p {

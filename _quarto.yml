@@ -16,6 +16,9 @@ website:
         href: blog.qmd
       - text: "About"
         href: about.qmd
+      - text: "CV"
+        href: Jyovika_Aswale_CV.pdf
+        target: _blank
     right:
       - icon: github
         href: https://github.com/jyovika

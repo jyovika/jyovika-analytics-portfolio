@@ -157,7 +157,7 @@ did_est %>%
     full_width = FALSE,
     position = "center",
     font_size = 14) %>%
-  row_spec(0, bold = TRUE, color = "white", background = "#4F6D7A")
+  row_spec(0, bold = TRUE, color = "white", background = "#2F5468")
 ```
 
 ## Checking the Key Assumption
@@ -179,7 +179,7 @@ event_est %>%
   geom_hline(yintercept = 0, colour = "grey40") +
   geom_vline(xintercept = 2023.5, linetype = "dashed", colour = "grey40") +
   geom_pointrange(aes(ymin = to_pct(conf.low), ymax = to_pct(conf.high)),
-                  colour = "#4F6D7A") +
+                  colour = "#2F5468") +
   scale_x_continuous(breaks = 2017:2026) +
   labs(
     title = "Gap between treatment and control LGAs, relative to 2023",
@@ -230,7 +230,7 @@ offence_summary %>%
     position = "center",
     font_size = 14
   ) %>%
-  row_spec(0, bold = TRUE, color = "white", background = "#4F6D7A")
+  row_spec(0, bold = TRUE, color = "white", background = "#2F5468")
 ```
 
 Only burglary shows a clear change: treated LGAs recorded about `r round(burglary$pct, 1)`% more burglaries and break-ins than the control trend would predict (p = `r round(burglary$p.value, 3)`). Theft, assault, robbery and disorderly conduct are all statistically indistinguishable from zero, with wide intervals. The overall increase therefore looks concentrated in property crime rather than violence or public order.

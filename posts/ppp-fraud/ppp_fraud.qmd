@@ -17,7 +17,7 @@ execute:
 ```{=html}
 <style>
 /* Match the kableExtra tables in the other posts: slate header, striped rows. */
-main .table thead th { background-color: #4F6D7A; color: #ffffff; font-weight: 700; }
+main .table thead th { background-color: #2F5468; color: #ffffff; font-weight: 700; }
 main .table > tbody > tr:nth-of-type(odd) > * { --bs-table-bg-type: rgba(0, 0, 0, 0.05); }
 /* The site anchors banners to the bottom, which cuts off the sign on wide screens. */
 #title-block-header .quarto-title-banner { background-position: right center !important; }
@@ -218,7 +218,7 @@ bands = per_job.groupby("band", observed=True).agg(
 # Styled like ggplot's theme_minimal, which the site's R posts use.
 plt.rcParams["font.family"] = "Arial"
 fig, ax = plt.subplots(figsize=(7, 4.5))
-bars = ax.bar(bands.index.astype(str), bands["charge_off_rate"], color="#4F6D7A")
+bars = ax.bar(bands.index.astype(str), bands["charge_off_rate"], color="#2F5468")
 ax.bar_label(bars, labels=[f"{n:,}" for n in bands["loans"]], padding=3, color="#4D4D4D")
 ax.yaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=0))
 ax.margins(y=0.1)

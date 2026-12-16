@@ -180,8 +180,8 @@ driver_race_df %>%
   ggplot(aes(best_pit_sec)) +
   
   geom_density(
-    fill = "#A3CEC8",       
-    color = "#2E7C73",     
+    fill = "#74916F",       
+    color = "#2F5468",     
     linewidth = 1.2,
     alpha = 0.6
     ) +
@@ -195,14 +195,14 @@ driver_race_df %>%
   
   theme_minimal(base_size = 13) +
   theme(
-    plot.title = element_text(face = "bold", size = 15, color = "#2E7C73"),
-    plot.subtitle = element_text(size = 11, margin = margin(b = 6), color = "#35524A"),
+    plot.title = element_text(face = "bold", size = 15, color = "#1C1C1C"),
+    plot.subtitle = element_text(size = 11, margin = margin(b = 6), color = "#3C4637"),
     
-    axis.title.x = element_text(margin = margin(t = 8), color = "#35524A"),
-    axis.title.y = element_text(margin = margin(r = 8), color = "#35524A"),
-    axis.text   = element_text(color = "#4A675A"),
+    axis.title.x = element_text(margin = margin(t = 8), color = "#3C4637"),
+    axis.title.y = element_text(margin = margin(r = 8), color = "#3C4637"),
+    axis.text   = element_text(color = "#3C4637"),
     
-    panel.grid.major.y = element_line(color = "#DDE7E4", linewidth = 0.3),
+    panel.grid.major.y = element_line(color = "#E4E7DF", linewidth = 0.3),
     
     plot.margin = margin(10,10,10,10))
 
@@ -232,7 +232,7 @@ tidy(model_f1, conf.int = TRUE) %>%
     position = "center",
     font_size = 14
   ) %>%
-  row_spec(0, bold = TRUE, color = "white", background = "#4F6D7A")
+  row_spec(0, bold = TRUE, color = "white", background = "#2F5468")
 
 ```
 
@@ -245,8 +245,8 @@ driver_race_df %>%
   geom_smooth(
     method = "lm",
     se = TRUE,
-    color = "#2E7C73",          
-    fill  = "#A3CEC8",           
+    color = "#2F5468",          
+    fill  = "#74916F",           
     linewidth = 1.35
     ) +
   
@@ -270,18 +270,18 @@ driver_race_df %>%
   
   theme_minimal(base_size = 13) +
   theme(
-    plot.title = element_text(face = "bold", size = 15, color = "#2E7C73"),
-    plot.subtitle = element_text(size = 11, margin = margin(b = 6), color = "#35524A"),
-    plot.caption = element_text(hjust = 0, size = 9, colour = "#557A73"),
+    plot.title = element_text(face = "bold", size = 15, color = "#1C1C1C"),
+    plot.subtitle = element_text(size = 11, margin = margin(b = 6), color = "#3C4637"),
+    plot.caption = element_text(hjust = 0, size = 9, colour = "#3C4637"),
     
     panel.grid.minor = element_blank(),
     panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_line(color = "#DDE7E4", linewidth = 0.3),
+    panel.grid.major.y = element_line(color = "#E4E7DF", linewidth = 0.3),
     
-    axis.title.x = element_text(margin = margin(t = 8), color = "#35524A"),
-    axis.title.y = element_text(margin = margin(r = 8), color = "#35524A"),
+    axis.title.x = element_text(margin = margin(t = 8), color = "#3C4637"),
+    axis.title.y = element_text(margin = margin(r = 8), color = "#3C4637"),
     
-    axis.text = element_text(color = "#4A675A"),
+    axis.text = element_text(color = "#3C4637"),
     plot.margin = margin(10,10,10,10))
 
 
@@ -329,7 +329,7 @@ boot_results %>%
     position = "center",
     font_size = 14
   ) %>%
-  row_spec(0, bold = TRUE, color = "white", background = "#4F6D7A")
+  row_spec(0, bold = TRUE, color = "white", background = "#2F5468")
 
 ```
 
@@ -339,13 +339,13 @@ boot_results %>%
   
   geom_histogram(
   bins = 40,
-  fill = "#A3CEC8",
-  color = "#35524A",
+  fill = "#74916F",
+  color = "#2F5468",
   alpha = 0.73
   ) +
   geom_vline(
   aes(xintercept = mean(beta_pit)),
-  color = "#E57F84",    
+  color = "#1C1C1C",
   linewidth = 1.4
   ) +
   labs(
@@ -356,16 +356,16 @@ boot_results %>%
     ) +
   theme_minimal(base_size = 13) +
   theme(
-    plot.title = element_text(face = "bold", size = 15, color = "#2E7C73"),
-    plot.subtitle = element_text(size = 11, margin = margin(b = 6), color = "#35524A"),
+    plot.title = element_text(face = "bold", size = 15, color = "#1C1C1C"),
+    plot.subtitle = element_text(size = 11, margin = margin(b = 6), color = "#3C4637"),
     plot.caption = element_text(hjust = 0, size = 9),
     
-    axis.title.x = element_text(margin = margin(t = 8), color = "#35524A"),
-    axis.title.y = element_text(margin = margin(r = 8), color = "#35524A"),
-    axis.text   = element_text(color = "#4A675A"),
+    axis.title.x = element_text(margin = margin(t = 8), color = "#3C4637"),
+    axis.title.y = element_text(margin = margin(r = 8), color = "#3C4637"),
+    axis.text   = element_text(color = "#3C4637"),
     
     panel.grid.minor = element_blank(),
-    panel.grid.major.y = element_line(color = "#DDE7E4", linewidth = 0.3),
+    panel.grid.major.y = element_line(color = "#E4E7DF", linewidth = 0.3),
     panel.grid.major.x = element_blank())
 
 ```
@@ -397,7 +397,7 @@ season_effects %>%
     position = "center",
     font_size = 14
     ) %>%
-  row_spec(0, bold = TRUE, color = "white", background = "#4F6D7A")
+  row_spec(0, bold = TRUE, color = "white", background = "#2F5468")
 
 
 ```
@@ -407,12 +407,12 @@ season_effects %>%
 season_effects %>%
   ggplot(aes(x = factor(year), y = beta_pit, group = 1)) +
 
-  geom_area(fill = "#A3CEC8", alpha = 0.35) +
+  geom_area(fill = "#74916F", alpha = 0.35) +
 
-  geom_line(color = "#2E7C73", linewidth = 1.6) +
+  geom_line(color = "#2F5468", linewidth = 1.6) +
 
   geom_point(size = 4,
-             color = "#2E7C73", fill = "white",
+             color = "#2F5468", fill = "white",
              shape = 21, stroke = 1.2) +
   labs(
     title = "How costly is pit-lane time across seasons?",
@@ -422,14 +422,14 @@ season_effects %>%
   ) +
   theme_minimal(base_size = 13) +
   theme(
-    plot.title = element_text(face = "bold", size = 16, color = "#2E7C73"),
-    plot.subtitle = element_text(margin = margin(b = 10), color = "#35524A"),
-    axis.title.x = element_text(margin = margin(t = 6), color = "#35524A"),
-    axis.title.y = element_text(margin = margin(r = 6), color = "#35524A"),
-    axis.text = element_text(color = "#4A675A"),
+    plot.title = element_text(face = "bold", size = 16, color = "#1C1C1C"),
+    plot.subtitle = element_text(margin = margin(b = 10), color = "#3C4637"),
+    axis.title.x = element_text(margin = margin(t = 6), color = "#3C4637"),
+    axis.title.y = element_text(margin = margin(r = 6), color = "#3C4637"),
+    axis.text = element_text(color = "#3C4637"),
     panel.grid.minor = element_blank(),
     panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_line(color = "#DDE7E4", linewidth = 0.3),
+    panel.grid.major.y = element_line(color = "#E4E7DF", linewidth = 0.3),
     plot.margin = margin(10,10,10,10))
 ```
 
@@ -458,7 +458,7 @@ team_sensitivity %>%
     position = "center",
     font_size = 14
   ) %>%
-  row_spec(0, bold = TRUE, color = "white", background = "#4F6D7A")%>% 
+  row_spec(0, bold = TRUE, color = "white", background = "#2F5468")%>% 
   scroll_box(height = "300px") 
 
 ```
@@ -479,7 +479,8 @@ team_sensitivity %>%
     y = "Sensitivity to pit stop time") +
   theme_minimal(base_size = 13) +
   theme(
-    axis.text.y = element_text(size = 11, face="bold", colour="#35524A"),
+    axis.text.y = element_text(size = 11, face="bold", colour="#3C4637"),
+    plot.title.position = "plot",
     plot.title   = element_text(face = "bold"),
     axis.title.y = element_text(face = "bold"),
     panel.grid.minor = element_blank(),

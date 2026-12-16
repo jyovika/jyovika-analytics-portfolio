@@ -57,9 +57,9 @@ library(scales)
 set.seed(355435)
 
 cross_cols <- c(
-"Flinders Street" = "#766153",
-"QV Melbourne" = "#718f94",
-"Southern Cross"  = "#717744")
+"Flinders Street" = "#D3C193",
+"QV Melbourne" = "#2F5468",
+"Southern Cross"  = "#74916F")
 
 ```
 
@@ -89,7 +89,7 @@ To get a feel for how each location behaves, I plotted boxplots and density curv
 #| label: fig-boxplot
 #| fig-cap: "Pedestrian counts by crossing."
 ggplot(pedestrian_long, aes(x = crossing, y = count, fill = crossing)) +
-  geom_boxplot(outlier.shape = NA, alpha = 0.8) +
+  geom_boxplot(outlier.shape = NA, colour = "#1C1C1C") +
   scale_fill_manual(values = cross_cols) +
   labs(x = NULL, y = "Count per interval") +
   theme_minimal() +
@@ -104,7 +104,7 @@ ggplot(pedestrian_long, aes(x = crossing, y = count, fill = crossing)) +
 #| label: fig-density
 #| fig-cap: "Distribution of pedestrian counts by crossing."
 ggplot(pedestrian_long, aes(x = count, fill = crossing)) +
-  geom_density(alpha = 0.35) +
+  geom_density(colour = "#1C1C1C", linewidth = 0.4) +
   facet_wrap(~ crossing, scales = "fixed") +
   scale_fill_manual(values = cross_cols) +
   labs(x = "Count", y = "Density") +
@@ -141,8 +141,8 @@ pedestrian_long %>%
     bootstrap_options = c("striped", "hover", "condensed", "responsive"),
     full_width = FALSE
   ) %>%
-  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#598392") %>%
-  column_spec(1, bold = TRUE, color = "#004D40")
+  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#2F5468") %>%
+  column_spec(1, bold = TRUE, color = "#1C1C1C")
 ```
 
 At this stage it already felt like QV Melbourne was in a different league. It is not just busy. It is volatile. That volatility becomes important once we start modelling.
@@ -236,8 +236,8 @@ mle_fits  %>%
     bootstrap_options = c("striped", "hover", "condensed", "responsive"),
     full_width = FALSE,
     position = "center") %>%
-  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#598392") %>%
-  column_spec(1, bold = TRUE, color = "#004D40")
+  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#2F5468") %>%
+  column_spec(1, bold = TRUE, color = "#1C1C1C")
 ```
 
 To validate these choices visually, I used QQ plots.
@@ -256,12 +256,13 @@ qL <- qlnorm(p, meanlog = fit_sc_logn$estimate["meanlog"], sdlog = fit_sc_logn$e
 qG <- qgamma(p, shape = fit_sc_gamma$estimate["shape"], rate = fit_sc_gamma$estimate["rate"])
 
 plot(qN, x, xlab = "Theoretical quantiles", ylab = "Empirical quantiles",
-     main = "Southern Cross", pch = 16, col = "#8F250C", cex = 0.8)
-points(qL, x, pch = 16, col = "#9cb380", cex = 0.8)
-points(qG, x, pch = 16, col = "#124559", cex = 0.8)
+     main = "Southern Cross", pch = 21, bg = "#2F5468", col = "#1C1C1C", lwd = 0.4, cex = 0.8)
+points(qL, x, pch = 21, bg = "#74916F", col = "#1C1C1C", lwd = 0.4, cex = 0.8)
+points(qG, x, pch = 21, bg = "#D3C193", col = "#1C1C1C", lwd = 0.4, cex = 0.8)
 abline(0, 1, lty = 2)
 legend("topleft", legend = c("Normal", "Lognormal", "Gamma"),
-       col = c("#8F250C", "#9cb380", "#124559"), pch = 16, bty = "n", cex = 0.8)
+       pt.bg = c("#2F5468", "#74916F", "#D3C193"), col = "#1C1C1C", pt.lwd = 0.4,
+       pch = 21, bty = "n", cex = 0.8)
 
 # Flinders Street
 x <- sort(fl); n <- length(x); p <- (seq_len(n) - 0.5) / n
@@ -270,9 +271,9 @@ qL <- qlnorm(p, meanlog = fit_fl_logn$estimate["meanlog"], sdlog = fit_fl_logn$e
 qG <- qgamma(p, shape = fit_fl_gamma$estimate["shape"], rate = fit_fl_gamma$estimate["rate"])
 
 plot(qN, x, xlab = "Theoretical quantiles", ylab = "Empirical quantiles",
-     main = "Flinders Street", pch = 16, col = "#8F250C", cex = 0.8)
-points(qL, x, pch = 16, col = "#9cb380", cex = 0.8)
-points(qG, x, pch = 16, col = "#124559", cex = 0.8)
+     main = "Flinders Street", pch = 21, bg = "#2F5468", col = "#1C1C1C", lwd = 0.4, cex = 0.8)
+points(qL, x, pch = 21, bg = "#74916F", col = "#1C1C1C", lwd = 0.4, cex = 0.8)
+points(qG, x, pch = 21, bg = "#D3C193", col = "#1C1C1C", lwd = 0.4, cex = 0.8)
 abline(0, 1, lty = 2)
 
 # QV Melbourne 
@@ -282,9 +283,9 @@ qL <- qlnorm(p, meanlog = fit_qv_logn$estimate["meanlog"], sdlog = fit_qv_logn$e
 qG <- qgamma(p, shape = fit_qv_gamma$estimate["shape"], rate = fit_qv_gamma$estimate["rate"])
 
 plot(qN, x, xlab = "Theoretical quantiles", ylab = "Empirical quantiles",
-     main = "QV Melbourne", pch = 16, col = "#8F250C", cex = 0.8)
-points(qL, x, pch = 16, col = "#9cb380", cex = 0.8)
-points(qG, x, pch = 16, col = "#124559", cex = 0.8)
+     main = "QV Melbourne", pch = 21, bg = "#2F5468", col = "#1C1C1C", lwd = 0.4, cex = 0.8)
+points(qL, x, pch = 21, bg = "#74916F", col = "#1C1C1C", lwd = 0.4, cex = 0.8)
+points(qG, x, pch = 21, bg = "#D3C193", col = "#1C1C1C", lwd = 0.4, cex = 0.8)
 abline(0, 1, lty = 2)
 
 ```
@@ -314,8 +315,8 @@ pedestrian_long %>%
   kable_styling(
     bootstrap_options = c("striped", "hover", "condensed", "responsive"),
     full_width = FALSE) %>%
-  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#598392") %>%
-  column_spec(1, bold = TRUE, color = "#004D40")
+  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#2F5468") %>%
+  column_spec(1, bold = TRUE, color = "#1C1C1C")
   
 q90_fn <- function(data, i) quantile(data[i], 0.9)
 
@@ -389,8 +390,8 @@ final_tbl %>%
     bootstrap_options = c("striped", "hover", "condensed", "responsive"),
     full_width = FALSE,
     position = "center") %>%
-  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#598392") %>%
-  column_spec(1, bold = TRUE, color = "#004D40")
+  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#2F5468") %>%
+  column_spec(1, bold = TRUE, color = "#1C1C1C")
 
 ```
 
@@ -428,8 +429,8 @@ paired_tt_tbl %>%
     bootstrap_options = c("striped", "hover", "condensed", "responsive"),
     full_width = FALSE,
     position = "center") %>%
-  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#598392") %>%
-  column_spec(1, bold = TRUE, color = "#004D40")
+  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#2F5468") %>%
+  column_spec(1, bold = TRUE, color = "#1C1C1C")
 
 ```
 
@@ -442,10 +443,10 @@ I checked the normality of differences.
 qqnorm(scale(d),
        main = "QQ of differences: Southern Cross − Flinders",
        pch  = 16,
-       col  = adjustcolor("#3a405a", alpha.f = 0.5))
+       col  = adjustcolor("#2F5468", alpha.f = 0.5))
 
 qqline(scale(d),
-       col  = "#598392",
+       col  = "#2F5468",
        lwd  = 2,
        lty  = 2)
 ```
@@ -464,13 +465,13 @@ ci <- tibble(
 
 ggplot(ci) +
   geom_rect(aes(xmin = -Inf, xmax = Inf, ymin = -80, ymax = 80),
-            fill = "#b5cda3", alpha = 0.2) +
+            fill = "#74916F", alpha = 0.2) +
   geom_errorbar(aes(x = 1, ymin = lower, ymax = upper),
                 width = 0.08, linewidth = 1,
-                colour = "#3a405a") +
+                colour = "#2F5468") +
   geom_point(aes(x = 1, y = estimate),
-             size = 3, colour = "#124559") +
-  geom_hline(yintercept = 0, linetype = "dashed", colour = "#444444") +
+             size = 3, colour = "#2F5468") +
+  geom_hline(yintercept = 0, linetype = "dashed", colour = "#3C4637") +
   coord_cartesian(ylim = c(-120, 120)) +
   scale_x_continuous(limits = c(0.5, 1.5), breaks = NULL) +
   labs(
@@ -514,8 +515,8 @@ tt_table %>%
     bootstrap_options = c("striped", "hover", "condensed", "responsive"),
     full_width = FALSE,
     position = "center") %>%
-  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#598392") %>%
-  column_spec(1, bold = TRUE, color = "#004D40")
+  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#2F5468") %>%
+  column_spec(1, bold = TRUE, color = "#1C1C1C")
 ```
 
 A lollipop chart showed the contrasts clearly.
@@ -524,11 +525,11 @@ A lollipop chart showed the contrasts clearly.
 #| label: fig-task4-traffic
 #| fig-cap: "Pedestrian Traffic with 95% Confidence Intervals"
 
-ggplot(tt_table, aes(x = Location, y = Mean, color = Location)) +
-  geom_point(size = 4) +
-  geom_errorbar(aes(ymin = `95% CI (Low)`, ymax = `95% CI (High)`), width = 0.15, linewidth = 1) +
+ggplot(tt_table, aes(x = Location, y = Mean)) +
+  geom_errorbar(aes(ymin = `95% CI (Low)`, ymax = `95% CI (High)`), width = 0.15, linewidth = 0.8, colour = "#1C1C1C") +
   geom_segment(aes(xend = Location, y = 0, yend = Mean), color = "grey80") +
-  scale_color_manual(values = cross_cols) +
+  geom_point(aes(fill = Location), shape = 21, size = 4, colour = "#1C1C1C") +
+  scale_fill_manual(values = cross_cols) +
   labs(
     y = "Mean pedestrians per hour",
     x = "Location") +
@@ -583,8 +584,8 @@ rev_ci %>%
     bootstrap_options = c("striped", "hover", "condensed", "responsive"),
     full_width = FALSE,
     position = "center") %>%
-  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#598392") %>%
-  column_spec(1, bold = TRUE, color = "#004D40")
+  row_spec(0, bold = TRUE, color = "#FFFFFF", background = "#2F5468") %>%
+  column_spec(1, bold = TRUE, color = "#1C1C1C")
 ```
 
 And visualised the result.
@@ -594,14 +595,14 @@ And visualised the result.
 #| fig-cap: "Expected billboard revenue with 95% confidence intervals at each crossing."
 
 ggplot(rev_ci, aes(x = reorder(crossing, rev_hat), y = rev_hat)) +
-  geom_col(aes(fill = crossing), width = 0.6) +
+  geom_col(aes(fill = crossing), width = 0.6, colour = "#1C1C1C", linewidth = 0.4) +
   geom_errorbar(aes(ymin = rev_lo, ymax = rev_hi), width = 0.2) +
-  geom_text(aes(label = dollar(rev_hat, accuracy = 1)),
-            vjust = -0.5, size = 3.5) +
+  geom_text(aes(y = rev_hi, label = dollar(rev_hat, accuracy = 1)),
+            hjust = -0.2, size = 3.5) +
   scale_fill_manual(values = cross_cols) +
   scale_y_continuous(
     labels = label_dollar(prefix = "$", accuracy = 1),
-    expand = expansion(mult = c(0, 0.08))) +
+    expand = expansion(mult = c(0, 0.14))) +
   coord_flip() +
   labs(
     x = NULL, y = "Expected revenue") +

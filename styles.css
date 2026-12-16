@@ -12,7 +12,7 @@
   --line: #1c1c1c;        /* outlines and dividers */
   --accent: #1c1c1c;      /* links and the active section in a post's menu */
   --highlight: #f4c76a;   /* marigold: main button, tags, current page, marker */
-  --table-head: #4f6d7a;  /* same slate as the charts */
+  --table-head: #2f5468;  /* same slate as the charts */
   --radius: 10px;
   --radius-small: 6px;    /* tags */
   --shadow: 6px 6px 0 var(--ink);

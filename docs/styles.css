@@ -348,6 +348,11 @@ td code:not(.sourceCode) {
   background: var(--highlight);
 }
 
+/* Logos inside buttons */
+.about .btn .bi {
+  margin-right: 0.25rem;
+}
+
 /* No dead space between neighbours: each item's hover area reaches into the gap
    beside it. Without this the mouse is briefly on nothing while crossing a gap,
    and the highlight flashes back to the main item */

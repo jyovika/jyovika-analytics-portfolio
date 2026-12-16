@@ -19,7 +19,7 @@ I am a data analyst based in Melbourne, completing a Master of Business Analytic
 
 My most recent projects are about fraud and public policy: which pandemic loans deserve a closer look, and whether closing police station counters affected crime in Victoria.
 
-[Email me](mailto:jyo.aswale@gmail.com){.btn .btn-dark} [LinkedIn](https://www.linkedin.com/in/jyovika-aswale-994344299/){.btn .btn-outline-dark} [GitHub](https://github.com/jyovika){.btn .btn-outline-dark}
+[[]{.bi .bi-envelope-fill aria-hidden="true"} Email me](mailto:jyo.aswale@gmail.com){.btn .btn-dark} [[]{.bi .bi-linkedin aria-hidden="true"} LinkedIn](https://www.linkedin.com/in/jyovika-aswale-994344299/){.btn .btn-outline-dark} [[]{.bi .bi-github aria-hidden="true"} GitHub](https://github.com/jyovika){.btn .btn-outline-dark}
 :::
 :::::
 
@@ -62,7 +62,7 @@ Expected July 2027
 :::
 
 ::: {.tile}
-### Economics
+### Bachelor of Arts in Economics
 
 Fergusson College, Pune
 :::
